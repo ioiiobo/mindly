@@ -8,10 +8,17 @@ function mindly_charger_composants() {
         array(),
         wp_get_theme()->get( 'Version' )
     );
+        wp_enqueue_style(
+        'mindly-header',
+        get_stylesheet_directory_uri() . '/assets/css/components/header.css',
+        array(),
+        wp_get_theme()->get( 'Version' )
+    );
 }
 add_action( 'wp_enqueue_scripts', 'mindly_charger_composants' );
 
 function mindly_style_editeur() {
     add_editor_style( 'assets/css/components/card.css' );
+    add_editor_style( 'assets/css/components/header.css' );
 }
 add_action( 'after_setup_theme', 'mindly_style_editeur' );
