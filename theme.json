@@ -4,13 +4,41 @@
   "settings": {
     "color": {
       "palette": [
-        { "slug": "principale", "name": "Principale", "color": "#4B005F" },
-        { "slug": "texte", "name": "Texte", "color": "#32003F" },
-        { "slug": "accent", "name": "Accent", "color": "#C901FF" },
-        { "slug": "accent-clair", "name": "Accent clair", "color": "#CDFC84" },
-        { "slug": "accent-sombre", "name": "Accent sombre", "color": "#003022" },
-        { "slug": "fond", "name": "Fond", "color": "#FDF9F2" },
-        { "slug": "erreur", "name": "Erreur", "color": "#860E48" }
+        {
+          "slug": "principale",
+          "name": "Principale",
+          "color": "#4B005F"
+        },
+        {
+          "slug": "texte",
+          "name": "Texte",
+          "color": "#32003F"
+        },
+        {
+          "slug": "accent",
+          "name": "Accent",
+          "color": "#C901FF"
+        },
+        {
+          "slug": "accent-clair",
+          "name": "Accent clair",
+          "color": "#CDFC84"
+        },
+        {
+          "slug": "accent-sombre",
+          "name": "Accent sombre",
+          "color": "#003022"
+        },
+        {
+          "slug": "fond",
+          "name": "Fond",
+          "color": "#FDF9F2"
+        },
+        {
+          "slug": "erreur",
+          "name": "Erreur",
+          "color": "#860E48"
+        }
       ]
     },
     "typography": {
@@ -25,7 +53,9 @@
               "fontWeight": "400",
               "fontStyle": "normal",
               "fontDisplay": "swap",
-              "src": ["file:./assets/fonts/anton-400.woff2"]
+              "src": [
+                "file:./assets/fonts/anton-400.woff2"
+              ]
             }
           ]
         },
@@ -39,32 +69,77 @@
               "fontWeight": "400",
               "fontStyle": "normal",
               "fontDisplay": "swap",
-              "src": ["file:./assets/fonts/roboto-400.woff2"]
+              "src": [
+                "file:./assets/fonts/roboto-400.woff2"
+              ]
             },
             {
               "fontFamily": "Roboto",
               "fontWeight": "700",
               "fontStyle": "normal",
               "fontDisplay": "swap",
-              "src": ["file:./assets/fonts/roboto-700.woff2"]
+              "src": [
+                "file:./assets/fonts/roboto-700.woff2"
+              ]
             }
           ]
         }
       ],
       "fontSizes": [
-        { "slug": "petit", "name": "Petit", "size": "0.9375rem" },
-        { "slug": "texte", "name": "Texte", "size": "1.25rem" },
-        { "slug": "titre-2", "name": "Titre 2", "size": "1.5625rem" },
-        { "slug": "titre-1", "name": "Titre 1", "size": "2.1875rem" }
+        {
+          "slug": "petit",
+          "name": "Petit",
+          "size": "0.9375rem"
+        },
+        {
+          "slug": "texte",
+          "name": "Texte",
+          "size": "1.25rem"
+        },
+        {
+          "slug": "menu",
+          "name": "Menu",
+          "size": "1.5rem"
+        },
+        {
+          "slug": "titre-2",
+          "name": "Titre 2",
+          "size": "1.5625rem"
+        },
+        {
+          "slug": "titre-1",
+          "name": "Titre 1",
+          "size": "2.1875rem"
+        }
       ]
     },
     "spacing": {
       "spacingSizes": [
-        { "slug": "xs", "name": "XS (12 px)", "size": "0.75rem" },
-        { "slug": "s", "name": "S (24 px)", "size": "1.5rem" },
-        { "slug": "m", "name": "M (70 px)", "size": "4.375rem" },
-        { "slug": "l", "name": "L (100 px)", "size": "6.25rem" },
-        { "slug": "xl", "name": "XL (160 px)", "size": "10rem" }
+        {
+          "slug": "xs",
+          "name": "XS (12 px)",
+          "size": "0.75rem"
+        },
+        {
+          "slug": "s",
+          "name": "S (24 px)",
+          "size": "1.5rem"
+        },
+        {
+          "slug": "m",
+          "name": "M (70 px)",
+          "size": "4.375rem"
+        },
+        {
+          "slug": "l",
+          "name": "L (100 px)",
+          "size": "6.25rem"
+        },
+        {
+          "slug": "xl",
+          "name": "XL (160 px)",
+          "size": "10rem"
+        }
       ]
     },
     "custom": {
@@ -73,7 +148,6 @@
       "transition": "0.2s ease-in-out",
       "contour": "3px",
       "decalage-survol": "-4px"
-}
     }
   },
   "styles": {
@@ -87,7 +161,9 @@
     },
     "elements": {
       "heading": {
-        "color": { "text": "var(--wp--preset--color--principale)" },
+        "color": {
+          "text": "var(--wp--preset--color--principale)"
+        },
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--titres)",
           "fontWeight": "400"
@@ -104,7 +180,9 @@
         }
       },
       "link": {
-        "color": { "text": "var(--wp--preset--color--principale)" }
+        "color": {
+          "text": "var(--wp--preset--color--principale)"
+        }
       },
       "button": {
         "color": {
@@ -116,13 +194,16 @@
           "fontSize": "var(--wp--preset--font-size--petit)",
           "textTransform": "uppercase"
         },
-        "border": { "radius": "var(--wp--custom--arrondi-bouton)" }
+        "border": {
+          "radius": "var(--wp--custom--arrondi-bouton)"
+        }
       }
     },
     "blocks": {
       "core/navigation": {
         "typography": {
-          "fontFamily": "var(--wp--preset--font-family--titres)"
+          "fontFamily": "var(--wp--preset--font-family--titres)",
+          "fontSize": "var(--wp--preset--font-size--menu)"
         }
       }
     }
