@@ -30,6 +30,12 @@
     .mindly-header .wp-block-navigation__responsive-container-open {
         display: flex !important;
     }
+    
+/* Taille de l'icône hamburger */
+.mindly-header .wp-block-navigation__responsive-container-open svg {
+    width: 44px !important;
+    height: 44px !important;
+}
 
     /* Masquer le menu horizontal lorsqu'il est fermé */
     .mindly-header .wp-block-navigation__responsive-container:not(.is-menu-open) {
@@ -106,6 +112,27 @@
     border: 2px solid var(--wp--preset--color--accent-clair);
 }
 
+/* Survol du bouton Connexion */
+.mindly-header .is-menu-open .menu-connexion > a:hover {
+    background-color: var(--wp--preset--color--accent);
+    border: 2px solid var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--principale) !important;
+}
+
+/* Survol du bouton Inscription */
+.mindly-header .is-menu-open .menu-inscription > a:hover {
+    background-color: var(--wp--preset--color--accent);
+    border: 2px solid var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--accent-clair) !important;
+}
+
+/* Suppression du cadre au clic */
+.mindly-header button:focus:not(:focus-visible),
+.mindly-header .is-menu-open a:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 /* Logo du menu ouvert */
 .mindly-header .is-menu-open
 .wp-block-navigation__responsive-dialog::before {
@@ -171,10 +198,6 @@
         justify-content: center;
     }
 
-    /* Taille de l'icône hamburger */
-    .mindly-header .wp-block-navigation__responsive-container-open svg {
-        width: 32px;
-        height: 32px;
-    }
+
 
 }
