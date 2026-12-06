@@ -126,12 +126,6 @@
     color: var(--wp--preset--color--accent-clair) !important;
 }
 
-/* Suppression du cadre au clic */
-.mindly-header button:focus:not(:focus-visible),
-.mindly-header .is-menu-open a:focus:not(:focus-visible) {
-    outline: none !important;
-    box-shadow: none !important;
-}
 
 /* Logo du menu ouvert */
 .mindly-header .is-menu-open
@@ -197,7 +191,11 @@
         align-items: center;
         justify-content: center;
     }
+}
 
-
-
+/* Suppression du cadre au clic sur tous les écrans */
+.mindly-header button:focus:not(:focus-visible),
+.mindly-header a:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
 }

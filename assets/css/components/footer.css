@@ -257,3 +257,10 @@ footer.wp-block-template-part > .wp-block-group {
         font-size: var(--wp--preset--font-size--petit);
     }
 }
+  
+/* Suppression du cadre au clic sur tous les écrans */
+.mindly-footer button:focus:not(:focus-visible),
+.mindly-footer a:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
