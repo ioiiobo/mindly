@@ -11,3 +11,13 @@
   color: var(--wp--preset--color--principale);
   border-color: var(--wp--preset--color--principale);
 }
+
+/* Navigation au clavier : même effet que le survol, plus un contour visible */
+.wp-element-button:focus-visible,
+.wp-block-button__link:focus-visible {
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+  border-color: var(--wp--preset--color--principale);
+  outline: 2px solid var(--wp--preset--color--accent);
+  outline-offset: 3px;
+}
