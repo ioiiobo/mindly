@@ -184,7 +184,7 @@
           "text": "var(--wp--preset--color--principale)"
         }
       },
-      "button": {
+         "button": {
         "color": {
           "background": "var(--wp--preset--color--principale)",
           "text": "var(--wp--preset--color--accent-clair)"
@@ -192,10 +192,22 @@
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--titres)",
           "fontSize": "var(--wp--preset--font-size--petit)",
-          "textTransform": "uppercase"
+          "textTransform": "none"
         },
         "border": {
+          "width": "2px",
+          "style": "solid",
+          "color": "var(--wp--preset--color--principale)",
           "radius": "var(--wp--custom--arrondi-bouton)"
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--accent-clair)",
+            "text": "var(--wp--preset--color--principale)"
+          },
+          "border": {
+            "color": "var(--wp--preset--color--principale)"
+          }
         }
       }
     },

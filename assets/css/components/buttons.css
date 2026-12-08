@@ -1,0 +1,13 @@
+/* Boutons : transition douce au survol, comme le menu */
+.wp-element-button,
+.wp-block-button__link {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Bouton mauve posé sur une section verte : cadre au survol */
+.fond-vert .wp-element-button:hover,
+.fond-vert .wp-element-button:focus-visible {
+  background-color: transparent;
+  color: var(--wp--preset--color--principale);
+  border-color: var(--wp--preset--color--principale);
+}
