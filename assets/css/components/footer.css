@@ -85,6 +85,7 @@
     background-color: transparent;
     color: var(--wp--preset--color--accent-clair);
     text-decoration: none;
+    outline: none;
 }
 
 /* Copyright */
@@ -128,6 +129,7 @@
 .mindly-footer .footer-nav a:focus-visible {
     color: var(--wp--preset--color--accent) !important;
     text-decoration: none !important;
+    outline: none;
 }
 
 /* Suppression de la bande blanche sous le footer */
@@ -256,11 +258,16 @@ footer.wp-block-template-part > .wp-block-group {
         text-align: center;
         font-size: var(--wp--preset--font-size--petit);
     }
-}
-  
+}  
 /* Suppression du cadre au clic sur tous les écrans */
 .mindly-footer button:focus:not(:focus-visible),
 .mindly-footer a:focus:not(:focus-visible) {
     outline: none !important;
     box-shadow: none !important;
+}
+/* Logo du footer : cadre rose au clavier uniquement */
+.mindly-footer .wp-block-site-logo a:focus-visible {
+    outline: 2px solid var(--wp--preset--color--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
 }
