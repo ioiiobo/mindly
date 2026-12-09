@@ -1,0 +1,741 @@
+/* =====================================================================
+   PAGE D'ACCUEIL MINDLY
+   Toutes les règles sont limitées à .mindly-accueil (groupe principal
+   de la page Accueil dans Gutenberg) : aucune autre page n'est touchée.
+
+   Référence PC        : Figma « Accueil PC »  (1440 px)
+   Référence téléphone : Figma « Accueil TEL » (402 px)
+
+   Ordre du fichier :
+   0. Réglages communs
+   1. Bannière
+   2. Constat (texte + languette des chiffres)
+   3. « Mindly, en trois étapes » (intro)
+   4. Étapes : pastilles et fil en pointillés
+   5. Étape 01 – S'informer (actualités)
+   6. Étape 02 – Comprendre (fond vert + thèmes)
+   7. Étape 03 – Agir (cartes « Comment ça fonctionne ? »)
+   8. Tablette (782 px → 1199 px)
+   9. Téléphone (≤ 781 px)
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. RÉGLAGES COMMUNS
+   ===================================================================== */
+
+.mindly-accueil {
+    /* Largeur du contenu de la maquette (zone texte ≈ 1000 px sur 1440) */
+    --accueil-largeur: 1000px;
+    --wp--style--global--content-size: var(--accueil-largeur);
+
+    /* Marges sur les côtés quand l'écran est étroit */
+    --wp--style--root--padding-left: 24px;
+    --wp--style--root--padding-right: 24px;
+
+    /* Pastilles 01 / 02 / 03 */
+    --pastille: 60px;
+    --pastille-ecart: 24px;                                       /* entre la pastille et le titre */
+    --pastille-decalage: calc(var(--pastille) + var(--pastille-ecart)); /* 84 px */
+
+    /* Espaces entre les sections (mesurés dans Figma) */
+    --ecart-avant-comprendre: 94px;
+    --ecart-avant-agir: 68px;
+
+    color: var(--wp--preset--color--texte);
+    margin-block-start: 0;
+}
+
+/* Les sections ne prennent pas l'espace automatique de WordPress :
+   chaque espacement est réglé plus bas, section par section. */
+.mindly-accueil > * {
+    margin-block-start: 0;
+}
+
+/* Titres de section (H2) */
+.mindly-accueil h2 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* Textes courants */
+.mindly-accueil p {
+    line-height: 1.15;
+}
+
+/* Paragraphes des étapes : plus étroits que la zone de contenu,
+   mais alignés sur son bord gauche.
+   « !important » est nécessaire : WordPress centre les blocs des groupes
+   avec margin-left: auto !important.
+   Le calcul gère aussi la section verte, qui fait toute la largeur. */
+.mindly-accueil .accueil-etape > p {
+    margin-left: max(0px, calc((100% - var(--accueil-largeur)) / 2)) !important;
+}
+
+.mindly-accueil .etape-informer > p {
+    max-width: 671px;
+}
+
+.mindly-accueil .etape-comprendre > p,
+.mindly-accueil .etape-agir > p {
+    max-width: 640px;
+}
+
+
+/* =====================================================================
+   1. BANNIÈRE
+   (hauteur et marges intérieures réglées dans Gutenberg :
+    690 px, 136 px en haut, 13.5 vw à gauche)
+   ===================================================================== */
+
+.mindly-accueil .accueil-hero {
+    margin-block-start: 0;
+}
+
+.mindly-accueil .accueil-hero .wp-block-cover__inner-container > * {
+    margin-left: 0 !important;
+}
+
+/* Slogan : « petit » plus petit, « grand » plus grand */
+.mindly-accueil .accueil-hero h1 {
+    max-width: 493px;
+    margin: 0;
+    font-size: 45px;
+    line-height: 1.15;
+}
+
+.mindly-accueil .accueil-hero .mot-petit {
+    font-size: 35px;
+}
+
+.mindly-accueil .accueil-hero .mot-grand {
+    font-size: 65px;
+}
+
+
+/* =====================================================================
+   2. CONSTAT
+   Ordre des blocs : texte puis chiffres (bon ordre pour le téléphone).
+   Sur PC, row-reverse place la languette des chiffres à gauche.
+   ===================================================================== */
+
+.mindly-accueil .accueil-constat > .wp-block-columns {
+    max-width: 1033px;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 149px;
+    margin-bottom: 0;
+}
+
+/* Colonne du texte */
+.mindly-accueil .accueil-constat .wp-block-column:first-child {
+    flex: 1 1 0;
+    padding-top: 76px;
+}
+
+.mindly-accueil .accueil-constat .wp-block-column:first-child > * {
+    margin: 0;
+}
+
+.mindly-accueil .accueil-constat .wp-block-column:first-child > p {
+    margin-top: 17px;
+    font-size: 20px;
+}
+
+/* Image du globe */
+.mindly-accueil .accueil-globe {
+    margin-top: 51px !important;
+}
+
+.mindly-accueil .accueil-globe img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 526 / 373;
+    object-fit: cover;
+    border: 1px solid var(--wp--preset--color--accent-sombre);
+    border-radius: 30px;
+}
+
+/* Colonne des chiffres : languette mauve collée sous la bannière */
+.mindly-accueil .accueil-constat .wp-block-column:last-child {
+    flex: 0 0 363px;
+}
+
+.mindly-accueil .accueil-chiffres {
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    min-height: 768px;
+    margin: 0;
+    padding: 72px 43px 140px;
+    border-radius: 0 0 200px 200px;
+    text-align: center;
+}
+
+.mindly-accueil .accueil-chiffres > .wp-block-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.mindly-accueil .accueil-chiffres p {
+    max-width: none;
+    margin: 0;
+    font-size: 20px;
+}
+
+.mindly-accueil .accueil-chiffres .chiffre-valeur {
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: 50px;
+    line-height: normal;
+}
+
+
+/* =====================================================================
+   3. « MINDLY, EN TROIS ÉTAPES »
+   ===================================================================== */
+
+.mindly-accueil .accueil-etapes-intro {
+    margin-top: 108px;
+    text-align: center;
+}
+
+.mindly-accueil .accueil-etapes-intro p {
+    max-width: 598px;
+    margin-top: 9px;
+    margin-bottom: 0;
+    font-size: 20px;
+}
+
+
+/* =====================================================================
+   4. ÉTAPES : PASTILLES ET FIL EN POINTILLÉS
+   ===================================================================== */
+
+.mindly-accueil .accueil-etape {
+    position: relative;
+}
+
+/* Ligne « pastille + titre » */
+.mindly-accueil .etape-entete {
+    align-items: center;
+    gap: var(--pastille-ecart);
+    margin: 0;
+}
+
+.mindly-accueil .etape-pastille {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pastille);
+    height: var(--pastille);
+    margin: 0;
+    border-radius: 50%;
+    background-color: var(--wp--preset--color--principale);
+    color: var(--wp--preset--color--accent-clair);
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: 25px;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+/* Pastille 02 : contour vert pour se détacher du fond vert */
+.mindly-accueil .etape-comprendre .etape-pastille {
+    border: 3px solid var(--wp--preset--color--accent-clair);
+}
+
+/* Paragraphe sous le titre de chaque étape */
+.mindly-accueil .accueil-etape > p {
+    margin-top: 17px;
+    margin-bottom: 0;
+    font-size: 20px;
+}
+
+/* Grand écran : la pastille sort dans la marge de gauche
+   et un fil en pointillés relie 01 → 02 → 03 */
+@media (min-width: 1200px) {
+
+    .mindly-accueil .etape-pastille {
+        margin-left: calc(-1 * var(--pastille-decalage));
+    }
+
+    .mindly-accueil .accueil-etape::before,
+    .mindly-accueil .accueil-etape::after {
+        position: absolute;
+        width: 2px;
+        background-image: repeating-linear-gradient(
+            to bottom,
+            var(--wp--preset--color--principale) 0 4px,
+            transparent 4px 10px
+        );
+    }
+
+    /* Position horizontale : centre des pastilles.
+       Étapes 01 et 03 (largeur du contenu) */
+    .mindly-accueil .etape-informer::after,
+    .mindly-accueil .etape-agir::before {
+        left: calc(-1 * var(--pastille-decalage) + var(--pastille) / 2 - 1px);
+    }
+
+    /* Étape 02 (pleine largeur) */
+    .mindly-accueil .etape-comprendre::before,
+    .mindly-accueil .etape-comprendre::after {
+        left: calc((100% - var(--accueil-largeur)) / 2 - var(--pastille-decalage) + var(--pastille) / 2 - 1px);
+    }
+
+    /* 01 → jusqu'au haut de la section verte */
+    .mindly-accueil .etape-informer::after {
+        content: "";
+        top: var(--pastille);
+        bottom: calc(-1 * var(--ecart-avant-comprendre));
+    }
+
+    /* Dans la section verte : du haut jusqu'à la pastille 02 */
+    .mindly-accueil .etape-comprendre::before {
+        content: "";
+        top: 0;
+        height: 47px;
+    }
+
+    /* 02 → jusqu'à la pastille 03 */
+    .mindly-accueil .etape-comprendre::after {
+        content: "";
+        top: calc(47px + var(--pastille));
+        bottom: calc(-1 * var(--ecart-avant-agir));
+    }
+}
+
+
+/* =====================================================================
+   5. ÉTAPE 01 – S'INFORMER (ACTUALITÉS)
+   ===================================================================== */
+
+.mindly-accueil .etape-informer {
+    margin-top: 47px;
+}
+
+.mindly-accueil .etape-informer > h3 {
+    margin-top: 77px;
+    margin-bottom: 0;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.mindly-accueil .accueil-actus {
+    margin-top: 24px;
+}
+
+/* Grille de 3 actualités */
+.mindly-accueil .accueil-actus .wp-block-post-template {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post > * {
+    margin: 0;
+}
+
+/* Image : même format pour toutes, quelle que soit la photo d'origine */
+.mindly-accueil .accueil-actus .wp-block-post-featured-image {
+    margin-bottom: 5px;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post-featured-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 305 / 190;
+    object-fit: cover;
+    border: 2px solid var(--wp--preset--color--accent-sombre);
+    border-radius: 30px;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post-date {
+    color: var(--wp--preset--color--texte);
+    font-size: 15px;
+    line-height: normal;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post-title {
+    font-size: 20px;
+    line-height: normal;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post-title a {
+    color: var(--wp--preset--color--principale);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.mindly-accueil .accueil-actus .wp-block-post-title a:hover,
+.mindly-accueil .accueil-actus .wp-block-post-title a:focus-visible {
+    color: var(--wp--preset--color--accent);
+    outline: none;
+}
+
+.mindly-accueil .etape-informer > .wp-block-buttons {
+    margin-top: 35px;
+}
+
+
+/* =====================================================================
+   6. ÉTAPE 02 – COMPRENDRE (FOND VERT + THÈMES)
+   ===================================================================== */
+
+.mindly-accueil .etape-comprendre {
+    margin-top: var(--ecart-avant-comprendre);
+    padding-top: 47px;
+    padding-bottom: 76px;
+    border-radius: 0 60px 0 60px;
+}
+
+/* Les 5 thèmes en pastilles (texte simple, sans lien) */
+.mindly-accueil .accueil-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+    margin-bottom: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mindly-accueil .accueil-themes li {
+    margin: 0;
+    padding: 8px 16px;
+    border: 1px solid var(--wp--preset--color--accent-sombre);
+    border-radius: 50px;
+    color: var(--wp--preset--color--texte);
+    font-size: 15px;
+    line-height: normal;
+}
+
+.mindly-accueil .etape-comprendre > .wp-block-buttons {
+    margin-top: 93px;
+}
+
+
+/* =====================================================================
+   7. ÉTAPE 03 – AGIR (CARTES « COMMENT ÇA FONCTIONNE ? »)
+   ===================================================================== */
+
+.mindly-accueil .etape-agir {
+    margin-top: var(--ecart-avant-agir);
+    padding-bottom: 75px; /* + 19 px de marge du pied de page = 94 px */
+}
+
+.mindly-accueil .etape-agir > h3 {
+    margin-top: 78px;
+    margin-bottom: 0;
+    font-size: 25px;
+    line-height: normal;
+}
+
+.mindly-accueil .accueil-cartes {
+    justify-content: flex-start;
+    gap: 57px;
+    margin-top: 29px;
+    margin-bottom: 0;
+}
+
+.mindly-accueil .accueil-cartes > .wp-block-column {
+    flex: 0 1 281px;
+}
+
+/* Carte vert foncé */
+.mindly-accueil .carte-agir {
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 200px;
+    margin: 0;
+    padding: 17px 27px 24px;
+    border-radius: 30px;
+}
+
+.mindly-accueil .carte-agir > * {
+    max-width: none;
+    margin: 0;
+}
+
+/* Numéro et titre en vert clair */
+.mindly-accueil .carte-agir .carte-numero,
+.mindly-accueil .carte-agir h4 {
+    color: var(--wp--preset--color--accent-clair);
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: 20px;
+    line-height: normal;
+}
+
+.mindly-accueil .carte-agir h4 + p {
+    margin-top: 11px;
+    font-size: 15px;
+    line-height: normal;
+}
+
+.mindly-accueil .etape-agir > .wp-block-buttons {
+    margin-top: 59px;
+}
+
+
+/* =====================================================================
+   8. TABLETTE (782 px → 1199 px)
+   Pastilles à côté du titre, sans fil ; colonnes resserrées.
+   ===================================================================== */
+
+@media (min-width: 782px) and (max-width: 1199px) {
+
+    .mindly-accueil .accueil-constat > .wp-block-columns {
+        gap: 60px;
+    }
+
+    .mindly-accueil .accueil-constat .wp-block-column:last-child {
+        flex-basis: 320px;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-template {
+        gap: 24px;
+    }
+
+    .mindly-accueil .accueil-cartes {
+        gap: 24px;
+    }
+
+    .mindly-accueil .accueil-cartes > .wp-block-column {
+        flex: 1 1 0;
+    }
+}
+
+
+/* =====================================================================
+   9. TÉLÉPHONE (≤ 781 px)
+   Valeurs de la maquette « Accueil TEL ».
+   ===================================================================== */
+
+@media (max-width: 781px) {
+
+    .mindly-accueil h2 {
+        font-size: 24px;
+    }
+
+    .mindly-accueil p,
+    .mindly-accueil .accueil-etape > p {
+        font-size: 16px;
+        line-height: 1.1;
+    }
+
+    /* --- Bannière ---
+       « !important » : la hauteur et les marges sont écrites
+       directement sur le bloc par Gutenberg. */
+    .mindly-accueil .accueil-hero {
+        min-height: 320px !important;
+        padding: 22px 13px !important;
+    }
+
+    .mindly-accueil .accueil-hero h1,
+    .mindly-accueil .accueil-hero .mot-petit,
+    .mindly-accueil .accueil-hero .mot-grand {
+        font-size: 28px;
+    }
+
+    .mindly-accueil .accueil-hero h1 {
+        max-width: 306px;
+    }
+
+    /* --- Constat : texte puis languette, globe masqué --- */
+    .mindly-accueil .accueil-constat > .wp-block-columns {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .mindly-accueil .accueil-constat .wp-block-column:first-child {
+        padding-top: 40px;
+    }
+
+    .mindly-accueil .accueil-constat .wp-block-column:first-child > p {
+        margin-top: 16px;
+        font-size: 16px;
+    }
+
+    .mindly-accueil .accueil-globe {
+        display: none;
+    }
+
+    .mindly-accueil .accueil-constat .wp-block-column:last-child {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .mindly-accueil .accueil-chiffres {
+        gap: 24px;
+        min-height: 0;
+        padding: 32px 24px 64px;
+        border-radius: 20px 20px 160px 160px;
+    }
+
+    .mindly-accueil .accueil-chiffres > .wp-block-group {
+        gap: 22px;
+    }
+
+    .mindly-accueil .accueil-chiffres p {
+        font-size: 14px;
+        line-height: 1.1;
+    }
+
+    .mindly-accueil .accueil-chiffres .chiffre-valeur {
+        font-size: 36px;
+        line-height: normal;
+    }
+
+    /* --- Intro --- */
+    .mindly-accueil .accueil-etapes-intro {
+        margin-top: 61px;
+    }
+
+    .mindly-accueil .accueil-etapes-intro p {
+        margin-top: 15px;
+        font-size: 16px;
+    }
+
+    /* --- Étapes : pastilles plus petites --- */
+    .mindly-accueil {
+        --pastille: 44px;
+        --pastille-ecart: 12px;
+        --ecart-avant-comprendre: 23px;
+        --ecart-avant-agir: 32px;
+    }
+
+    .mindly-accueil .etape-pastille {
+        font-size: 20px;
+    }
+
+    .mindly-accueil .accueil-etape > p {
+        margin-top: 16px;
+    }
+
+    /* --- 01 S'informer : image à gauche, texte à droite --- */
+    .mindly-accueil .etape-informer {
+        margin-top: 58px;
+    }
+
+    .mindly-accueil .etape-informer > h3 {
+        margin-top: 34px;
+        font-size: 20px;
+        line-height: normal;
+    }
+
+    .mindly-accueil .accueil-actus {
+        margin-top: 16px;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-template {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 16px;
+        row-gap: 8px;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-featured-image {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        margin-bottom: 0;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-featured-image img {
+        aspect-ratio: 120 / 84;
+        border-radius: 15px;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-date {
+        grid-column: 2;
+        font-size: 10px;
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-title {
+        grid-column: 2;
+        font-size: 16px;
+    }
+
+    .mindly-accueil .etape-informer > .wp-block-buttons {
+        margin-top: 14px;
+    }
+
+    /* --- 02 Comprendre --- */
+    .mindly-accueil .etape-comprendre {
+        padding-top: 32px;
+        padding-bottom: 30px;
+    }
+
+    .mindly-accueil .accueil-themes {
+        gap: 8px;
+    }
+
+    .mindly-accueil .etape-comprendre > .wp-block-buttons {
+        margin-top: 15px;
+    }
+
+    /* --- 03 Agir : cartes empilées --- */
+    .mindly-accueil .etape-agir {
+        padding-bottom: 11px; /* + 19 px de marge du pied de page = 30 px */
+    }
+
+    .mindly-accueil .etape-agir > h3 {
+        margin-top: 34px;
+        font-size: 20px;
+    }
+
+    .mindly-accueil .accueil-cartes {
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .mindly-accueil .accueil-cartes > .wp-block-column {
+        flex-basis: 100%;
+    }
+
+    .mindly-accueil .carte-agir {
+        min-height: 0;
+        padding: 18px 20px;
+    }
+
+    .mindly-accueil .carte-agir .carte-numero {
+        font-size: 16px;
+    }
+
+    .mindly-accueil .carte-agir h4 {
+        margin-top: 6px;
+    }
+
+    .mindly-accueil .carte-agir h4 + p {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.1;
+    }
+
+    .mindly-accueil .etape-agir > .wp-block-buttons {
+        margin-top: 14px;
+    }
+}
