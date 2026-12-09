@@ -1,0 +1,103 @@
+/* ========================================
+   PAGE COMPRENDRE
+======================================== */
+
+/* Espace entre chaque carte thème */
+.theme-carte {
+  margin-block: var(--wp--preset--spacing--m);
+}
+
+/* Partie colorée : espace à l'intérieur + bout arrondi */
+.theme-bloc {
+  padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l);
+  border-radius: 200px 0 0 200px; /* cartes mauves : arrondi à gauche */
+}
+
+/* Cartes vertes (image à droite) : arrondi de l'autre côté */
+.has-media-on-the-right .theme-bloc {
+  border-radius: 0 200px 200px 0;
+}
+
+/* Numéro 01, 02… en grand, avec la police des titres */
+.theme-bloc .theme-numero {
+  font-family: var(--wp--preset--font-family--titres);
+  font-size: var(--wp--preset--font-size--titre-1);
+}
+
+/* Bouton sur fond mauve : vert clair */
+.fond-mauve .wp-element-button {
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+  border-color: var(--wp--preset--color--accent-clair);
+}
+
+/* Au survol : il devient un contour vert */
+.fond-mauve .wp-element-button:hover,
+.fond-mauve .wp-element-button:focus-visible {
+  background-color: transparent;
+  color: var(--wp--preset--color--accent-clair);
+  border-color: var(--wp--preset--color--accent-clair);
+}
+/* Pleine largeur : colonne image 41 % (comme Figma : 592 px sur 1440) */
+.theme-carte {
+  grid-template-columns: 41% 1fr;
+}
+
+.theme-carte.has-media-on-the-right {
+  grid-template-columns: 1fr 41%;
+}
+
+/* L'image garde sa taille et se colle contre la carte */
+.theme-carte .wp-block-media-text__media {
+  max-width: 260px;
+  justify-self: end;
+  margin-right: var(--wp--preset--spacing--xs);
+}
+
+/* Cartes vertes : l'image se colle de l'autre côté */
+.theme-carte.has-media-on-the-right .wp-block-media-text__media {
+  justify-self: start;
+  margin-right: 0;
+  margin-left: var(--wp--preset--spacing--xs);
+}
+/* On enlève l'espace ajouté par WordPress : c'est .theme-bloc qui s'en occupe */
+.theme-carte .wp-block-media-text__content {
+  padding: 0;
+}
+/* Le numéro à gauche, le contenu à droite (2 colonnes) */
+.theme-carte .theme-bloc {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--wp--preset--spacing--s);
+  align-content: center;
+}
+
+/* Tout le contenu va dans la 2e colonne, aligné à gauche */
+.theme-carte .theme-bloc > * {
+  grid-column: 2;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Le numéro va dans la 1re colonne, sur toute la hauteur */
+.theme-carte .theme-bloc > .theme-numero {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  margin: 0;
+}
+
+/* Texte des cartes plus petit, comme dans Figma */
+.theme-bloc p {
+  font-size: var(--wp--preset--font-size--petit);
+}
+/* Intro : même largeur que le menu (1192 px), texte aligné à gauche */
+.wp-block-group.comprendre-intro {
+  max-width: 1192px;
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+.wp-block-group.comprendre-intro > * {
+  margin-left: 0 !important;
+  max-width: 754px; /* largeur du paragraphe dans Figma */
+}
