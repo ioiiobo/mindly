@@ -101,3 +101,44 @@
   margin-left: 0 !important;
   max-width: 754px; /* largeur du paragraphe dans Figma */
 }
+/* ========================================
+   VERSION MOBILE (écrans de 600 px et moins)
+======================================== */
+@media (max-width: 600px) {
+
+  /* La carte entière devient une boîte arrondie, avec de l'espace autour */
+  .wp-block-media-text.theme-carte {
+    margin-inline: var(--wp--preset--spacing--s) !important;
+    padding: var(--wp--preset--spacing--s);
+    border-radius: var(--wp--custom--arrondi);
+    row-gap: var(--wp--preset--spacing--s);
+  }
+
+  /* Couleur de la boîte : selon l'étiquette du groupe à l'intérieur */
+  .theme-carte:has(.fond-mauve) {
+    background-color: var(--wp--preset--color--principale);
+  }
+  .theme-carte:has(.fond-vert) {
+    background-color: var(--wp--preset--color--accent-clair);
+  }
+
+  /* Image ronde, plus petite et centrée en haut */
+  .wp-block-media-text.theme-carte > .wp-block-media-text__media,
+  .wp-block-media-text.theme-carte.has-media-on-the-right > .wp-block-media-text__media {
+    justify-self: center;
+    max-width: 180px;
+    margin: 0;
+  }
+
+  /* Partie texte : plus de grille, le numéro repasse au-dessus du titre */
+  .theme-carte .theme-bloc {
+    display: block;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  /* Bouton centré */
+  .theme-carte .theme-bloc .wp-block-buttons {
+    justify-content: center;
+  }
+}
