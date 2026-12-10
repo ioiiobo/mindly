@@ -1,52 +1,80 @@
 <?php
-// Fonctionnalités du thème enfant Mindly.
-// Charge le composant carte sur le site et dans l'éditeur
-function mindly_charger_composants() {
-    wp_enqueue_style(
-        'mindly-card',
-        get_stylesheet_directory_uri() . '/assets/css/components/card.css',
-        array(),
-        wp_get_theme()->get( 'Version' )
-    );
-        wp_enqueue_style(
-        'mindly-header',
-        get_stylesheet_directory_uri() . '/assets/css/components/header.css',
-        array(),
-        wp_get_theme()->get( 'Version' )
-    );
-    wp_enqueue_style(
-        'mindly-footer',
-        get_stylesheet_directory_uri() . '/assets/css/components/footer.css',
-        array(),
-        wp_get_theme()->get( 'Version' )
-    );
-      wp_enqueue_style(
-        'mindly-buttons',
-        get_stylesheet_directory_uri() . '/assets/css/components/buttons.css',
-        array(),
-        wp_get_theme()->get( 'Version' )
-    );
-    wp_enqueue_style(
-        'mindly-comprendre',
-        get_stylesheet_directory_uri() . '/assets/css/components/comprendre.css',
-        array(),
-        wp_get_theme()->get( 'Version' )
-    );
-    wp_enqueue_style(
-        'mindly-accueil',
-        get_stylesheet_directory_uri() . '/assets/css/components/accueil.css',
-        array(),
-        wp_get_theme()->get( 'Version' )
-    );
-}
-add_action( 'wp_enqueue_scripts', 'mindly_charger_composants' );
+/**
+ * Mindly — functions.php du thème enfant
+ *
+ * Thème enfant de Twenty Twenty-Five · projet Mindly
+ * Structure inspirée du functions.php de référence du cours (Eco Starter Pack).
+ *
+ * Ce fichier charge le CSS du thème enfant, sur le site et dans l'éditeur.
+ * Pour ajouter un composant : créer le fichier .css dans
+ * assets/css/components/, il est chargé automatiquement.
+ */
 
-function mindly_style_editeur() {
-    add_editor_style( 'assets/css/components/card.css' );
-    add_editor_style( 'assets/css/components/header.css' );
-    add_editor_style( 'assets/css/components/footer.css' );
-    add_editor_style( 'assets/css/components/buttons.css' );
-    add_editor_style( 'assets/css/components/comprendre.css' );
-    add_editor_style( 'assets/css/components/accueil.css' );
+// Sécurité : ce fichier ne s'exécute que dans WordPress.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
-add_action( 'after_setup_theme', 'mindly_style_editeur' );
+
+
+/* ===========================================================================
+ * Outil : numéro de version d'un fichier (vide le cache du navigateur)
+ * ===========================================================================
+ * On utilise la date de dernière modification du fichier : dès qu'il change,
+ * le navigateur télécharge la nouvelle version. */
+
+function mindly_version( $chemin_relatif ) {
+	$chemin = get_stylesheet_directory() . '/' . ltrim( $chemin_relatif, '/' );
+	return file_exists( $chemin ) ? (string) filemtime( $chemin ) : wp_get_theme()->get( 'Version' );
+}
+
+/* Liste les fichiers CSS de assets/css/components/, par ordre alphabétique. */
+function mindly_fichiers_composants() {
+	$fichiers = glob( get_stylesheet_directory() . '/assets/css/components/*.css' );
+	if ( ! $fichiers ) {
+		return array();
+	}
+	sort( $fichiers );
+	return $fichiers;
+}
+
+
+/* ===========================================================================
+ * 1. Charger le CSS du thème enfant sur le site
+ * ===========================================================================
+ * style.css du thème enfant, puis chaque composant de assets/css/components/.
+ * Chaque composant dépend de style.css : il est chargé après lui. */
+
+function mindly_charger_styles() {
+	wp_enqueue_style(
+		'mindly-style',
+		get_stylesheet_uri(),
+		array(),
+		mindly_version( 'style.css' )
+	);
+
+	foreach ( mindly_fichiers_composants() as $fichier ) {
+		$nom = basename( $fichier, '.css' );
+		wp_enqueue_style(
+			'mindly-' . $nom,
+			get_stylesheet_directory_uri() . '/assets/css/components/' . $nom . '.css',
+			array( 'mindly-style' ),
+			mindly_version( 'assets/css/components/' . $nom . '.css' )
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'mindly_charger_styles' );
+
+
+/* ===========================================================================
+ * 2. Les mêmes styles dans l'éditeur Gutenberg
+ * ===========================================================================
+ * Sans ce bloc, les pages sont stylées sur le site mais pas dans l'éditeur. */
+
+function mindly_styles_editeur() {
+	$fichiers = array( 'style.css' );
+	foreach ( mindly_fichiers_composants() as $fichier ) {
+		$fichiers[] = 'assets/css/components/' . basename( $fichier );
+	}
+	add_editor_style( $fichiers );
+}
+add_action( 'after_setup_theme', 'mindly_styles_editeur' );
