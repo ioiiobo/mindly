@@ -1,0 +1,660 @@
+/* =====================================================================
+   PAGE À PROPOS MINDLY
+ 
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. RÉGLAGES COMMUNS
+   ===================================================================== */
+
+.mindly-apropos {
+    /* Largeur maximale du contenu (WordPress la limite sinon à 645 px) */
+    --wp--style--global--content-size: 1000px;
+
+    /* Marges sur les côtés quand l'écran est étroit */
+    --wp--style--root--padding-left: 24px;
+    --wp--style--root--padding-right: 24px;
+
+    color: var(--wp--preset--color--texte);
+    margin-block-start: 0;
+}
+
+/* Les sections ne prennent pas l'espace automatique de WordPress :
+   chaque espacement est réglé section par section. */
+.mindly-apropos > * {
+    margin-block-start: 0;
+}
+
+.mindly-apropos h2 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.mindly-apropos p {
+    line-height: 1.15;
+}
+
+
+/* =====================================================================
+   1. BANNIÈRE
+   Fond vert, grand arrondi en bas à droite, illustration ronde.
+   ===================================================================== */
+
+.mindly-apropos .apropos-hero {
+    padding-top: 45px;
+    padding-bottom: 84px;
+    border-bottom-right-radius: 500px;
+}
+
+/* Colonnes : le texte commence à 130 px du bord sur un écran de 1440 px.
+   « !important » : WordPress centre les blocs avec margin: auto !important. */
+.mindly-apropos .apropos-hero > .wp-block-columns {
+    max-width: 957px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: max(0px, calc(50% - 590px)) !important;
+    margin-right: auto !important;
+    gap: 97px;
+}
+
+/* WordPress force l'alignement des colonnes (align-items: normal !important) :
+   on place donc chaque colonne avec align-self.
+   Maquette : le titre commence 69 px plus bas que le haut de l'illustration. */
+.mindly-apropos .apropos-hero .wp-block-column:first-child {
+    align-self: flex-start;
+    padding-top: 69px;
+}
+
+.mindly-apropos .apropos-hero .wp-block-column:last-child {
+    align-self: flex-start;
+    flex: 0 0 281px;
+}
+
+.mindly-apropos .apropos-hero h1 {
+    margin: 0;
+    color: var(--wp--preset--color--principale);
+    font-size: 35px;
+    line-height: normal;
+}
+
+.mindly-apropos .apropos-hero p {
+    margin-top: 21px;
+    margin-bottom: 0;
+    font-size: 20px;
+}
+
+/* L'illustration est découpée en rond */
+.mindly-apropos .apropos-hero figure {
+    margin: 0;
+}
+
+.mindly-apropos .apropos-hero img {
+    display: block;
+    width: 281px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* =====================================================================
+   2. HISTOIRE
+   L'image chevauche l'encadré vert de 38 px.
+   ===================================================================== */
+
+.mindly-apropos .apropos-histoire {
+    margin-top: 61px;
+}
+
+.mindly-apropos .histoire-colonnes {
+    max-width: 944px;
+    margin-top: 77px;
+    margin-bottom: 0;
+    gap: 0;
+}
+
+/* L'image et l'encadré vert sont centrés verticalement l'un par rapport
+   à l'autre (align-self, car WordPress bloque align-items sur les colonnes) */
+.mindly-apropos .histoire-colonnes .wp-block-column {
+    align-self: center;
+}
+
+/* Image : devant l'encadré */
+.mindly-apropos .histoire-colonnes .wp-block-column:first-child {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 443px;
+}
+
+.mindly-apropos .histoire-colonnes figure {
+    margin: 0;
+}
+
+.mindly-apropos .histoire-colonnes img {
+    display: block;
+    width: 100%;
+    height: 327px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+/* Encadré vert : glisse sous l'image */
+.mindly-apropos .histoire-colonnes .wp-block-column:last-child {
+    flex: 0 0 539px;
+    margin-left: -38px;
+}
+
+.mindly-apropos .histoire-texte {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 276px;
+    margin: 0;
+    padding: 28px 14px 28px 62px;
+    border-radius: 30px;
+}
+
+.mindly-apropos .histoire-texte p {
+    max-width: none;
+    margin: 0;
+    font-size: 20px;
+}
+
+.mindly-apropos .histoire-texte p + p {
+    margin-top: 23px;
+}
+
+
+/* =====================================================================
+   3. ÉQUIPE
+   Chaque panneau : portrait au centre, nom (H2), texte,
+   deux portraits de côté (liens) inclinés, sur un dôme mauve.
+   ===================================================================== */
+
+.mindly-apropos .apropos-equipe {
+    /* Mesures de la maquette PC (changées plus bas pour tablette et téléphone) */
+    --portrait: 200px;            /* taille du portrait du centre */
+    --portrait-arrondi: 30px;
+    --cote: 200px;                /* taille des portraits de côté */
+    --cote-arrondi: 30px;
+    --cote-haut: 155px;           /* position verticale des portraits de côté */
+    --cote-ecart: 647px;          /* distance entre le milieu et le centre d'un portrait de côté */
+    --cote-bord: 16px;            /* marge minimale avec le bord de l'écran */
+    --dome-haut: 161px;           /* le dôme commence sous le portrait */
+    --dome-largeur: 1287px;
+    --dome-courbe: 360px;         /* hauteur de l'arrondi du dôme */
+    --nom-ecart: 88px;            /* espace entre le portrait et le nom */
+    --texte-largeur: 575px;       /* largeur du texte de l'équipe */
+    --texte-largeur-profil: 728px;/* largeur du texte de Sarah et Ioana */
+
+    overflow: hidden;             /* les portraits inclinés ne débordent pas de l'écran */
+    padding-top: 40px;
+}
+
+/* Un panneau caché par main.js reste caché, quoi qu'il arrive */
+.mindly-apropos .equipe-panneau[hidden] {
+    display: none !important;
+}
+
+.mindly-apropos .equipe-panneau {
+    position: relative;
+    max-width: none;              /* WordPress limiterait sinon le panneau à la largeur du texte */
+    min-height: 565px;
+    padding-bottom: 73px;
+    text-align: center;
+}
+
+/* Le dôme mauve, dessiné derrière le contenu */
+.mindly-apropos .equipe-panneau::before {
+    content: "";
+    position: absolute;
+    top: var(--dome-haut);
+    bottom: 0;
+    left: 50%;
+    width: min(var(--dome-largeur), 100%);
+    translate: -50% 0;
+    background-color: var(--wp--preset--color--principale);
+    border-radius: 50% 50% 0 0 / var(--dome-courbe) var(--dome-courbe) 0 0;
+}
+
+/* Tout le contenu passe devant le dôme */
+.mindly-apropos .equipe-panneau > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Portrait du centre --- */
+.mindly-apropos .portrait-centre {
+    width: var(--portrait);
+    margin: 0 auto;
+}
+
+.mindly-apropos .portrait-centre img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--portrait-arrondi);
+}
+
+/* --- Nom --- */
+.mindly-apropos .equipe-panneau h2 {
+    margin-top: var(--nom-ecart);
+    margin-bottom: 0;
+    color: var(--wp--preset--color--accent-clair);
+    font-size: 25px;
+    line-height: normal;
+}
+
+/* Le nom reçoit le focus après un clic (main.js) : pas de cadre */
+.mindly-apropos .equipe-panneau h2:focus {
+    outline: none;
+}
+
+/* --- Texte ---
+   La citation est en italique grâce à Gutenberg (balise <em>),
+   la description reste droite. */
+.mindly-apropos .equipe-panneau p {
+    max-width: var(--texte-largeur);
+    margin-top: 16px;
+    margin-bottom: 0;
+    color: var(--wp--preset--color--fond);
+    font-size: 20px;
+    line-height: 1.15;
+}
+
+.mindly-apropos .equipe-sarah p,
+.mindly-apropos .equipe-ioana p {
+    max-width: var(--texte-largeur-profil);
+}
+
+/* Une ligne vide entre la citation et la description */
+.mindly-apropos .equipe-panneau p + p {
+    margin-top: 23px;
+}
+
+/* --- Portraits de côté (liens) --- */
+.mindly-apropos .portrait-gauche,
+.mindly-apropos .portrait-droite {
+    position: absolute;
+    top: var(--cote-haut);
+    z-index: 2;
+    width: var(--cote);
+    margin: 0;
+    transition: scale 0.2s;
+}
+
+.mindly-apropos .portrait-gauche {
+    left: max(var(--cote-bord), calc(50% - var(--cote-ecart) - var(--cote) / 2));
+    rotate: -34.44deg;
+}
+
+.mindly-apropos .portrait-droite {
+    right: max(var(--cote-bord), calc(50% - var(--cote-ecart) - var(--cote) / 2));
+    rotate: 35.29deg;
+}
+
+.mindly-apropos .portrait-gauche a,
+.mindly-apropos .portrait-droite a {
+    display: block;
+    outline: none;
+}
+
+/* Photo assombrie (maquette : voile noir à 59 %).
+   On utilise un filtre de luminosité : il peut être animé par main.js
+   quand la photo passe du côté au centre. */
+.mindly-apropos .portrait-gauche img,
+.mindly-apropos .portrait-droite img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--cote-arrondi);
+    filter: brightness(0.41);
+    transition: filter 0.2s;
+}
+
+/* Survol et clavier : le portrait s'éclaire et grandit un peu */
+.mindly-apropos .portrait-gauche:hover,
+.mindly-apropos .portrait-droite:hover,
+.mindly-apropos .portrait-gauche:focus-within,
+.mindly-apropos .portrait-droite:focus-within {
+    scale: 1.06;
+}
+
+.mindly-apropos .portrait-gauche a:hover img,
+.mindly-apropos .portrait-droite a:hover img,
+.mindly-apropos .portrait-gauche a:focus-visible img,
+.mindly-apropos .portrait-droite a:focus-visible img {
+    filter: brightness(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mindly-apropos .portrait-gauche,
+    .mindly-apropos .portrait-droite,
+    .mindly-apropos .portrait-gauche img,
+    .mindly-apropos .portrait-droite img {
+        transition: none;
+    }
+}
+
+
+
+/* =====================================================================
+   4. MISSIONS
+   Bande verte sur toute la largeur, collée sous le dôme de l'équipe.
+   ===================================================================== */
+
+.mindly-apropos .apropos-equipe {
+    margin-top: 82px;             /* + 40 px de marge intérieure = 122 px */
+}
+
+.mindly-apropos .apropos-missions {
+    padding-top: 80px;
+    padding-bottom: 86px;
+}
+
+/* Onglet vert foncé avec le titre */
+.mindly-apropos .missions-onglet {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 531px;
+    min-height: 135px;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-radius: 30px;
+}
+
+.mindly-apropos .missions-onglet h2 {
+    color: var(--wp--preset--color--accent-clair);
+    text-align: center;
+}
+
+/* Les 3 missions */
+.mindly-apropos .missions-liste {
+    max-width: 910px;
+    margin-top: 62px;
+    margin-bottom: 0;
+    gap: 65px;
+    color: var(--wp--preset--color--accent-sombre);
+    text-align: center;
+}
+
+.mindly-apropos .missions-liste h3 {
+    margin: 0;
+    color: var(--wp--preset--color--accent-sombre);
+    font-size: 25px;
+    line-height: normal;
+}
+
+.mindly-apropos .missions-liste p {
+    margin-top: 16px;
+    margin-bottom: 0;
+    font-size: 20px;
+}
+
+
+/* =====================================================================
+   5. APPEL À L'ACTION
+   ===================================================================== */
+
+.mindly-apropos .apropos-cta {
+    box-sizing: border-box;
+    max-width: 728px;
+    margin-top: 63px;
+    margin-bottom: 88px;          /* + 19 px de marge du pied de page */
+    padding: 42px 24px 22px;
+    border-radius: 30px;
+    text-align: center;
+}
+
+.mindly-apropos .apropos-cta h2 {
+    color: var(--wp--preset--color--accent-clair);
+}
+
+.mindly-apropos .apropos-cta .wp-block-buttons {
+    justify-content: center;
+    margin-top: 57px;
+}
+
+/* Bouton vert sur fond mauve : devient creux au survol et au clavier,
+   comme le bouton du pied de page */
+.mindly-apropos .apropos-cta .wp-element-button {
+    background-color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--principale);
+    border-color: var(--wp--preset--color--accent-clair);
+}
+
+.mindly-apropos .apropos-cta .wp-element-button:hover,
+.mindly-apropos .apropos-cta .wp-element-button:focus-visible {
+    background-color: transparent;
+    color: var(--wp--preset--color--accent-clair);
+    border-color: var(--wp--preset--color--accent-clair);
+    outline: none;
+}
+
+
+/* =====================================================================
+   6. TABLETTE ET PETIT ORDINATEUR (782 px → 1299 px)
+   ===================================================================== */
+
+@media (min-width: 782px) and (max-width: 1299px) {
+
+    /* Équipe : les portraits de côté se rapprochent du portrait du centre,
+       au-dessus du texte, pour ne plus le recouvrir. */
+    .mindly-apropos .apropos-equipe {
+        --portrait: 180px;
+        --cote: 130px;
+        --cote-haut: 70px;
+        --cote-ecart: 260px;
+        --dome-haut: 140px;
+        --dome-courbe: 300px;
+        --nom-ecart: 60px;
+    }
+
+    .mindly-apropos .apropos-hero {
+        border-bottom-right-radius: 300px;
+    }
+
+    .mindly-apropos .apropos-hero > .wp-block-columns {
+        gap: 48px;
+    }
+
+    .mindly-apropos .apropos-hero .wp-block-column:last-child {
+        flex-basis: 220px;
+    }
+
+    .mindly-apropos .apropos-hero img {
+        width: 220px;
+    }
+
+    .mindly-apropos .histoire-colonnes .wp-block-column:first-child {
+        flex: 1 1 45%;
+    }
+
+    .mindly-apropos .histoire-colonnes .wp-block-column:last-child {
+        flex: 1 1 55%;
+    }
+
+    .mindly-apropos .missions-liste {
+        gap: 32px;
+    }
+}
+
+
+/* =====================================================================
+   7. TÉLÉPHONE (≤ 781 px) — maquette « A propos TEL »
+   « !important » sur les fonds : les couleurs choisies dans Gutenberg
+   sont prioritaires et la maquette TEL ne les utilise pas partout.
+   ===================================================================== */
+
+@media (max-width: 781px) {
+
+    .mindly-apropos h2 {
+        font-size: 24px;
+    }
+
+    /* --- Bannière : sans fond vert ni illustration --- */
+    .mindly-apropos .apropos-hero {
+        padding-top: 36px;
+        padding-bottom: 0;
+        border-radius: 0;
+        background-color: transparent !important;
+    }
+
+    .mindly-apropos .apropos-hero .wp-block-column:first-child {
+        padding-top: 0;
+    }
+
+    .mindly-apropos .apropos-hero .wp-block-column:last-child {
+        display: none;
+    }
+
+    .mindly-apropos .apropos-hero h1 {
+        max-width: 294px;
+        font-size: 28px;
+        line-height: 1.15;
+    }
+
+    .mindly-apropos .apropos-hero p {
+        margin-top: 36px;
+        font-size: 16px;
+        line-height: 1.1;
+    }
+
+    /* --- Histoire : encadré vert puis image qui le chevauche --- */
+    .mindly-apropos .apropos-histoire {
+        margin-top: 84px;
+    }
+
+    .mindly-apropos .histoire-colonnes {
+        flex-direction: column-reverse;
+        margin-top: 64px;
+    }
+
+    .mindly-apropos .histoire-colonnes .wp-block-column:first-child {
+        width: 100%;
+        max-width: 294px;
+        margin: -11px auto 0;
+    }
+
+    .mindly-apropos .histoire-colonnes img {
+        height: 185px;
+        border: 1px solid var(--wp--preset--color--accent-sombre);
+    }
+
+    .mindly-apropos .histoire-colonnes .wp-block-column:last-child {
+        margin-left: 0;
+    }
+
+    .mindly-apropos .histoire-texte {
+        min-height: 0;
+        padding: 20px 20px 28px;
+    }
+
+    .mindly-apropos .histoire-texte p {
+        font-size: 14px;
+        line-height: 1.1;
+    }
+
+    .mindly-apropos .histoire-texte p + p {
+        margin-top: 15px;
+    }
+
+    /* --- Équipe --- */
+    .mindly-apropos .apropos-equipe {
+        margin-top: 20px;         /* + 40 px de marge intérieure = 60 px */
+    }
+
+    /* --- Missions : titre simple et cartes vertes --- */
+    .mindly-apropos .apropos-missions {
+        padding-top: 53px;
+        padding-bottom: 0;
+        background-color: transparent !important;
+    }
+
+    .mindly-apropos .missions-onglet {
+        max-width: none;
+        min-height: 0;
+        border-radius: 0;
+        background-color: transparent !important;
+    }
+
+    .mindly-apropos .missions-onglet h2 {
+        color: var(--wp--preset--color--accent-sombre);
+    }
+
+    .mindly-apropos .missions-liste {
+        gap: 27px;
+        margin-top: 17px;
+        text-align: left;
+    }
+
+    .mindly-apropos .missions-liste .wp-block-column {
+        padding: 16px;
+        border-radius: 30px;
+        background-color: var(--wp--preset--color--accent-clair);
+    }
+
+    .mindly-apropos .missions-liste h3 {
+        font-size: 20px;
+    }
+
+    .mindly-apropos .missions-liste p {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 1.1;
+    }
+
+    /* --- Appel à l'action --- */
+    .mindly-apropos .apropos-cta {
+        margin-top: 27px;
+        margin-bottom: 14px;      /* + 19 px de marge du pied de page */
+        padding: 21px 16px 20px;
+    }
+
+    .mindly-apropos .apropos-cta .wp-block-buttons {
+        margin-top: 28px;
+    }
+
+    /* --- Équipe : mesures de la maquette TEL --- */
+    .mindly-apropos .apropos-equipe {
+        --portrait: 120px;
+        --portrait-arrondi: 20px;
+        --cote: 80px;
+        --cote-arrondi: 15px;
+        --cote-haut: 76px;
+        --cote-ecart: 145px;
+        --cote-bord: 4px;
+        --dome-haut: 60px;
+        --dome-largeur: 370px;
+        --dome-courbe: 177px;
+        --nom-ecart: 18px;
+        --texte-largeur: 290px;
+        --texte-largeur-profil: 290px;
+    }
+
+    .mindly-apropos .equipe-panneau {
+        min-height: 0;
+        padding-bottom: 40px;
+    }
+
+    .mindly-apropos .equipe-panneau h2 {
+        font-size: 20px;
+    }
+
+    /* Maquette : 10 px. Monté à 14 px pour rester lisible sur téléphone. */
+    .mindly-apropos .equipe-panneau p {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .mindly-apropos .equipe-panneau p + p {
+        margin-top: 14px;
+    }
+}
