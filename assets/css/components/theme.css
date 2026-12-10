@@ -1,0 +1,257 @@
+/* PAGES THÈME (vêtements, plastique, appareils, gaspillage, publicité) */
+
+/* ========================================
+   HERO
+======================================== */
+
+/* Le hero colle au menu */
+.theme-hero {
+  position: relative;
+  isolation: isolate;
+  margin-block-start: 0;
+  padding-block: var(--wp--preset--spacing--s) 0;
+}
+
+/* La forme verte, dessinée derrière le contenu, arrondie en bas.
+   Elle s'arrête avant le bas du hero, pour que les cartes dépassent. */
+.theme-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 25% 0;
+  background-color: var(--wp--preset--color--accent-clair);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  z-index: -1;
+}
+
+/* Bouton retour : en haut à gauche, aligné avec le logo du menu */
+.theme-hero > .wp-block-buttons {
+  max-width: 1192px;
+  margin-inline: auto !important;
+}
+
+/* Titre centré */
+.theme-hero h1 {
+  text-align: center;
+}
+
+/* ========================================
+   CARTES LIRE / VOIR / JOUER
+======================================== */
+
+.theme-hero .wp-block-columns.theme-acces {
+  max-width: 880px;
+  margin-inline: auto !important;
+  gap: var(--wp--preset--spacing--s);
+}
+
+/* Les 3 cartes ont la même hauteur */
+.theme-hero .wp-block-columns.theme-acces > .wp-block-column {
+  display: flex;
+}
+
+.carte-acces {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--wp--preset--spacing--s);
+  border-radius: var(--wp--custom--arrondi);
+  text-align: center;
+}
+
+/* Titre de la carte : police des titres */
+.carte-acces .carte-acces-titre {
+  margin: 0;
+  font-family: var(--wp--preset--font-family--titres);
+  font-size: var(--wp--preset--font-size--titre-2);
+}
+
+/* Texte de la carte : plus petit */
+.carte-acces p {
+  font-size: var(--wp--preset--font-size--petit);
+}
+
+/* Icône : petite, poussée tout en bas de la carte */
+.carte-acces .wp-block-image {
+  margin-top: auto;
+}
+.carte-acces .wp-block-image img {
+  width: 44px;
+  height: auto;
+}
+/* ========================================
+   SECTIONS LIRE / VOIR / JOUER
+======================================== */
+
+/* Le bloc vert clair arrondi, centré, largeur de la maquette */
+.wp-block-group.theme-section {
+  position: relative;
+  max-width: 1104px;
+  margin-inline: auto !important;
+  padding: var(--wp--preset--spacing--m);
+  border-radius: var(--wp--custom--arrondi);
+}
+
+/* Le contenu de la section utilise toute la largeur disponible
+   (WordPress le limite à 645 px par défaut) */
+.wp-block-group.theme-section > * {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* La languette : collée au bord gauche, en haut */
+.wp-block-group.theme-section > .theme-languette {
+  position: absolute;
+  top: var(--wp--preset--spacing--m);
+  left: 0;
+  width: 195px;
+  margin: 0;
+}
+
+/* Le titre et l'intro se décalent pour laisser la place à la languette */
+.wp-block-group.theme-section > h2,
+.wp-block-group.theme-section > p {
+  padding-left: 170px;
+}
+
+/* La zone de contenu propre à chaque thème */
+.wp-block-group.theme-section > .theme-contenu {
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+/* La vidéo : centrée, à la taille de la maquette */
+.theme-section .wp-block-embed {
+  max-width: 634px;
+  margin-inline: auto !important;
+}
+
+/* ========================================
+   BOUTONS « … SUIVANT »
+======================================== */
+
+.wp-block-buttons:has(.bouton-suivant) {
+  justify-content: center;
+  margin-block: var(--wp--preset--spacing--m);
+}
+
+.bouton-suivant .wp-block-button__link {
+  width: min(467px, 100%);
+  padding-block: 0.5rem;
+}
+/* ========================================
+   LANGUETTE : forme mauve + icône
+======================================== */
+.wp-block-group.theme-section > .theme-languette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 113px;
+  background-color: var(--wp--preset--color--principale);
+  border-radius: 0 100px 100px 0;
+}
+.theme-languette img {
+  width: 80px;
+  height: auto;
+}
+
+/* ========================================
+   ÉTAPES (vêtements)
+======================================== */
+.etape {
+  text-align: center;
+  font-size: var(--wp--preset--font-size--petit);
+}
+
+/* Le titre de l'étape en gras */
+.etape > p:first-of-type {
+  font-weight: 700;
+}
+
+/* La grande icône dans un rond vert foncé */
+.etape > .wp-block-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 142px;
+  height: 142px;
+  margin-inline: auto;
+  background-color: var(--wp--preset--color--accent-sombre);
+  border-radius: 50%;
+}
+.etape > .wp-block-image img {
+  width: 60%;
+  height: auto;
+}
+
+/* ========================================
+   PETITES ICÔNES (galeries)
+   WordPress étire les images : on impose une taille fixe.
+======================================== */
+.wp-block-gallery.etape-icones,
+.wp-block-gallery.legende-icones {
+  justify-content: center;
+  gap: var(--wp--preset--spacing--xs);
+}
+
+.wp-block-gallery.etape-icones figure.wp-block-image {
+  width: 30px !important;
+  flex-grow: 0 !important;
+}
+
+.wp-block-gallery.legende-icones figure.wp-block-image {
+  width: 80px !important;
+  flex-grow: 0 !important;
+  flex-direction: column;
+  align-items: center;
+}
+.wp-block-gallery.legende-icones figure.wp-block-image img {
+  width: 62px !important;
+}
+
+/* La légende sous l'icône (au lieu d'être posée dessus) */
+.wp-block-gallery.has-nested-images.legende-icones figure.wp-block-image figcaption {
+  position: static;
+  background: none;
+  color: var(--wp--preset--color--texte);
+  padding: 0;
+  margin-top: 0.25rem;
+  font-size: var(--wp--preset--font-size--petit);
+  text-align: center;
+  overflow: visible;
+  max-height: none;
+}
+.wp-block-gallery.legende-icones figure.wp-block-image::before {
+  display: none;
+}
+
+/* ========================================
+   CADRES DE LÉGENDE (Ressources / Impacts)
+======================================== */
+.legende {
+  position: relative;
+  margin-top: var(--wp--preset--spacing--m);
+  padding: var(--wp--preset--spacing--s);
+  border: 2px solid var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--arrondi);
+}
+
+/* Le titre posé sur la bordure, comme dans Figma */
+.legende h4 {
+  width: max-content;
+  margin-top: calc(-1 * var(--wp--preset--spacing--s) - 0.65em) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: var(--wp--preset--spacing--xs) !important;
+  padding-inline: var(--wp--preset--spacing--xs);
+  background-color: var(--wp--preset--color--accent-clair);
+}
+
+/* Le contenu de chaque thème utilise toute la largeur de la section */
+.wp-block-group.theme-contenu > * {
+  max-width: none;
+}
+/* « L'impact sur l'environnement » : la 1re ligne de chaque paragraphe en gras */
+.fabrication > .wp-block-column:last-child > p::first-line {
+  font-weight: 700;
+}
