@@ -5,7 +5,8 @@
  * Thème enfant de Twenty Twenty-Five · projet Mindly
  * Structure inspirée du functions.php de référence du cours (Eco Starter Pack).
  *
- * Ce fichier charge le CSS du thème enfant, sur le site et dans l'éditeur.
+ * Ce fichier charge le CSS du thème enfant (sur le site et dans l'éditeur)
+ * et le JavaScript du thème (main.js).
  * Pour ajouter un composant : créer le fichier .css dans
  * assets/css/components/, il est chargé automatiquement.
  */
@@ -78,3 +79,25 @@ function mindly_styles_editeur() {
 	add_editor_style( $fichiers );
 }
 add_action( 'after_setup_theme', 'mindly_styles_editeur' );
+
+
+/* ===========================================================================
+ * 3. Charger main.js (le JavaScript du thème)
+ * ===========================================================================
+ * defer : le navigateur lit d'abord toute la page, puis exécute le script.
+ * Sans lui, le script ne trouverait pas encore les éléments de la page
+ * (par exemple la section équipe de la page À propos). */
+
+function mindly_charger_scripts() {
+	wp_enqueue_script(
+		'mindly-main',
+		get_stylesheet_directory_uri() . '/assets/js/main.js',
+		array(),
+		mindly_version( 'assets/js/main.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mindly_charger_scripts' );
