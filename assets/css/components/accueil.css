@@ -1,22 +1,5 @@
 /* =====================================================================
    PAGE D'ACCUEIL MINDLY
-   Toutes les règles sont limitées à .mindly-accueil (groupe principal
-   de la page Accueil dans Gutenberg) : aucune autre page n'est touchée.
-
-   Référence PC        : Figma « Accueil PC »  (1440 px)
-   Référence téléphone : Figma « Accueil TEL » (402 px)
-
-   Ordre du fichier :
-   0. Réglages communs
-   1. Bannière
-   2. Constat (texte + languette des chiffres)
-   3. « Mindly, en trois étapes » (intro)
-   4. Étapes : pastilles et fil en pointillés
-   5. Étape 01 – S'informer (actualités)
-   6. Étape 02 – Comprendre (fond vert + thèmes)
-   7. Étape 03 – Agir (cartes « Comment ça fonctionne ? »)
-   8. Tablette (782 px → 1199 px)
-   9. Téléphone (≤ 781 px)
    ===================================================================== */
 
 
