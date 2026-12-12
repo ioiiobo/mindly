@@ -6,28 +6,38 @@
       "palette": [
         {
           "slug": "principale",
-          "name": "Principale",
-          "color": "#4B005F"
+          "name": "Primaire",
+          "color": "#340042"
+        },
+        {
+          "slug": "primaire-clair",
+          "name": "Primaire clair",
+          "color": "#500066"
         },
         {
           "slug": "texte",
           "name": "Texte",
-          "color": "#32003F"
-        },
-        {
-          "slug": "accent",
-          "name": "Accent",
-          "color": "#C901FF"
+          "color": "#1C0024"
         },
         {
           "slug": "accent-clair",
-          "name": "Accent clair",
+          "name": "Accent (vert)",
           "color": "#CDFC84"
         },
         {
           "slug": "accent-sombre",
-          "name": "Accent sombre",
+          "name": "Secondaire",
           "color": "#003022"
+        },
+        {
+          "slug": "tertiaire",
+          "name": "Tertiaire",
+          "color": "#EEFCD8"
+        },
+        {
+          "slug": "accent",
+          "name": "Survol des liens",
+          "color": "#C901FF"
         },
         {
           "slug": "fond",
@@ -36,25 +46,38 @@
         },
         {
           "slug": "erreur",
-          "name": "Erreur",
+          "name": "Message d'erreur",
           "color": "#860E48"
         }
       ]
     },
     "typography": {
+      "fluid": {
+        "minViewportWidth": "402px",
+        "maxViewportWidth": "1440px"
+      },
       "fontFamilies": [
         {
           "slug": "titres",
-          "name": "Titres, boutons et menu (Anton)",
-          "fontFamily": "Anton, Impact, sans-serif",
+          "name": "Titres, boutons et menu (Manrope)",
+          "fontFamily": "Manrope, Arial, sans-serif",
           "fontFace": [
             {
-              "fontFamily": "Anton",
+              "fontFamily": "Manrope",
               "fontWeight": "400",
               "fontStyle": "normal",
               "fontDisplay": "swap",
               "src": [
-                "file:./assets/fonts/anton-400.woff2"
+                "file:./assets/fonts/manrope-400.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Manrope",
+              "fontWeight": "800",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/manrope-800.woff2"
               ]
             }
           ]
@@ -88,28 +111,75 @@
       "fontSizes": [
         {
           "slug": "petit",
-          "name": "Petit",
-          "size": "0.9375rem"
+          "name": "Petit, boutons, dates (14 px)",
+          "size": "0.875rem",
+          "fluid": false
         },
         {
           "slug": "texte",
-          "name": "Texte",
-          "size": "1.25rem"
+          "name": "Texte (16 px)",
+          "size": "1rem",
+          "fluid": false
         },
         {
           "slug": "menu",
-          "name": "Menu",
-          "size": "1.5rem"
+          "name": "Menu (17 px)",
+          "size": "1.0625rem",
+          "fluid": false
+        },
+        {
+          "slug": "texte-grand",
+          "name": "Texte mis en avant (16 → 20 px)",
+          "size": "1.25rem",
+          "fluid": {
+            "min": "1rem",
+            "max": "1.25rem"
+          }
+        },
+        {
+          "slug": "titre-3",
+          "name": "Titre 3 (20 → 24 px)",
+          "size": "1.5rem",
+          "fluid": {
+            "min": "1.25rem",
+            "max": "1.5rem"
+          }
         },
         {
           "slug": "titre-2",
-          "name": "Titre 2",
-          "size": "1.5625rem"
+          "name": "Titre 2 (20 → 26 px)",
+          "size": "1.625rem",
+          "fluid": {
+            "min": "1.25rem",
+            "max": "1.625rem"
+          }
         },
         {
           "slug": "titre-1",
-          "name": "Titre 1",
-          "size": "2.1875rem"
+          "name": "Titre 1 (24 → 32 px)",
+          "size": "2rem",
+          "fluid": {
+            "min": "1.5rem",
+            "max": "2rem"
+          }
+        },
+        {
+          "slug": "titre-0",
+          "name": "Grand titre (32 → 44 px)",
+          "size": "2.75rem",
+          "fluid": {
+            "min": "2rem",
+            "max": "2.75rem"
+          }
+        },
+        {
+          "slug": "chiffre",
+          "name": "Chiffre clé (40 → 64 px)",
+          "size": "4rem",
+          "fluid": {
+            "min": "2.5rem",
+            "max": "4rem"
+          }
         }
       ]
     },
@@ -117,34 +187,59 @@
       "spacingSizes": [
         {
           "slug": "xs",
-          "name": "XS (12 px)",
-          "size": "0.75rem"
+          "name": "XS (4 px)",
+          "size": "0.25rem"
         },
         {
           "slug": "s",
-          "name": "S (24 px)",
-          "size": "1.5rem"
+          "name": "S (8 px)",
+          "size": "0.5rem"
         },
         {
           "slug": "m",
-          "name": "M (70 px)",
-          "size": "4.375rem"
+          "name": "M (16 px)",
+          "size": "1rem"
         },
         {
           "slug": "l",
-          "name": "L (100 px)",
-          "size": "6.25rem"
+          "name": "L (24 px)",
+          "size": "1.5rem"
         },
         {
           "slug": "xl",
-          "name": "XL (160 px)",
+          "name": "XL (40 px)",
+          "size": "2.5rem"
+        },
+        {
+          "slug": "xxl",
+          "name": "XXL (80 px)",
+          "size": "5rem"
+        },
+        {
+          "slug": "xxxl",
+          "name": "XXXL (120 px)",
+          "size": "7.5rem"
+        },
+        {
+          "slug": "xxxxl",
+          "name": "XXXXL (160 px)",
           "size": "10rem"
         }
       ]
     },
     "custom": {
       "arrondi": "30px",
-      "arrondi-bouton": "100px",
+      "arrondi-bouton": "50px",
+      "arrondis": {
+        "xxs": "5px",
+        "xs": "15px",
+        "s": "20px",
+        "m": "30px",
+        "l": "60px",
+        "xxl": "160px",
+        "xxxl": "200px",
+        "xxxxl": "500px"
+      },
       "transition": "0.2s ease-in-out",
       "contour": "3px",
       "decalage-survol": "-4px"
@@ -157,7 +252,8 @@
     },
     "typography": {
       "fontFamily": "var(--wp--preset--font-family--corps)",
-      "fontSize": "var(--wp--preset--font-size--texte)"
+      "fontSize": "var(--wp--preset--font-size--texte)",
+      "lineHeight": "1.2"
     },
     "elements": {
       "heading": {
@@ -166,7 +262,9 @@
         },
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--titres)",
-          "fontWeight": "400"
+          "fontWeight": "800",
+          "lineHeight": "1.2",
+          "textTransform": "uppercase"
         }
       },
       "h1": {
@@ -179,20 +277,29 @@
           "fontSize": "var(--wp--preset--font-size--titre-2)"
         }
       },
+      "h3": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--titre-3)",
+          "textTransform": "none"
+        }
+      },
       "link": {
         "color": {
           "text": "var(--wp--preset--color--principale)"
         }
       },
-         "button": {
+      "button": {
         "color": {
           "background": "var(--wp--preset--color--principale)",
           "text": "var(--wp--preset--color--accent-clair)"
         },
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--titres)",
+          "fontWeight": "800",
           "fontSize": "var(--wp--preset--font-size--petit)",
-          "textTransform": "none"
+          "lineHeight": "1",
+          "letterSpacing": "0.04em",
+          "textTransform": "uppercase"
         },
         "border": {
           "width": "2px",
@@ -215,6 +322,7 @@
       "core/navigation": {
         "typography": {
           "fontFamily": "var(--wp--preset--font-family--titres)",
+          "fontWeight": "400",
           "fontSize": "var(--wp--preset--font-size--menu)"
         }
       }

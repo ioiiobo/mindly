@@ -42,8 +42,8 @@ Mindly sensibilise les jeunes adultes (18 à 30 ans, débutants dans la démarch
 
 | Élément | Quoi ? | Comment ? | Pourquoi ? (interactions attendues) |
 |---|---|---|---|
-| Couleurs | Vert lime `#cdfc8a`, aubergine `#3c183c`, crème `#fdf9f2` | Palette déclarée dans `theme.json` | Le client choisit les couleurs dans Gutenberg sans code ; le vert lime attire l'œil sur les éléments cliquables |
-| Polices | Anton (titres), Roboto (texte) | Déclarées dans `theme.json`, fichiers dans `assets/fonts/` | Anton donne du caractère aux titres, Roboto reste lisible pour les textes longs ; 2 familles = respect de la contrainte |
+| Couleurs | Aubergine `#340042` (primaire), vert lime `#cdfc84` (accent), vert foncé `#003022` (secondaire), vert pâle `#eefcd8` (tertiaire), crème `#fdf9f2` (fond) | Palette déclarée dans `theme.json` | Le client choisit les couleurs dans Gutenberg sans code ; le vert lime attire l'œil sur les éléments cliquables |
+| Polices | Manrope (titres, boutons, menu), Roboto (texte) | Déclarées dans `theme.json`, fichiers dans `assets/fonts/` ; tailles fluides entre la maquette mobile (402 px) et desktop (1440 px) | Manrope ExtraBold en majuscules donne du caractère aux titres, Roboto reste lisible pour les textes longs ; 2 familles = respect de la contrainte |
 | Espacements | Marges et espaces entre les sections | Échelle d'espacements dans `theme.json` | Des espaces cohérents partout, qui s'adaptent à la taille de l'écran |
 | Images | Beaucoup d'images pour une ambiance storytelling | Médiathèque WordPress, images compressées en WebP, texte alternatif sur chaque image | Créer une ambiance unique qui raconte une histoire, sans alourdir le site |
 | Effets | Survol des boutons, focus visible, apparition des sections | CSS dans le thème enfant | L'utilisateur voit ce qui est cliquable, l'expérience devient vivante |
@@ -53,7 +53,7 @@ Mindly sensibilise les jeunes adultes (18 à 30 ans, débutants dans la démarch
 **Règles d'usage :**
 - Texte aubergine sur fond crème ou vert lime : bon contraste.
 - Jamais de texte vert lime sur fond crème : contraste insuffisant.
-- Anton uniquement pour les titres, jamais pour les paragraphes.
+- Manrope pour les titres, les boutons et le menu ; Roboto pour les paragraphes.
 
 ## 5. Gestion d'états
 
@@ -95,6 +95,5 @@ Mindly sensibilise les jeunes adultes (18 à 30 ans, débutants dans la démarch
 - Contenus éditables par l'administrateur depuis WordPress
 - HTML valide, titres sans saut de niveau
 - Référencement : balises title et meta description, textes alternatifs pertinents
-- Performance : images optimisées, peu de fichiers CSS et JSckés de façon sécurisée, droits administrateur limités, aucune clé ni mot de passe dans le dépôt
-
-
+- Performance : images optimisées, peu de fichiers CSS et JS chargés
+- Sécurité : mots de passe stockés de façon sécurisée, droits administrateur limités, aucune clé ni mot de passe dans le dépôt
