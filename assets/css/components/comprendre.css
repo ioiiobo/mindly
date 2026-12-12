@@ -4,12 +4,12 @@
 
 /* Espace entre chaque carte thème */
 .theme-carte {
-  margin-block: var(--wp--preset--spacing--m);
+  margin-block: var(--wp--preset--spacing--xxl);
 }
 
 /* Partie colorée : espace à l'intérieur + bout arrondi */
 .theme-bloc {
-  padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l);
+  padding: var(--wp--preset--spacing--l) var(--wp--preset--spacing--xxxl);
   border-radius: 200px 0 0 200px; /* cartes mauves : arrondi à gauche */
 }
 
@@ -51,14 +51,14 @@
 .theme-carte .wp-block-media-text__media {
   max-width: 260px;
   justify-self: end;
-  margin-right: var(--wp--preset--spacing--xs);
+  margin-right: var(--wp--preset--spacing--m);
 }
 
 /* Cartes vertes : l'image se colle de l'autre côté */
 .theme-carte.has-media-on-the-right .wp-block-media-text__media {
   justify-self: start;
   margin-right: 0;
-  margin-left: var(--wp--preset--spacing--xs);
+  margin-left: var(--wp--preset--spacing--m);
 }
 /* On enlève l'espace ajouté par WordPress : c'est .theme-bloc qui s'en occupe */
 .theme-carte .wp-block-media-text__content {
@@ -68,7 +68,7 @@
 .theme-carte .theme-bloc {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: var(--wp--preset--spacing--s);
+  column-gap: var(--wp--preset--spacing--l);
   align-content: center;
 }
 
@@ -94,7 +94,7 @@
 /* Intro : même largeur que le menu (1192 px), texte aligné à gauche */
 .wp-block-group.comprendre-intro {
   max-width: 1192px;
-  margin-top: var(--wp--preset--spacing--m);
+  margin-top: var(--wp--preset--spacing--xxl);
 }
 
 .wp-block-group.comprendre-intro > * {
@@ -108,10 +108,10 @@
 
   /* La carte entière devient une boîte arrondie, avec de l'espace autour */
   .wp-block-media-text.theme-carte {
-    margin-inline: var(--wp--preset--spacing--s) !important;
-    padding: var(--wp--preset--spacing--s);
+    margin-inline: var(--wp--preset--spacing--l) !important;
+    padding: var(--wp--preset--spacing--l);
     border-radius: var(--wp--custom--arrondi);
-    row-gap: var(--wp--preset--spacing--s);
+    row-gap: var(--wp--preset--spacing--l);
   }
 
   /* Couleur de la boîte : selon l'étiquette du groupe à l'intérieur */

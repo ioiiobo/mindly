@@ -3,7 +3,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--wp--preset--spacing--xs);
+  gap: var(--wp--preset--spacing--m);
   background-color: var(--wp--preset--color--fond);
   color: var(--wp--preset--color--texte);
   border-radius: var(--wp--custom--arrondi);
@@ -11,7 +11,7 @@
     transform var(--wp--custom--transition),
     outline-color var(--wp--custom--transition);
   outline: var(--wp--custom--contour) solid transparent;
-  outline-offset: var(--wp--preset--spacing--xs);
+  outline-offset: var(--wp--preset--spacing--m);
 }
 
 .eco-card img {
@@ -38,7 +38,7 @@
 /* Badge de statut (ex. « En cours ») */
 .eco-card__badge {
   display: inline-block;
-  padding: var(--wp--preset--spacing--xs) var(--wp--preset--spacing--s);
+  padding: var(--wp--preset--spacing--m) var(--wp--preset--spacing--l);
   background-color: var(--wp--preset--color--accent-clair);
   color: var(--wp--preset--color--texte);
   font-size: var(--wp--preset--font-size--petit);
