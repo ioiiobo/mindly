@@ -2,84 +2,123 @@
    FOOTER - MINDLY
    ===================================== */
 
-/* Conteneur principal */
+/* Conteneur principal (Figma : violet, coins du haut arrondis à 30 px) */
 .mindly-footer {
     background-color: var(--wp--preset--color--principale);
     color: var(--wp--preset--color--accent-clair);
-    padding: 48px 24px;
+    padding: var(--wp--preset--spacing--xxl) var(--wp--preset--spacing--l) var(--wp--preset--spacing--xl);
     margin-top: 0;
+    border-radius: var(--wp--custom--arrondis--m) var(--wp--custom--arrondis--m) 0 0;
     box-sizing: border-box;
 }
 
-/* Largeur et centrage du contenu */
+/* Largeur et centrage du contenu (Figma : contenu 1166 px, trait 1200 px) */
 .mindly-footer .footer-top,
-.mindly-footer .footer-bottom,
-.mindly-footer .footer-divider {
+.mindly-footer .footer-bottom {
     width: 100%;
-    max-width: 1192px;
+    max-width: 1166px;
     margin-inline: auto;
 }
 
-/* Partie supérieure et inférieure */
+.mindly-footer .footer-divider {
+    width: 100%;
+    max-width: 1200px;
+    margin: calc(var(--wp--preset--spacing--xl) + var(--wp--preset--spacing--l)) auto var(--wp--preset--spacing--m);
+    border: 0;
+    border-top: 1px solid var(--wp--preset--color--accent-clair);
+    opacity: 1;
+}
+
+/* Partie supérieure et inférieure : éléments répartis sur la largeur */
 .mindly-footer .footer-top,
 .mindly-footer .footer-bottom {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 32px;
+    gap: var(--wp--preset--spacing--l);
 }
 
-/* Logo et slogan */
+/* Logo et slogan côte à côte */
 .mindly-footer .footer-brand {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: var(--wp--preset--spacing--s);
 }
 
+/* Logo (même fichier que le menu, 111 px comme dans la maquette) */
+.mindly-footer .wp-block-site-logo,
+.mindly-footer .wp-block-site-logo a {
+    display: block;
+    line-height: 0;
+}
+
+.mindly-footer .wp-block-site-logo .components-resizable-box__container {
+    width: auto !important;
+    height: auto !important;
+}
+
+.mindly-footer .wp-block-site-logo img {
+    display: block;
+    width: 111px !important;
+    height: auto !important;
+}
+
+/* Slogan (Figma : Manrope Regular 17 px, sur 3 lignes) */
 .mindly-footer .footer-brand p {
-    max-width: 220px;
+    max-width: 175px;
     margin: 0;
-}
-
-/* Positionnement de la navigation sur ordinateur */
-@media (min-width: 1025px) {
-    .mindly-footer .footer-nav {
-        margin-left: auto;
-    }
-}
-
-/* Slogan */
-.mindly-footer .footer-brand p {
     font-family: var(--wp--preset--font-family--titres);
-    font-size: 20px;
+    font-size: var(--wp--preset--font-size--menu);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.35;
 }
 
-/* Liens de navigation */
+/* Liens de navigation (Figma : Manrope Regular 17 px) */
+.mindly-footer .footer-nav .wp-block-navigation__container {
+    gap: var(--wp--preset--spacing--xxl);
+}
+
 .mindly-footer .footer-nav a {
     font-family: var(--wp--preset--font-family--titres);
-    font-size: 20px;
+    font-size: var(--wp--preset--font-size--menu);
     font-weight: 400;
     text-decoration: none;
+    transition: color var(--wp--custom--transition);
 }
 
-/* Bouton Relever un défi */
+/* Survol des liens de navigation du footer */
+.mindly-footer .footer-nav a:hover,
+.mindly-footer .footer-nav a:focus-visible {
+    color: var(--wp--preset--color--accent) !important;
+    text-decoration: none !important;
+    outline: none;
+}
+
+/* Bouton Relever un défi (Figma : vert, 54 px de haut, texte en majuscules) */
 .mindly-footer .footer-cta .wp-block-button__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    padding: 18px 32px;
+    box-sizing: border-box;
     background-color: var(--wp--preset--color--accent-clair);
     color: var(--wp--preset--color--principale);
-    font-family: var(--wp--preset--font-family--titres);
-    font-size: 20px;
-    font-weight: 400;
-    text-transform: none;
     border: 2px solid var(--wp--preset--color--accent-clair);
-    border-radius: 50px;
-    padding: 10px 28px;
+    border-radius: var(--wp--custom--arrondi-bouton);
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: var(--wp--preset--font-size--petit);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     white-space: nowrap;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+        background-color var(--wp--custom--transition),
+        color var(--wp--custom--transition);
 }
 
-/* Survol du bouton */
+/* Survol du bouton : inversion (contour vert, texte vert) */
 .mindly-footer .footer-cta .wp-block-button__link:hover,
 .mindly-footer .footer-cta .wp-block-button__link:focus-visible {
     background-color: transparent;
@@ -88,47 +127,64 @@
     outline: none;
 }
 
-/* Copyright */
+/* Copyright (Roboto 14 px) */
 .mindly-footer .footer-bottom p {
-    font-size: 16px;
     margin: 0;
+    font-size: var(--wp--preset--font-size--petit);
 }
 
-/* Coins supérieurs arrondis */
-.mindly-footer {
-    border-radius: 50px 50px 0 0;
-}
-
-/* Réseaux sociaux */
+/* Réseaux sociaux (Figma : icônes en contour de 27 px, 24 px d'écart) */
 .mindly-footer .footer-social {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: var(--wp--preset--spacing--l);
     margin: 0;
 }
 
-/* Suppression des fonds colorés */
+/* Suppression des fonds colorés de WordPress */
 .mindly-footer .footer-social .wp-social-link {
     background-color: transparent;
     color: var(--wp--preset--color--accent-clair);
 }
 
-/* Taille et couleur des icônes */
-.mindly-footer .footer-social .wp-social-link svg {
-    width: 33px;
-    height: 33px;
-    fill: currentColor;
-}
-
-.mindly-footer .footer-social .wp-social-link a {
+.mindly-footer .footer-social .wp-social-link :is(a, button) {
     padding: 0;
+    transition: color var(--wp--custom--transition);
 }
 
-/* Survol des liens de navigation du footer */
-.mindly-footer .footer-nav a:hover,
-.mindly-footer .footer-nav a:focus-visible {
-    color: var(--wp--preset--color--accent) !important;
-    text-decoration: none !important;
+/* On cache les icônes de WordPress et on affiche celles de la maquette.
+   Le SVG sert de masque : l'icône prend la couleur du lien.
+   (Sur le site les icônes sont des liens <a>, dans l'éditeur ce sont des <button>.) */
+.mindly-footer .footer-social .wp-social-link svg {
+    display: none;
+}
+
+.mindly-footer .footer-social .wp-social-link :is(a, button)::before {
+    content: "";
+    display: block;
+    width: 27px;
+    height: 27px;
+    background-color: currentColor;
+    -webkit-mask: var(--icone) center / contain no-repeat;
+    mask: var(--icone) center / contain no-repeat;
+}
+
+.mindly-footer .wp-social-link-facebook {
+    --icone: url("../../img/icone-facebook.svg");
+}
+
+.mindly-footer .wp-social-link-instagram {
+    --icone: url("../../img/icone-instagram.svg");
+}
+
+.mindly-footer .wp-social-link-mail {
+    --icone: url("../../img/icone-mail.svg");
+}
+
+/* Survol des icônes : même couleur que les liens */
+.mindly-footer .footer-social .wp-social-link a:hover,
+.mindly-footer .footer-social .wp-social-link a:focus-visible {
+    color: var(--wp--preset--color--accent);
     outline: none;
 }
 
@@ -158,7 +214,6 @@ footer.wp-block-template-part > .wp-block-group {
 
     /* Navigation */
     .mindly-footer .footer-nav {
-        margin-left: 0;
         justify-content: center;
     }
 
@@ -171,7 +226,6 @@ footer.wp-block-template-part > .wp-block-group {
     /* Partie inférieure */
     .mindly-footer .footer-bottom {
         justify-content: space-between;
-        gap: var(--wp--preset--spacing--l);
     }
 }
 
@@ -181,34 +235,32 @@ footer.wp-block-template-part > .wp-block-group {
 
 @media (max-width: 599px) {
 
-    /* Conteneur principal */
+    /* Conteneur principal (Figma : 40 px en haut, 24 px sur les côtés et en bas) */
     .mindly-footer {
-        padding: var(--wp--preset--spacing--l);
-        border-radius: 30px 30px 0 0;
+        padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l) var(--wp--preset--spacing--l);
     }
 
-    /* Organisation verticale */
+    /* Organisation verticale, 24 px entre chaque bloc */
     .mindly-footer .footer-top {
         flex-direction: column;
         align-items: center;
         gap: var(--wp--preset--spacing--l);
     }
 
-    /* Logo et slogan */
+    /* Logo au-dessus du slogan */
     .mindly-footer .footer-brand {
         flex-direction: column;
         align-items: center;
         text-align: center;
-        gap: var(--wp--preset--spacing--m);
+        gap: var(--wp--preset--spacing--l);
     }
 
-    /* Taille du logo */
-    .mindly-footer .footer-brand img {
-        width: 80px;
-        height: auto;
+    /* Taille du logo (Figma : 91 px) */
+    .mindly-footer .wp-block-site-logo img {
+        width: 91px !important;
     }
 
-    /* Slogan */
+    /* Slogan sur 2 lignes, centré */
     .mindly-footer .footer-brand p {
         text-align: center;
         max-width: 240px;
@@ -226,45 +278,59 @@ footer.wp-block-template-part > .wp-block-group {
         justify-content: center;
     }
 
-    /* Organisation des liens */
+    /* Liens sur 2 colonnes, Comprendre centré en dessous */
     .mindly-footer .footer-nav .wp-block-navigation__container {
         display: grid;
         grid-template-columns: 1fr 1fr;
         justify-items: center;
-        gap: var(--wp--preset--spacing--l);
+        row-gap: var(--wp--preset--spacing--m);
+        column-gap: 0;
         width: 100%;
+        padding-top: var(--wp--preset--spacing--s);
     }
 
-    /* Centrer le lien Comprendre */
     .mindly-footer .footer-nav .wp-block-navigation-item:last-child {
         grid-column: 1 / -1;
         justify-self: center;
     }
 
-    /* Réseaux sociaux et copyright */
+    /* Trait de séparation */
+    .mindly-footer .footer-divider {
+        margin: var(--wp--preset--spacing--l) auto;
+    }
+
+    /* Réseaux sociaux au-dessus du copyright */
     .mindly-footer .footer-bottom {
         flex-direction: column-reverse;
         align-items: center;
         gap: var(--wp--preset--spacing--l);
     }
 
-    /* Centrage des réseaux sociaux */
     .mindly-footer .footer-social {
         justify-content: center;
     }
 
-    /* Copyright */
+    .mindly-footer .footer-social .wp-social-link :is(a, button)::before {
+        width: 26px;
+        height: 26px;
+    }
+
     .mindly-footer .footer-bottom p {
         text-align: center;
-        font-size: var(--wp--preset--font-size--petit);
     }
-}  
+}
+
+/* =====================================
+   FOCUS CLAVIER
+   ===================================== */
+
 /* Suppression du cadre au clic sur tous les écrans */
 .mindly-footer button:focus:not(:focus-visible),
 .mindly-footer a:focus:not(:focus-visible) {
     outline: none !important;
     box-shadow: none !important;
 }
+
 /* Logo du footer : cadre rose au clavier uniquement */
 .mindly-footer .wp-block-site-logo a:focus-visible {
     outline: 2px solid var(--wp--preset--color--accent);
