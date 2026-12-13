@@ -1,16 +1,40 @@
 /* ========================================
    HEADER - MINDLY
+   Ordinateur : pilule violette posée sur la page
+   Tablette et mobile : barre violette pleine largeur + menu burger
 ======================================== */
 
-/* Styles généraux */
-/* Masquer Accueil et Inscription sur ordinateur */
-@media (min-width: 1025px) {
-    .mindly-header .mobile-only {
-        display: none;
-    }
+/* Le header lui-même est transparent : c'est la barre à l'intérieur qui est violette */
+.mindly-header {
+    position: relative;
+    z-index: 10;
 }
 
-/* Effets de survol */
+.mindly-header__barre {
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Logo : affiché comme un bloc (sinon un petit espace sous l'image le fait remonter) */
+.mindly-header .wp-block-site-logo,
+.mindly-header .wp-block-site-logo a {
+    display: block;
+    line-height: 0;
+}
+
+/* Dans l'éditeur, le cadre de redimensionnement du logo ne doit pas imposer sa taille */
+.mindly-header .wp-block-site-logo .components-resizable-box__container {
+    width: auto !important;
+    height: auto !important;
+}
+
+/* Taille du logo sur ordinateur (Figma : 111 x 85 px) */
+.mindly-header .wp-block-site-logo img {
+    display: block;
+    width: 111px !important;
+    height: auto !important;
+}
+
 /* Transition des liens */
 .mindly-header .wp-block-navigation-item > a {
     transition: color var(--wp--custom--transition);
@@ -24,180 +48,203 @@
     outline: none;
 }
 
-/* Responsive tablette */
+/* ========================================
+   ORDINATEUR (plus de 1024 px)
+======================================== */
+@media (min-width: 1025px) {
+
+    /* Espace autour de la pilule (Figma : 39 px en haut, 81 px sur les côtés) */
+    .mindly-header {
+        padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--xxl) 0;
+    }
+
+    /* La pilule (Figma : 1278 x 105 px, arrondi 60 px) */
+    .mindly-header__barre {
+        max-width: 1278px;
+        min-height: 105px;
+        margin-inline: auto;
+        padding: 0 var(--wp--preset--spacing--xxl);
+        border-radius: var(--wp--custom--arrondis--l);
+    }
+
+    /* Masquer Inscription (et les autres liens « mobile-only ») sur ordinateur */
+    .mindly-header .mobile-only {
+        display: none;
+    }
+}
+
+/* ========================================
+   TABLETTE ET MOBILE (1024 px et moins)
+======================================== */
 @media (max-width: 1024px) {
 
-    /* Afficher le bouton hamburger */
+    /* Barre pleine largeur, sans arrondi (84 px de haut) */
+    .mindly-header__barre {
+        min-height: 84px;
+        padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l);
+        border-radius: 0;
+    }
+
+    /* Logo en mobile : 88 px de large (68 px de haut) */
+    .mindly-header .wp-block-site-logo img {
+        width: 88px !important;
+    }
+
+    /* Afficher le bouton hamburger (zone cliquable de 48 px) */
     .mindly-header .wp-block-navigation__responsive-container-open {
         display: flex !important;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
     }
-    
-/* Taille de l'icône hamburger */
-.mindly-header .wp-block-navigation__responsive-container-open svg {
-    width: 44px !important;
-    height: 44px !important;
-}
+
+    /* Taille de l'icône hamburger */
+    .mindly-header .wp-block-navigation__responsive-container-open svg {
+        width: 40px;
+        height: 40px;
+    }
 
     /* Masquer le menu horizontal lorsqu'il est fermé */
     .mindly-header .wp-block-navigation__responsive-container:not(.is-menu-open) {
         display: none !important;
     }
-/* Contenu du menu ouvert */
-.mindly-header .is-menu-open
-.wp-block-navigation__responsive-container-content {
-    align-items: flex-start !important;
-    padding-top: 100px !important;
-}
 
-/* Organisation verticale des liens */
-.mindly-header .is-menu-open .wp-block-navigation__container {
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch !important;
-    gap: 0 !important;
-}
+    /* ---------- Menu ouvert ---------- */
 
-/* Liens du menu */
-.mindly-header .is-menu-open .wp-block-navigation-item {
-    width: 100%;
-}
-
-/* Apparence des liens classiques */
-.mindly-header .is-menu-open
-.wp-block-navigation-item:not(.menu-connexion):not(.menu-inscription)
-> a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 20px 0;
-    font-size: 32px;
-    border-bottom: 1px solid var(--wp--preset--color--accent-clair);
-}
-
-/* Flèches à droite des liens */
-.mindly-header .is-menu-open
-.wp-block-navigation-item:not(.menu-connexion):not(.menu-inscription)
-> a::after {
-    content: "\2192";
-    font-family: Arial, sans-serif;
-    font-size: 22px;
-}
-
-/* Styles communs aux deux boutons */
-.mindly-header .is-menu-open .menu-connexion > a,
-.mindly-header .is-menu-open .menu-inscription > a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    min-height: 54px;
-    border-radius: 100px;
-    font-size: 20px;
-    box-sizing: border-box;
-    text-decoration: none;
-}
-
-/* Bouton Connexion */
-.mindly-header .is-menu-open .menu-connexion > a {
-    margin-top: 36px;
-    background-color: var(--wp--preset--color--accent-clair);
-    color: var(--wp--preset--color--principale);
-}
-
-/* Bouton Inscription */
-.mindly-header .is-menu-open .menu-inscription > a {
-    margin-top: 14px;
-    background-color: transparent;
-    color: var(--wp--preset--color--accent-clair);
-    border: 2px solid var(--wp--preset--color--accent-clair);
-}
-
-/* Survol et clavier du bouton Connexion */
-.mindly-header .is-menu-open .menu-connexion > a:hover,
-.mindly-header .is-menu-open .menu-connexion > a:focus-visible {
-    background-color: var(--wp--preset--color--accent);
-    border: 2px solid var(--wp--preset--color--accent-clair);
-    color: var(--wp--preset--color--principale) !important;
-    outline: none;
-}
-
-/* Survol et clavier du bouton Inscription */
-.mindly-header .is-menu-open .menu-inscription > a:hover,
-.mindly-header .is-menu-open .menu-inscription > a:focus-visible {
-    background-color: var(--wp--preset--color--accent);
-    border: 2px solid var(--wp--preset--color--accent-clair);
-    color: var(--wp--preset--color--accent-clair) !important;
-    outline: none;
-}
-
-/* Logo du menu ouvert */
-.mindly-header .is-menu-open
-.wp-block-navigation__responsive-dialog::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 70px;
-    height: 70px;
-    background-image: url("../../img/logo-mindly.svg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-/* Positionnement du logo et de la croix */
-.mindly-header .is-menu-open
-.wp-block-navigation__responsive-dialog {
-    position: relative;
-}
-
-/* Bouton de fermeture */
-.mindly-header .is-menu-open
-.wp-block-navigation__responsive-container-close {
-    width: 44px;
-    height: 44px;
-    top: 13px;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Taille de la croix */
-.mindly-header .is-menu-open
-.wp-block-navigation__responsive-container-close svg {
-    width: 32px;
-    height: 32px;
-}
-}
-
-/* Responsive mobile */
-@media (max-width: 599px) {
-
-    /* Hauteur du header */
-    .mindly-header {
-        min-height: 80px !important;
-        padding: 0 20px !important;
-        box-sizing: border-box;
+    /* Mêmes marges que la barre fermée : le logo et la croix restent à la même place */
+    .mindly-header .wp-block-navigation__responsive-container.is-menu-open {
+        padding: var(--wp--preset--spacing--s) var(--wp--preset--spacing--l) !important;
     }
 
-    /* Taille du logo */
-    .mindly-header .wp-block-site-logo img {
-        width: 80px !important;
-        height: auto;
+    .mindly-header .is-menu-open .wp-block-navigation__responsive-dialog {
+        position: relative;
     }
 
-    /* Zone cliquable du bouton hamburger */
-    .mindly-header .wp-block-navigation__responsive-container-open {
-        width: 44px;
-        height: 44px;
+    /* Logo du menu ouvert */
+    .mindly-header .is-menu-open .wp-block-navigation__responsive-dialog::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 88px;
+        height: 68px;
+        background-image: url("../../img/logo-mindly.svg?v=2");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: left center;
+    }
+
+    /* Bouton de fermeture (croix), centré à la hauteur du logo */
+    .mindly-header .is-menu-open .wp-block-navigation__responsive-container-close {
+        top: 10px;
+        right: 0;
+        width: 48px;
+        height: 48px;
+        display: flex;
         align-items: center;
         justify-content: center;
     }
+
+    .mindly-header .is-menu-open .wp-block-navigation__responsive-container-close svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Les liens commencent sous le logo (68 px + 40 px d'espace) */
+    .mindly-header .is-menu-open .wp-block-navigation__responsive-container-content {
+        align-items: flex-start !important;
+        padding-top: calc(68px + var(--wp--preset--spacing--xl)) !important;
+    }
+
+    /* Liens les uns sous les autres */
+    .mindly-header .is-menu-open .wp-block-navigation__container {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 0 !important;
+    }
+
+    .mindly-header .is-menu-open .wp-block-navigation-item {
+        width: 100%;
+    }
+
+    /* Liens de pages : grand texte + trait vert dessous (Figma : Manrope 28 px) */
+    .mindly-header .is-menu-open
+    .wp-block-navigation-item:not(.menu-connexion):not(.menu-inscription) > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: var(--wp--preset--spacing--m) 0;
+        font-size: 1.75rem;
+        line-height: 1.2;
+        border-bottom: 1px solid var(--wp--preset--color--accent-clair);
+    }
+
+    /* Flèche à droite des liens : le SVG sert de masque, il prend la couleur du lien */
+    .mindly-header .is-menu-open
+    .wp-block-navigation-item:not(.menu-connexion):not(.menu-inscription) > a::after {
+        content: "";
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        margin-block: -7px;
+        background-color: currentColor;
+        -webkit-mask: url("../../img/fleche-menu.svg") center / contain no-repeat;
+        mask: url("../../img/fleche-menu.svg") center / contain no-repeat;
+    }
+
+    /* Boutons Connexion et Inscription : pleins verts (Figma : 54 px de haut) */
+    .mindly-header .is-menu-open .menu-connexion > a,
+    .mindly-header .is-menu-open .menu-inscription > a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 54px;
+        padding: 20px var(--wp--preset--spacing--l);
+        box-sizing: border-box;
+        background-color: var(--wp--preset--color--accent-clair);
+        color: var(--wp--preset--color--principale) !important;
+        border: 2px solid var(--wp--preset--color--accent-clair);
+        border-radius: var(--wp--custom--arrondi-bouton);
+        font-family: var(--wp--preset--font-family--titres);
+        font-size: var(--wp--preset--font-size--petit);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition:
+            background-color var(--wp--custom--transition),
+            color var(--wp--custom--transition);
+    }
+
+    .mindly-header .is-menu-open .menu-connexion > a {
+        margin-top: var(--wp--preset--spacing--xl);
+    }
+
+    .mindly-header .is-menu-open .menu-inscription > a {
+        margin-top: var(--wp--preset--spacing--m);
+    }
+
+    /* Survol et clavier des boutons : inversion (contour vert, texte vert) */
+    .mindly-header .is-menu-open .menu-connexion > a:hover,
+    .mindly-header .is-menu-open .menu-connexion > a:focus-visible,
+    .mindly-header .is-menu-open .menu-inscription > a:hover,
+    .mindly-header .is-menu-open .menu-inscription > a:focus-visible {
+        background-color: transparent;
+        color: var(--wp--preset--color--accent-clair) !important;
+        outline: none;
+    }
 }
 
-/* Suppression du cadre au clic sur tous les écrans */
+/* ========================================
+   FOCUS CLAVIER (tous les écrans)
+======================================== */
+
+/* Suppression du cadre au clic */
 .mindly-header button:focus:not(:focus-visible),
 .mindly-header a:focus:not(:focus-visible) {
     outline: none !important;
