@@ -20,3 +20,18 @@
   border-color: var(--wp--preset--color--principale);
   outline: none;
 }
+/* Variante verte (Figma : « Voir les actualités », « Commencer à agir ») :
+   fond vert et texte violet ; au survol, inversion (fond violet, texte vert).
+   À ajouter dans Gutenberg : bouton > Avancé > Classe CSS « bouton-vert ». */
+.wp-block-button.bouton-vert .wp-block-button__link {
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+  border-color: var(--wp--preset--color--accent-clair);
+}
+
+.wp-block-button.bouton-vert .wp-block-button__link:hover,
+.wp-block-button.bouton-vert .wp-block-button__link:focus-visible {
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+  border-color: var(--wp--preset--color--principale);
+}
