@@ -6,175 +6,70 @@
 
 
 /* ---------------------------------------------------------------------
-   PAGE À PROPOS — Profils de l'équipe
-   Trois panneaux (Équipe, Sarah, Ioana) : un seul est visible.
-   Les portraits de côté sont des liens (#equipe, #sarah, #ioana).
+   PAGE À PROPOS — Cartes de l'équipe (Sarah et Ioana)
 
-   Animation (comme le « Smart animate » de Figma, 0,5 s) :
-   chaque photo glisse de son ancienne place vers sa nouvelle place,
-   en tournant et en s'éclairant ou s'assombrissant, pendant que
-   le texte change en fondu.
+   Chaque carte a deux états :
+   - fermée : la photo et le nom ;
+   - ouverte : la photo et la description.
 
-   Technique « FLIP » :
-   1. on mesure où est chaque photo AVANT le changement ;
-   2. on change de panneau ;
-   3. on mesure où est chaque photo APRÈS ;
-   4. on fait partir chaque photo de son ancienne place et on l'anime
-      jusqu'à la nouvelle.
+   Ce fichier ajoute dans chaque carte un bouton flèche. Un clic sur la
+   flèche (ou n'importe où sur la carte) ouvre ou ferme la carte.
+   Le mouvement lui-même (1,5 s) est entièrement fait en CSS, dans
+   apropos.css : ici, on ajoute ou on retire seulement la classe
+   « est-ouverte ».
+
+   Sans JavaScript, la carte montre tout (photo, nom et description) :
+   le contenu reste lisible.
    --------------------------------------------------------------------- */
 
-const equipe = document.querySelector('.apropos-equipe');
+const cartesMembres = document.querySelectorAll('.carte-membre');
 
-// Ce code ne s'exécute que sur la page qui contient la section équipe.
-if (equipe) {
-  const panneaux = equipe.querySelectorAll('.equipe-panneau');
-  const DUREE = 500;                                   // 0,5 s, comme dans Figma
-  const COURBE = 'cubic-bezier(0.42, 0, 0.58, 1)';     // « ease in and out » de Figma
+cartesMembres.forEach((carte, numero) => {
+  const description = carte.querySelector('.membre-description');
+  const titre = carte.querySelector('.membre-nom h3');
 
-  // Les personnes qui ont demandé moins d'animations n'en ont pas.
-  const moinsAnimations = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Le panneau actuellement visible.
-  function panneauVisible() {
-    return equipe.querySelector('.equipe-panneau:not([hidden])');
+  // Sans description, il n'y a rien à dévoiler : on laisse la carte telle quelle.
+  if (!description) {
+    return;
   }
 
-  // Qui est sur cette photo ? Le portrait du centre représente la personne
-  // du panneau ; un portrait de côté, la personne vers qui son lien mène.
-  function personne(photo) {
-    if (photo.classList.contains('portrait-centre')) {
-      return photo.closest('.equipe-panneau').id;
-    }
-    const lien = photo.querySelector('a');
-    return lien ? lien.getAttribute('href').slice(1) : null;
+  // La description a besoin d'un identifiant pour que le bouton puisse dire
+  // qu'il la contrôle (aria-controls).
+  if (!description.id) {
+    description.id = 'membre-description-' + (numero + 1);
   }
 
-  // Mesure la position, la taille, la rotation et la luminosité de
-  // chaque photo d'un panneau.
-  function mesurer(panneau) {
-    const mesures = {};
-    panneau.querySelectorAll('.portrait-centre, .portrait-gauche, .portrait-droite').forEach((photo) => {
-      const cadre = photo.getBoundingClientRect();
-      const styleImage = getComputedStyle(photo.querySelector('img'));
-      const rotation = getComputedStyle(photo).rotate;
-      mesures[personne(photo)] = {
-        x: cadre.left + cadre.width / 2,              // centre de la photo
-        y: cadre.top + cadre.height / 2,
-        largeur: photo.offsetWidth,
-        rotation: rotation === 'none' ? '0deg' : rotation,
-        filtre: styleImage.filter,
-      };
-    });
-    return mesures;
+  const nom = titre ? titre.textContent.trim() : 'ce membre';
+
+  // Le bouton flèche
+  const bouton = document.createElement('button');
+  bouton.type = 'button';
+  bouton.className = 'membre-fleche';
+  bouton.setAttribute('aria-controls', description.id);
+  carte.appendChild(bouton);
+
+  // Met la carte dans l'état demandé (true = ouverte).
+  // Les lecteurs d'écran lisent seulement ce qui est visible :
+  // le nom quand la carte est fermée, la description quand elle est ouverte.
+  function changerEtat(ouverte) {
+    carte.classList.toggle('est-ouverte', ouverte);
+    bouton.setAttribute('aria-expanded', String(ouverte));
+    bouton.setAttribute(
+      'aria-label',
+      (ouverte ? 'Masquer la présentation de ' : 'Lire la présentation de ') + nom
+    );
+    description.setAttribute('aria-hidden', String(!ouverte));
   }
 
-  // Affiche le panneau demandé et cache les autres (sans animation).
-  function montrer(id) {
-    panneaux.forEach((panneau) => {
-      panneau.hidden = panneau.id !== id;
-    });
-  }
+  // État de départ : fermée. La classe « est-animee » active la mise en
+  // page animée du CSS (elle n'est là que si ce code tourne).
+  changerEtat(false);
+  carte.classList.add('est-animee');
 
-  // Change de panneau avec l'animation.
-  function changerPanneau(id) {
-    const ancien = panneauVisible();
-    const nouveau = document.getElementById(id);
-    if (!nouveau || ancien === nouveau) {
-      return;
-    }
-
-    if (moinsAnimations.matches || !ancien) {
-      montrer(id);
-    } else {
-      // 1. Avant
-      const avant = mesurer(ancien);
-      const hauteurAvant = equipe.offsetHeight;
-
-      // 2. Changement
-      montrer(id);
-
-      // 3. Après
-      const apres = mesurer(nouveau);
-      const hauteurApres = equipe.offsetHeight;
-
-      // 4. Chaque photo part de son ancienne place
-      nouveau.querySelectorAll('.portrait-centre, .portrait-gauche, .portrait-droite').forEach((photo) => {
-        const qui = personne(photo);
-        const de = avant[qui];
-        const vers = apres[qui];
-        if (!de || !vers) {
-          return;
-        }
-
-        photo.animate(
-          [
-            {
-              translate: (de.x - vers.x) + 'px ' + (de.y - vers.y) + 'px',
-              scale: de.largeur / vers.largeur,
-              rotate: de.rotation,
-            },
-            { translate: '0px 0px', scale: 1, rotate: vers.rotation },
-          ],
-          { duration: DUREE, easing: COURBE }
-        );
-
-        photo.querySelector('img').animate(
-          [{ filter: de.filtre }, { filter: vers.filtre }],
-          { duration: DUREE, easing: COURBE }
-        );
-      });
-
-      // Le texte apparaît en fondu, un peu après le début du mouvement
-      nouveau.querySelectorAll('h2, p').forEach((texte) => {
-        texte.animate(
-          [{ opacity: 0 }, { opacity: 1 }],
-          { duration: DUREE * 0.7, delay: DUREE * 0.3, easing: COURBE, fill: 'backwards' }
-        );
-      });
-
-      // La hauteur de la section suit le texte, sans saut
-      equipe.animate(
-        [{ height: hauteurAvant + 'px' }, { height: hauteurApres + 'px' }],
-        { duration: DUREE, easing: COURBE }
-      );
-    }
-
-    // Le focus va sur le nom de la personne : au clavier ou avec un
-    // lecteur d'écran, on sait ce qui vient de s'afficher.
-    const titre = nouveau.querySelector('h2');
-    if (titre) {
-      titre.setAttribute('tabindex', '-1');
-      titre.focus({ preventScroll: true });
-    }
-  }
-
-  // Clic sur un portrait de côté.
-  equipe.addEventListener('click', (evenement) => {
-    const lien = evenement.target.closest('a[href^="#"]');
-    if (!lien) {
-      return;
-    }
-
-    const id = lien.getAttribute('href').slice(1);
-    const cible = document.getElementById(id);
-
-    // On ne réagit qu'aux liens qui mènent vers un panneau de la section.
-    if (!cible || !cible.classList.contains('equipe-panneau')) {
-      return;
-    }
-
-    evenement.preventDefault(); // pas de saut de page
-    changerPanneau(id);
+  // Un clic n'importe où sur la carte l'ouvre ou la ferme.
+  // Au clavier, la touche Entrée ou Espace sur la flèche fait la même chose
+  // (c'est un vrai bouton : le navigateur s'en occupe).
+  carte.addEventListener('click', () => {
+    changerEtat(!carte.classList.contains('est-ouverte'));
   });
-
-  // Au chargement : le panneau demandé dans l'adresse (ex. …/a-propos/#sarah),
-  // sinon celui de l'équipe. Pas d'animation à ce moment-là.
-  const demande = window.location.hash.slice(1);
-  const panneauDemande = demande ? document.getElementById(demande) : null;
-
-  if (panneauDemande && panneauDemande.classList.contains('equipe-panneau')) {
-    montrer(demande);
-  } else {
-    montrer('equipe');
-  }
-}
+});
