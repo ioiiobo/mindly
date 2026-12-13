@@ -1,5 +1,5 @@
 /* =====================================================================
-   PAGE D'ACCUEIL MINDLY
+   PAGE D'ACCUEIL MINDLY (nouvelles maquettes « Accueil PC » et « Accueil TEL »)
    ===================================================================== */
 
 
@@ -8,22 +8,21 @@
    ===================================================================== */
 
 .mindly-accueil {
-    /* Largeur du contenu de la maquette (zone texte ≈ 1000 px sur 1440) */
-    --accueil-largeur: 1000px;
+    /* Largeur du contenu des étapes (Figma : 165 px de marge à gauche sur 1440) */
+    --accueil-largeur: min(1110px, calc(100vw - 330px));
     --wp--style--global--content-size: var(--accueil-largeur);
 
     /* Marges sur les côtés quand l'écran est étroit */
-    --wp--style--root--padding-left: 24px;
-    --wp--style--root--padding-right: 24px;
+    --wp--style--root--padding-left: var(--wp--preset--spacing--l);
+    --wp--style--root--padding-right: var(--wp--preset--spacing--l);
 
-    /* Pastilles 01 / 02 / 03 */
+    /* Pastilles 01 / 02 / 03 : 60 px, à 40 px du titre */
     --pastille: 60px;
-    --pastille-ecart: 24px;                                       /* entre la pastille et le titre */
-    --pastille-decalage: calc(var(--pastille) + var(--pastille-ecart)); /* 84 px */
+    --pastille-ecart: var(--wp--preset--spacing--xl);
+    --pastille-decalage: calc(var(--pastille) + var(--pastille-ecart)); /* 100 px */
 
-    /* Espaces entre les sections (mesurés dans Figma) */
-    --ecart-avant-comprendre: 94px;
-    --ecart-avant-agir: 68px;
+    /* Espaces entre les grandes sections */
+    --ecart-section: var(--wp--preset--spacing--xxxl); /* 120 px */
 
     color: var(--wp--preset--color--texte);
     margin-block-start: 0;
@@ -35,41 +34,33 @@
     margin-block-start: 0;
 }
 
-/* Titres de section (H2) */
+/* Titres h1 et h2 de la page : violet clair (Figma) */
+.mindly-accueil h1,
 .mindly-accueil h2 {
-    font-size: 30px;
-    line-height: 1.2;
+    margin: 0;
+    color: var(--wp--preset--color--primaire-clair);
+}
+
+/* Titres h3 (« Les actualités récentes », « Comment ça fonctionne ? ») */
+.mindly-accueil h3 {
     margin: 0;
 }
 
-/* Textes courants */
-.mindly-accueil p {
-    line-height: 1.15;
-}
-
-/* Paragraphes des étapes : plus étroits que la zone de contenu,
-   mais alignés sur son bord gauche.
-   « !important » est nécessaire : WordPress centre les blocs des groupes
-   avec margin-left: auto !important.
-   Le calcul gère aussi la section verte, qui fait toute la largeur. */
+/* Paragraphes des étapes : alignés sur le bord gauche du contenu.
+   « !important » : WordPress centre les blocs des groupes
+   avec margin-left: auto !important. */
 .mindly-accueil .accueil-etape > p {
-    margin-left: max(0px, calc((100% - var(--accueil-largeur)) / 2)) !important;
-}
-
-.mindly-accueil .etape-informer > p {
-    max-width: 671px;
-}
-
-.mindly-accueil .etape-comprendre > p,
-.mindly-accueil .etape-agir > p {
     max-width: 640px;
+    margin-top: var(--wp--preset--spacing--l);
+    margin-bottom: 0;
+    margin-left: max(0px, calc((100% - var(--accueil-largeur)) / 2)) !important;
 }
 
 
 /* =====================================================================
    1. BANNIÈRE
-   (hauteur et marges intérieures réglées dans Gutenberg :
-    690 px, 136 px en haut, 13.5 vw à gauche)
+   Sur ordinateur, l'image passe derrière la pilule du menu
+   (voir la classe « sous-le-menu » dans header.css).
    ===================================================================== */
 
 .mindly-accueil .accueil-hero {
@@ -80,87 +71,56 @@
     margin-left: 0 !important;
 }
 
-/* Slogan : « petit » plus petit, « grand » plus grand */
+/* Slogan : « petit » plus petit, « grand » plus grand (Figma : 25 / 32 / 44 px) */
 .mindly-accueil .accueil-hero h1 {
-    max-width: 493px;
-    margin: 0;
-    font-size: 45px;
-    line-height: 1.15;
+    max-width: 520px;
+    font-size: var(--wp--preset--font-size--titre-1);
+    line-height: 1.2;
+    text-transform: uppercase;
 }
 
 .mindly-accueil .accueil-hero .mot-petit {
-    font-size: 35px;
+    font-size: 0.78em;
 }
 
 .mindly-accueil .accueil-hero .mot-grand {
-    font-size: 65px;
+    font-size: 1.375em;
 }
 
 
 /* =====================================================================
-   2. CONSTAT
-   Ordre des blocs : texte puis chiffres (bon ordre pour le téléphone).
-   Sur PC, row-reverse place la languette des chiffres à gauche.
+   2. CHIFFRES CLÉS
+   Ordinateur : grande bande violette, chiffres côte à côte.
+   Téléphone : titre sur fond crème, chiffres dans une carte violette.
    ===================================================================== */
 
-.mindly-accueil .accueil-constat > .wp-block-columns {
-    max-width: 1033px;
-    flex-direction: row-reverse;
-    align-items: flex-start;
-    gap: 149px;
-    margin-bottom: 0;
+/* Le globe n'existe plus dans la maquette */
+.mindly-accueil .accueil-globe {
+    display: none;
 }
 
-/* Colonne du texte */
-.mindly-accueil .accueil-constat .wp-block-column:first-child {
-    flex: 1 1 0;
-    padding-top: 76px;
+.mindly-accueil .accueil-constat > .wp-block-columns {
+    flex-direction: column;
+    gap: 0;
+    margin: 0 auto;
+}
+
+.mindly-accueil .accueil-constat .wp-block-column {
+    flex-basis: auto !important;
+    width: 100%;
 }
 
 .mindly-accueil .accueil-constat .wp-block-column:first-child > * {
     margin: 0;
 }
 
-.mindly-accueil .accueil-constat .wp-block-column:first-child > p {
-    margin-top: 17px;
-    font-size: 20px;
-}
-
-/* Image du globe */
-.mindly-accueil .accueil-globe {
-    margin-top: 51px !important;
-}
-
-.mindly-accueil .accueil-globe img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 526 / 373;
-    object-fit: cover;
-    border: 1px solid var(--wp--preset--color--accent-sombre);
-    border-radius: 30px;
-}
-
-/* Colonne des chiffres : languette mauve collée sous la bannière */
-.mindly-accueil .accueil-constat .wp-block-column:last-child {
-    flex: 0 0 363px;
-}
-
 .mindly-accueil .accueil-chiffres {
-    display: flex;
-    flex-direction: column;
-    gap: 70px;
-    min-height: 768px;
     margin: 0;
-    padding: 72px 43px 140px;
-    border-radius: 0 0 200px 200px;
-    text-align: center;
 }
 
 .mindly-accueil .accueil-chiffres > .wp-block-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     margin: 0;
     padding: 0;
 }
@@ -168,13 +128,15 @@
 .mindly-accueil .accueil-chiffres p {
     max-width: none;
     margin: 0;
-    font-size: 20px;
 }
 
 .mindly-accueil .accueil-chiffres .chiffre-valeur {
+    color: var(--wp--preset--color--accent-clair);
     font-family: var(--wp--preset--font-family--titres);
-    font-size: 50px;
-    line-height: normal;
+    font-size: var(--wp--preset--font-size--chiffre);
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
 }
 
 
@@ -183,20 +145,19 @@
    ===================================================================== */
 
 .mindly-accueil .accueil-etapes-intro {
-    margin-top: 108px;
+    margin-top: var(--ecart-section);
     text-align: center;
 }
 
 .mindly-accueil .accueil-etapes-intro p {
-    max-width: 598px;
-    margin-top: 9px;
+    max-width: 600px;
+    margin-top: var(--wp--preset--spacing--l);
     margin-bottom: 0;
-    font-size: 20px;
 }
 
 
 /* =====================================================================
-   4. ÉTAPES : PASTILLES ET FIL EN POINTILLÉS
+   4. ÉTAPES : PASTILLES
    ===================================================================== */
 
 .mindly-accueil .accueil-etape {
@@ -223,76 +184,16 @@
     background-color: var(--wp--preset--color--principale);
     color: var(--wp--preset--color--accent-clair);
     font-family: var(--wp--preset--font-family--titres);
-    font-size: 25px;
+    font-size: 1.25rem;
+    font-weight: 800;
     line-height: 1;
     position: relative;
     z-index: 1;
 }
 
-/* Pastille 02 : contour vert pour se détacher du fond vert */
+/* Pastille 02 : contour vert (Figma : 3 px) */
 .mindly-accueil .etape-comprendre .etape-pastille {
     border: 3px solid var(--wp--preset--color--accent-clair);
-}
-
-/* Paragraphe sous le titre de chaque étape */
-.mindly-accueil .accueil-etape > p {
-    margin-top: 17px;
-    margin-bottom: 0;
-    font-size: 20px;
-}
-
-/* Grand écran : la pastille sort dans la marge de gauche
-   et un fil en pointillés relie 01 → 02 → 03 */
-@media (min-width: 1200px) {
-
-    .mindly-accueil .etape-pastille {
-        margin-left: calc(-1 * var(--pastille-decalage));
-    }
-
-    .mindly-accueil .accueil-etape::before,
-    .mindly-accueil .accueil-etape::after {
-        position: absolute;
-        width: 2px;
-        background-image: repeating-linear-gradient(
-            to bottom,
-            var(--wp--preset--color--principale) 0 4px,
-            transparent 4px 10px
-        );
-    }
-
-    /* Position horizontale : centre des pastilles.
-       Étapes 01 et 03 (largeur du contenu) */
-    .mindly-accueil .etape-informer::after,
-    .mindly-accueil .etape-agir::before {
-        left: calc(-1 * var(--pastille-decalage) + var(--pastille) / 2 - 1px);
-    }
-
-    /* Étape 02 (pleine largeur) */
-    .mindly-accueil .etape-comprendre::before,
-    .mindly-accueil .etape-comprendre::after {
-        left: calc((100% - var(--accueil-largeur)) / 2 - var(--pastille-decalage) + var(--pastille) / 2 - 1px);
-    }
-
-    /* 01 → jusqu'au haut de la section verte */
-    .mindly-accueil .etape-informer::after {
-        content: "";
-        top: var(--pastille);
-        bottom: calc(-1 * var(--ecart-avant-comprendre));
-    }
-
-    /* Dans la section verte : du haut jusqu'à la pastille 02 */
-    .mindly-accueil .etape-comprendre::before {
-        content: "";
-        top: 0;
-        height: 47px;
-    }
-
-    /* 02 → jusqu'à la pastille 03 */
-    .mindly-accueil .etape-comprendre::after {
-        content: "";
-        top: calc(47px + var(--pastille));
-        bottom: calc(-1 * var(--ecart-avant-agir));
-    }
 }
 
 
@@ -301,25 +202,23 @@
    ===================================================================== */
 
 .mindly-accueil .etape-informer {
-    margin-top: 47px;
+    margin-top: var(--ecart-section);
 }
 
 .mindly-accueil .etape-informer > h3 {
-    margin-top: 77px;
-    margin-bottom: 0;
-    font-size: 30px;
-    line-height: 1.2;
+    margin-top: calc(var(--wp--preset--spacing--xl) + var(--wp--preset--spacing--s));
+    color: var(--wp--preset--color--texte);
 }
 
 .mindly-accueil .accueil-actus {
-    margin-top: 24px;
+    margin-top: calc(var(--wp--preset--spacing--xl) + var(--wp--preset--spacing--s));
 }
 
 /* Grille de 3 actualités */
 .mindly-accueil .accueil-actus .wp-block-post-template {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
+    gap: var(--wp--preset--spacing--xxl);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -328,7 +227,7 @@
 .mindly-accueil .accueil-actus .wp-block-post {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--wp--preset--spacing--m);
     margin: 0;
 }
 
@@ -336,36 +235,34 @@
     margin: 0;
 }
 
-/* Image : même format pour toutes, quelle que soit la photo d'origine */
-.mindly-accueil .accueil-actus .wp-block-post-featured-image {
-    margin-bottom: 5px;
-}
-
+/* Image : même format pour toutes (Figma : 320 x 206, arrondi 30 px, sans bordure) */
 .mindly-accueil .accueil-actus .wp-block-post-featured-image img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 305 / 190;
+    aspect-ratio: 320 / 206;
     object-fit: cover;
-    border: 2px solid var(--wp--preset--color--accent-sombre);
-    border-radius: 30px;
+    border-radius: var(--wp--custom--arrondis--m);
 }
 
 .mindly-accueil .accueil-actus .wp-block-post-date {
     color: var(--wp--preset--color--texte);
-    font-size: 15px;
-    line-height: normal;
+    font-size: var(--wp--preset--font-size--petit);
 }
 
+/* Titre de l'actualité (Figma : Manrope ExtraBold 20 px, violet clair) */
 .mindly-accueil .accueil-actus .wp-block-post-title {
-    font-size: 20px;
-    line-height: normal;
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: none;
 }
 
 .mindly-accueil .accueil-actus .wp-block-post-title a {
-    color: var(--wp--preset--color--principale);
+    color: var(--wp--preset--color--primaire-clair);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: color var(--wp--custom--transition);
 }
 
 .mindly-accueil .accueil-actus .wp-block-post-title a:hover,
@@ -375,44 +272,58 @@
 }
 
 .mindly-accueil .etape-informer > .wp-block-buttons {
-    margin-top: 35px;
+    margin-top: var(--wp--preset--spacing--xxl);
 }
 
 
 /* =====================================================================
-   6. ÉTAPE 02 – COMPRENDRE (FOND VERT + THÈMES)
+   6. ÉTAPE 02 – COMPRENDRE (BANDE VERTE + THÈMES)
    ===================================================================== */
 
 .mindly-accueil .etape-comprendre {
-    margin-top: var(--ecart-avant-comprendre);
-    padding-top: 47px;
-    padding-bottom: 76px;
-    border-radius: 0 60px 0 60px;
+    margin-top: var(--ecart-section);
+    padding-top: calc(var(--wp--preset--spacing--xxl) + var(--wp--preset--spacing--m));
+    padding-bottom: var(--wp--preset--spacing--xxxl);
+    border-radius: var(--wp--custom--arrondis--l) 0 var(--wp--custom--arrondis--l) 0;
 }
 
-/* Les 5 thèmes en pastilles (texte simple, sans lien) */
+/* Les 5 thèmes : liste à puces sur une ligne (Figma : Manrope ExtraBold 20 px) */
 .mindly-accueil .accueil-themes {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 34px;
+    gap: var(--wp--preset--spacing--m) var(--wp--preset--spacing--xl);
+    margin-top: calc(var(--wp--preset--spacing--xl) + var(--wp--preset--spacing--s)) !important;
     margin-bottom: 0;
+    margin-left: max(0px, calc((100% - var(--accueil-largeur)) / 2)) !important;
+    max-width: none !important; /* les 5 thèmes tiennent sur une ligne */
     padding: 0;
     list-style: none;
 }
 
 .mindly-accueil .accueil-themes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin: 0;
-    padding: 8px 16px;
-    border: 1px solid var(--wp--preset--color--accent-sombre);
-    border-radius: 50px;
-    color: var(--wp--preset--color--texte);
-    font-size: 15px;
-    line-height: normal;
+    color: var(--wp--preset--color--principale);
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+/* Puce ronde de 10 px */
+.mindly-accueil .accueil-themes li::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
 }
 
 .mindly-accueil .etape-comprendre > .wp-block-buttons {
-    margin-top: 93px;
+    margin-top: var(--wp--preset--spacing--xl);
 }
 
 
@@ -421,41 +332,44 @@
    ===================================================================== */
 
 .mindly-accueil .etape-agir {
-    margin-top: var(--ecart-avant-agir);
-    padding-bottom: 75px; /* + 19 px de marge du pied de page = 94 px */
+    margin-top: var(--ecart-section);
+    padding-bottom: var(--ecart-section);
 }
 
 .mindly-accueil .etape-agir > h3 {
-    margin-top: 78px;
-    margin-bottom: 0;
-    font-size: 25px;
-    line-height: normal;
+    margin-top: calc(var(--wp--preset--spacing--xl) + var(--wp--preset--spacing--s));
+    color: var(--wp--preset--color--principale);
 }
 
 .mindly-accueil .accueil-cartes {
-    justify-content: flex-start;
-    gap: 57px;
-    margin-top: 29px;
+    gap: var(--wp--preset--spacing--xl);
+    margin-top: var(--wp--preset--spacing--xl);
     margin-bottom: 0;
 }
 
 .mindly-accueil .accueil-cartes > .wp-block-column {
-    flex: 0 1 281px;
+    flex: 1 1 0;
 }
 
-/* Carte vert foncé */
+/* Carte vert foncé (Figma : arrondi 30 px, marge intérieure 40 px) */
 .mindly-accueil .carte-agir {
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--wp--preset--spacing--m);
     height: 100%;
-    min-height: 200px;
+    min-height: 249px;
     margin: 0;
-    padding: 17px 27px 24px;
-    border-radius: 30px;
+    padding: var(--wp--preset--spacing--xl);
+    border-radius: var(--wp--custom--arrondis--m);
 }
 
 .mindly-accueil .carte-agir > * {
     max-width: none;
     margin: 0;
+    /* « !important » : WordPress centre les blocs des groupes avec margin auto !important */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }
 
 /* Numéro et titre en vert clair */
@@ -463,236 +377,333 @@
 .mindly-accueil .carte-agir h4 {
     color: var(--wp--preset--color--accent-clair);
     font-family: var(--wp--preset--font-family--titres);
-    font-size: 20px;
-    line-height: normal;
+    font-weight: 800;
+    text-transform: none;
 }
 
-.mindly-accueil .carte-agir h4 + p {
-    margin-top: 11px;
-    font-size: 15px;
-    line-height: normal;
+.mindly-accueil .carte-agir .carte-numero {
+    font-size: var(--wp--preset--font-size--titre-1);
+    line-height: 1.2;
+}
+
+.mindly-accueil .carte-agir h4 {
+    margin-top: calc(-1 * var(--wp--preset--spacing--s));
+    font-size: 1.25rem;
+    line-height: 1.15;
 }
 
 .mindly-accueil .etape-agir > .wp-block-buttons {
-    margin-top: 59px;
+    margin-top: var(--wp--preset--spacing--xl);
 }
 
 
 /* =====================================================================
-   8. TABLETTE (782 px → 1199 px)
-   Pastilles à côté du titre, sans fil ; colonnes resserrées.
+   8. ORDINATEUR (1200 px et plus)
+   ===================================================================== */
+
+@media (min-width: 1200px) {
+
+    /* --- Bannière derrière la pilule du menu (Figma : 626 px de haut,
+           titre à 225 px du haut, 145 px du bord gauche) --- */
+    .mindly-accueil .accueil-hero {
+        min-height: 626px !important;
+        padding: 225px 10vw 80px !important;
+    }
+
+    /* --- Chiffres : grande bande violette arrondie en bas --- */
+    .mindly-accueil .accueil-constat {
+        background-color: var(--wp--preset--color--principale);
+        border-radius: 0 0 var(--wp--custom--arrondis--l) var(--wp--custom--arrondis--l);
+        padding: var(--wp--preset--spacing--xxxl) var(--wp--preset--spacing--l) calc(var(--wp--preset--spacing--xxxl) + var(--wp--preset--spacing--xl));
+    }
+
+    .mindly-accueil .accueil-constat > .wp-block-columns {
+        max-width: 1115px;
+    }
+
+    .mindly-accueil .accueil-constat h2 {
+        max-width: 729px;
+        color: var(--wp--preset--color--accent-clair);
+    }
+
+    .mindly-accueil .accueil-constat .wp-block-column:first-child > p {
+        max-width: 631px;
+        margin-top: var(--wp--preset--spacing--xl);
+        color: var(--wp--preset--color--fond);
+    }
+
+    /* Les chiffres sur une ligne, en 3 colonnes égales */
+    .mindly-accueil .accueil-chiffres {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--wp--preset--spacing--xl);
+        margin-top: calc(var(--wp--preset--spacing--xxxl) + var(--wp--preset--spacing--xl)) !important;
+        padding: 0;
+        background-color: transparent !important;
+        text-align: left;
+    }
+
+    .mindly-accueil .accueil-chiffres > .wp-block-group {
+        gap: var(--wp--preset--spacing--s);
+    }
+
+    .mindly-accueil .accueil-chiffres p {
+        text-align: left !important;
+    }
+
+    .mindly-accueil .accueil-chiffres p:not(.chiffre-valeur) {
+        max-width: 250px;
+        color: var(--wp--preset--color--fond);
+    }
+
+    /* --- Pastilles dans la marge de gauche + fil en pointillés --- */
+    .mindly-accueil .etape-pastille {
+        margin-left: calc(-1 * var(--pastille-decalage));
+    }
+
+    .mindly-accueil .accueil-etape::before,
+    .mindly-accueil .accueil-etape::after {
+        position: absolute;
+        width: 4px;
+        /* Points de 4 px tous les 16 px (Figma : trait de 4 px, tirets 2 / 14 arrondis) */
+        background: radial-gradient(circle, var(--wp--preset--color--principale) 2px, transparent 2.5px) center top / 4px 16px repeat-y;
+    }
+
+    /* Position horizontale : centre des pastilles.
+       Étapes 01 et 03 (largeur du contenu) */
+    .mindly-accueil .etape-informer::after,
+    .mindly-accueil .etape-agir::before {
+        left: calc((100% - var(--accueil-largeur)) / 2 - var(--pastille-decalage) + var(--pastille) / 2 - 2px);
+    }
+
+    /* Étape 02 (pleine largeur) */
+    .mindly-accueil .etape-comprendre::before,
+    .mindly-accueil .etape-comprendre::after {
+        left: calc((100% - var(--accueil-largeur)) / 2 - var(--pastille-decalage) + var(--pastille) / 2 - 2px);
+    }
+
+    /* 01 → jusqu'au haut de la bande verte */
+    .mindly-accueil .etape-informer::after {
+        content: "";
+        top: var(--pastille);
+        bottom: calc(-1 * var(--ecart-section));
+    }
+
+    /* Dans la bande verte : du haut jusqu'à la pastille 02 */
+    .mindly-accueil .etape-comprendre::before {
+        content: "";
+        top: 0;
+        height: calc(var(--wp--preset--spacing--xxl) + var(--wp--preset--spacing--m) - (var(--pastille) - 31px) / 2);
+    }
+
+    /* 02 → jusqu'à la pastille 03 */
+    .mindly-accueil .etape-comprendre::after {
+        content: "";
+        top: calc(var(--wp--preset--spacing--xxl) + var(--wp--preset--spacing--m) + var(--pastille) - (var(--pastille) - 31px) / 2);
+        bottom: calc(-1 * var(--ecart-section));
+    }
+
+    /* Le fil de l'étape 03 s'arrête au-dessus de la pastille */
+    .mindly-accueil .etape-agir::before {
+        content: none;
+    }
+}
+
+
+/* =====================================================================
+   9. TABLETTE (782 px → 1199 px)
+   Pastilles à côté du titre, sans fil ; chiffres dans une carte violette.
    ===================================================================== */
 
 @media (min-width: 782px) and (max-width: 1199px) {
 
-    .mindly-accueil .accueil-constat > .wp-block-columns {
-        gap: 60px;
+    .mindly-accueil {
+        --accueil-largeur: calc(100vw - 2 * var(--wp--preset--spacing--xl));
+        --pastille-ecart: var(--wp--preset--spacing--m);
     }
 
-    .mindly-accueil .accueil-constat .wp-block-column:last-child {
-        flex-basis: 320px;
+    .mindly-accueil .accueil-hero {
+        min-height: 480px !important;
+        padding: var(--wp--preset--spacing--xxl) var(--wp--preset--spacing--xl) !important;
     }
 
-    .mindly-accueil .accueil-actus .wp-block-post-template {
-        gap: 24px;
+    .mindly-accueil .accueil-constat {
+        padding-top: var(--wp--preset--spacing--xxl);
     }
 
+    .mindly-accueil .accueil-constat .wp-block-column:first-child > p {
+        margin-top: var(--wp--preset--spacing--m);
+    }
+
+    .mindly-accueil .accueil-chiffres {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--wp--preset--spacing--l);
+        margin-top: var(--wp--preset--spacing--xl) !important;
+        padding: var(--wp--preset--spacing--xl) var(--wp--preset--spacing--l);
+        border-radius: var(--wp--custom--arrondis--m);
+        text-align: center;
+    }
+
+    .mindly-accueil .accueil-chiffres > .wp-block-group {
+        gap: var(--wp--preset--spacing--s);
+    }
+
+    .mindly-accueil .accueil-actus .wp-block-post-template,
     .mindly-accueil .accueil-cartes {
-        gap: 24px;
-    }
-
-    .mindly-accueil .accueil-cartes > .wp-block-column {
-        flex: 1 1 0;
+        gap: var(--wp--preset--spacing--l);
     }
 }
 
 
 /* =====================================================================
-   9. TÉLÉPHONE (≤ 781 px)
-   Valeurs de la maquette « Accueil TEL ».
+   10. TÉLÉPHONE (781 px et moins) — maquette « Accueil TEL »
    ===================================================================== */
 
 @media (max-width: 781px) {
 
-    .mindly-accueil h2 {
-        font-size: 24px;
+    .mindly-accueil {
+        --accueil-largeur: calc(100vw - 2 * var(--wp--preset--spacing--l));
+        --pastille: 44px;
+        --pastille-ecart: 12px;
+        --ecart-section: calc(var(--wp--preset--spacing--xxl) - var(--wp--preset--spacing--m)); /* 64 px */
     }
 
-    .mindly-accueil p,
-    .mindly-accueil .accueil-etape > p {
-        font-size: 16px;
-        line-height: 1.1;
-    }
-
-    /* --- Bannière ---
+    /* --- Bannière (Figma : 255 px, titre à 18 px du haut) ---
        « !important » : la hauteur et les marges sont écrites
        directement sur le bloc par Gutenberg. */
     .mindly-accueil .accueil-hero {
-        min-height: 320px !important;
-        padding: 22px 13px !important;
+        min-height: 255px !important;
+        padding: 18px var(--wp--preset--spacing--l) !important;
     }
 
     .mindly-accueil .accueil-hero h1,
     .mindly-accueil .accueil-hero .mot-petit,
     .mindly-accueil .accueil-hero .mot-grand {
-        font-size: 28px;
+        font-size: 1.5rem;
     }
 
     .mindly-accueil .accueil-hero h1 {
-        max-width: 306px;
+        max-width: 340px;
     }
 
-    /* --- Constat : texte puis languette, globe masqué --- */
-    .mindly-accueil .accueil-constat > .wp-block-columns {
-        flex-direction: column;
-        gap: 32px;
-    }
-
-    .mindly-accueil .accueil-constat .wp-block-column:first-child {
-        padding-top: 40px;
+    /* --- Chiffres : titre sur fond crème, puis carte violette --- */
+    .mindly-accueil .accueil-constat {
+        padding-top: var(--wp--preset--spacing--m);
     }
 
     .mindly-accueil .accueil-constat .wp-block-column:first-child > p {
-        margin-top: 16px;
-        font-size: 16px;
-    }
-
-    .mindly-accueil .accueil-globe {
-        display: none;
-    }
-
-    .mindly-accueil .accueil-constat .wp-block-column:last-child {
-        flex-basis: auto;
-        width: 100%;
+        margin-top: var(--wp--preset--spacing--m);
     }
 
     .mindly-accueil .accueil-chiffres {
-        gap: 24px;
-        min-height: 0;
-        padding: 32px 24px 64px;
-        border-radius: 20px 20px 160px 160px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--l);
+        margin-top: calc(var(--wp--preset--spacing--xl) + var(--wp--preset--spacing--s)) !important;
+        padding: 32px var(--wp--preset--spacing--l) var(--wp--preset--spacing--xxl);
+        border-radius: var(--wp--custom--arrondis--s) var(--wp--custom--arrondis--s) var(--wp--custom--arrondis--xxl) var(--wp--custom--arrondis--xxl);
+        text-align: center;
     }
 
     .mindly-accueil .accueil-chiffres > .wp-block-group {
-        gap: 22px;
+        gap: var(--wp--preset--spacing--m);
     }
 
     .mindly-accueil .accueil-chiffres p {
-        font-size: 14px;
-        line-height: 1.1;
+        font-size: var(--wp--preset--font-size--petit);
+        line-height: 1.2;
     }
 
     .mindly-accueil .accueil-chiffres .chiffre-valeur {
-        font-size: 36px;
-        line-height: normal;
+        line-height: 1.2;
     }
 
     /* --- Intro --- */
-    .mindly-accueil .accueil-etapes-intro {
-        margin-top: 61px;
-    }
-
     .mindly-accueil .accueil-etapes-intro p {
-        margin-top: 15px;
-        font-size: 16px;
+        margin-top: var(--wp--preset--spacing--m);
     }
 
-    /* --- Étapes : pastilles plus petites --- */
-    .mindly-accueil {
-        --pastille: 44px;
-        --pastille-ecart: 12px;
-        --ecart-avant-comprendre: 23px;
-        --ecart-avant-agir: 32px;
-    }
-
-    .mindly-accueil .etape-pastille {
-        font-size: 20px;
-    }
-
+    /* --- Étapes --- */
     .mindly-accueil .accueil-etape > p {
-        margin-top: 16px;
+        margin-top: var(--wp--preset--spacing--m);
     }
 
     /* --- 01 S'informer : image à gauche, texte à droite --- */
-    .mindly-accueil .etape-informer {
-        margin-top: 58px;
-    }
-
     .mindly-accueil .etape-informer > h3 {
-        margin-top: 34px;
-        font-size: 20px;
-        line-height: normal;
+        margin-top: var(--wp--preset--spacing--xl);
     }
 
     .mindly-accueil .accueil-actus {
-        margin-top: 16px;
+        margin-top: var(--wp--preset--spacing--l);
     }
 
     .mindly-accueil .accueil-actus .wp-block-post-template {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: var(--wp--preset--spacing--l);
     }
 
     .mindly-accueil .accueil-actus .wp-block-post {
         display: grid;
         grid-template-columns: 120px 1fr;
         grid-template-rows: auto 1fr;
-        column-gap: 16px;
-        row-gap: 8px;
+        column-gap: var(--wp--preset--spacing--m);
+        row-gap: var(--wp--preset--spacing--s);
     }
 
     .mindly-accueil .accueil-actus .wp-block-post-featured-image {
         grid-column: 1;
         grid-row: 1 / span 2;
-        margin-bottom: 0;
     }
 
     .mindly-accueil .accueil-actus .wp-block-post-featured-image img {
         aspect-ratio: 120 / 84;
-        border-radius: 15px;
+        border-radius: var(--wp--custom--arrondis--xs);
     }
 
     .mindly-accueil .accueil-actus .wp-block-post-date {
         grid-column: 2;
-        font-size: 10px;
+        font-size: 0.75rem;
     }
 
     .mindly-accueil .accueil-actus .wp-block-post-title {
         grid-column: 2;
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .mindly-accueil .etape-informer > .wp-block-buttons {
-        margin-top: 14px;
+        margin-top: var(--wp--preset--spacing--l);
     }
 
-    /* --- 02 Comprendre --- */
+    /* --- 02 Comprendre : arrondi en haut à droite et en bas à gauche --- */
     .mindly-accueil .etape-comprendre {
         padding-top: 32px;
-        padding-bottom: 30px;
+        padding-bottom: 32px;
+        border-radius: 0 var(--wp--custom--arrondis--l) 0 var(--wp--custom--arrondis--l);
     }
 
     .mindly-accueil .accueil-themes {
-        gap: 8px;
+        flex-direction: column;
+        gap: var(--wp--preset--spacing--m);
+        margin-top: var(--wp--preset--spacing--xl) !important;
     }
 
     .mindly-accueil .etape-comprendre > .wp-block-buttons {
-        margin-top: 15px;
+        margin-top: var(--wp--preset--spacing--m);
     }
 
     /* --- 03 Agir : cartes empilées --- */
     .mindly-accueil .etape-agir {
-        padding-bottom: 11px; /* + 19 px de marge du pied de page = 30 px */
+        padding-bottom: var(--ecart-section);
     }
 
     .mindly-accueil .etape-agir > h3 {
-        margin-top: 34px;
-        font-size: 20px;
+        margin-top: var(--wp--preset--spacing--xl);
     }
 
     .mindly-accueil .accueil-cartes {
-        gap: 16px;
-        margin-top: 16px;
+        gap: var(--wp--preset--spacing--m);
+        margin-top: var(--wp--preset--spacing--m);
     }
 
     .mindly-accueil .accueil-cartes > .wp-block-column {
@@ -701,24 +712,24 @@
 
     .mindly-accueil .carte-agir {
         min-height: 0;
+        gap: var(--wp--preset--spacing--s);
         padding: 18px 20px;
     }
 
     .mindly-accueil .carte-agir .carte-numero {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .mindly-accueil .carte-agir h4 {
-        margin-top: 6px;
+        margin-top: 0;
     }
 
     .mindly-accueil .carte-agir h4 + p {
-        margin-top: 6px;
-        font-size: 14px;
-        line-height: 1.1;
+        font-size: var(--wp--preset--font-size--petit);
+        line-height: 1.2;
     }
 
     .mindly-accueil .etape-agir > .wp-block-buttons {
-        margin-top: 14px;
+        margin-top: var(--wp--preset--spacing--m);
     }
 }
