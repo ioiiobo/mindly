@@ -101,3 +101,67 @@ function mindly_charger_scripts() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'mindly_charger_scripts' );
+
+
+/* ===========================================================================
+ * 4. Textes de Profile Builder en français
+ * ===========================================================================
+ * L'extension Profile Builder (inscription et connexion) n'a pas de
+ * traduction française installée sur le serveur : ses textes restent en
+ * anglais. On traduit nous-mêmes ceux qui s'affichent sur les pages
+ * Inscription et Connexion.
+ *
+ * Le filtre « gettext » est appelé par WordPress pour chaque texte à
+ * traduire. On ne touche qu'aux textes de Profile Builder (domaine
+ * « profile-builder ») : si le texte est dans notre liste, on renvoie
+ * notre version française, sinon on laisse le texte tel quel.
+ * Les « %s », « %d », « %1$s »… sont remplacés par l'extension
+ * (un nombre, un nom d'utilisateur…) : il faut les garder. */
+
+function mindly_traduire_profile_builder( $traduction, $texte, $domaine ) {
+	if ( 'profile-builder' !== $domaine ) {
+		return $traduction;
+	}
+
+	$textes = array(
+		// Page Inscription
+		'Register'                                           => 'Inscription',
+		'Minimum length of %d characters.'                   => '%d caractères minimum.',
+		'This field is required'                             => 'Ce champ est obligatoire',
+		'There was an error in the submitted form'           => 'Le formulaire contient une erreur.',
+		'This username already exists.'                      => 'Ce nom d’utilisateur est déjà pris.',
+		'This username is invalid because it uses illegal characters.' => 'Ce nom d’utilisateur contient des caractères non autorisés.',
+		'Please enter a valid username.'                     => 'Entre un nom d’utilisateur valide.',
+		'This email is already in use.'                      => 'Cette adresse e-mail est déjà utilisée.',
+		'The email you entered is not a valid email address.' => 'Cette adresse e-mail n’est pas valide.',
+		'The password must have the minimum length of %s characters' => 'Le mot de passe doit contenir au moins %s caractères',
+		'The account %1$s has been successfully created!'    => 'Le compte %1$s a bien été créé !',
+		'Your account has been successfully created!'        => 'Ton compte a bien été créé !',
+		'Something went wrong while creating the user account, please try again.' => 'Un problème est survenu pendant la création du compte. Réessaie.',
+		"You are currently logged in as %1s. You don't need another account. %2s" => 'Tu utilises déjà le compte %1s. Tu n’as pas besoin d’un autre compte. %2s',
+		'Log out of this account.'                           => 'Se déconnecter.',
+
+		// Page Connexion
+		'Log In'                                             => 'Connexion',
+		'Username'                                           => 'Nom d’utilisateur',
+		'Password'                                           => 'Mot de passe',
+		'Remember Me'                                        => 'Se souvenir de moi',
+		'Lost your password?'                                => 'Mot de passe oublié ?',
+		'ERROR: '                                            => 'Erreur : ',
+		'ERROR:'                                             => 'Erreur :',
+		'The username field is empty'                        => 'Le nom d’utilisateur est vide',
+		'The password field is empty.'                       => 'Le mot de passe est vide.',
+		'Invalid username.'                                  => 'Ce nom d’utilisateur n’existe pas.',
+		'The password you entered is incorrect.'             => 'Le mot de passe est incorrect.',
+		'The credentials you entered are incorrect.'         => 'Le nom d’utilisateur ou le mot de passe est incorrect.',
+		'Both fields are empty.'                             => 'Les deux champs sont vides.',
+		'The username/email field is empty'                  => 'Le nom d’utilisateur est vide',
+		'Invalid username or email.'                         => 'Ce nom d’utilisateur n’existe pas.',
+		'You are currently logged in as %1$s. %2$s'          => 'Tu utilises le compte %1$s. %2$s',
+		'Log out of this account'                            => 'Se déconnecter',
+		'Logout'                                             => 'Déconnexion',
+	);
+
+	return $textes[ $texte ] ?? $traduction;
+}
+add_filter( 'gettext', 'mindly_traduire_profile_builder', 10, 3 );
