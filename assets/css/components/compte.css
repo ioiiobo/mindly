@@ -1,0 +1,548 @@
+/* =====================================================================
+   PAGES CONNEXION ET INSCRIPTION MINDLY
+   (maquettes « Connexion PC / TEL » et « Inscription PC / TEL »)
+
+   Les formulaires viennent de l'extension Profile Builder (conseillée
+   par le prof) : bloc « Register » et bloc « Login ».
+
+   Les deux pages ont la même structure Gutenberg :
+   .mindly-compte (.compte-inscription ou .compte-connexion)
+     └ .compte-carte
+         ├ figure.compte-image      (image décorative, cachée sur téléphone)
+         └ .compte-panneau          (panneau coloré avec le formulaire)
+             ├ h1
+             ├ .wppb-block-container > form.wppb-user-forms  (Profile Builder)
+             └ p.compte-lien
+/* =====================================================================
+   0. RÉGLAGES COMMUNS
+   ===================================================================== */
+
+.mindly-compte {
+    --compte-texte: var(--wp--preset--color--texte);
+    --compte-fond: var(--wp--preset--color--accent-clair);
+    --compte-bouton-fond: var(--wp--preset--color--principale);
+    --compte-bouton-texte: var(--wp--preset--color--accent-clair);
+
+    /* Largeur maximale du contenu (WordPress la limite sinon à 645 px) */
+    --wp--style--global--content-size: 1137px;
+
+    /* Marges sur les côtés quand l'écran est étroit */
+    --wp--style--root--padding-left: var(--wp--preset--spacing--l);
+    --wp--style--root--padding-right: var(--wp--preset--spacing--l);
+
+    margin-block-start: 0;
+    padding-top: var(--wp--preset--spacing--xxl);
+    padding-bottom: 130px;
+}
+
+
+/* =====================================================================
+   1. CARTE : IMAGE + PANNEAU
+   ===================================================================== */
+
+.mindly-compte .compte-carte {
+    position: relative;
+    display: flex;
+    margin-inline: auto !important;
+}
+
+/* Image décorative : elle remplit toute sa zone, arrondie */
+.compte-carte .compte-image {
+    margin: 0;
+}
+
+.compte-carte .compte-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--wp--custom--arrondis--m);
+}
+
+/* Panneau coloré : il passe au-dessus de l'image */
+.compte-carte .compte-panneau {
+    position: relative;
+    z-index: 1;
+    display: flex;              /* le lien du bas reste collé en bas du panneau */
+    flex-direction: column;
+    margin: 0;
+    border-radius: var(--wp--custom--arrondis--m);
+    background-color: var(--compte-fond);
+    color: var(--compte-texte);
+}
+
+.compte-panneau > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.compte-panneau h1 {
+    font-size: var(--wp--preset--font-size--titre-2);
+    line-height: 1.2;
+}
+
+/* Lien sous le formulaire : toujours en bas du panneau */
+.compte-panneau .compte-lien {
+    margin-top: auto;
+    font-size: var(--wp--preset--font-size--texte);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.compte-lien a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.compte-lien a:hover {
+    text-decoration-thickness: 2px;
+}
+
+
+/* =====================================================================
+   2. FORMULAIRES PROFILE BUILDER
+   Profile Builder écrit son propre HTML : une liste (ul > li) de champs
+   pour l'inscription, des paragraphes (p) pour la connexion.
+   On les habille comme dans la maquette : intitulés en majuscules,
+   champs soulignés, fond transparent.
+   ===================================================================== */
+
+/* Le conteneur du bloc prend toute la largeur du panneau */
+.compte-panneau .wppb-block-container {
+    width: 100%;
+}
+
+.compte-panneau .wppb-user-forms {
+    margin: 0;
+}
+
+/* Les listes de champs sans puces ni retrait */
+.compte-panneau .wppb-user-forms ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Un champ */
+.compte-panneau .wppb-form-field {
+    margin: 0;
+    padding: 0;
+}
+
+/* Intitulé au-dessus du champ.
+   « .mindly-compte » au début pour passer devant le CSS restant de
+   Profile Builder (texte noir de 18 px). */
+.mindly-compte .compte-panneau .wppb-form-field label,
+.mindly-compte .compte-panneau .wppb-password-subfield > label {
+    display: block;
+    margin: 0 0 var(--wp--preset--spacing--m);
+    font-family: var(--wp--preset--font-family--corps);
+    font-size: var(--wp--preset--font-size--petit);
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: inherit;
+}
+
+/* L'étoile « obligatoire » : discrète, même couleur que le texte */
+.compte-panneau .wppb-required {
+    margin-left: 2px;
+    color: inherit;
+}
+
+/* Champs de saisie : une simple ligne en dessous */
+.compte-panneau .wppb-user-forms input[type="text"],
+.compte-panneau .wppb-user-forms input[type="email"],
+.compte-panneau .wppb-user-forms input[type="password"] {
+    box-sizing: border-box;
+    width: 100% !important;
+    height: auto;
+    padding: 0 0 var(--wp--preset--spacing--s);
+    border: 0;
+    border-bottom: 1px solid var(--compte-texte);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    /* Couleur du texte tapé : on la force, car Chrome met le texte en noir
+       quand il remplit le champ tout seul (nom ou mot de passe enregistré) */
+    color: var(--compte-texte);
+    -webkit-text-fill-color: var(--compte-texte);
+    caret-color: var(--compte-texte);
+    font-family: var(--wp--preset--font-family--corps);
+    font-size: var(--wp--preset--font-size--petit);
+    line-height: 1.15;
+}
+
+/* Champs remplis automatiquement par le navigateur (nom, mot de passe
+   enregistrés) : Chrome leur met un fond bleu clair, on garde la couleur
+   du panneau. */
+.compte-panneau .wppb-user-forms input:-webkit-autofill,
+.compte-panneau .wppb-user-forms input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--compte-texte);
+    box-shadow: inset 0 0 0 1000px var(--compte-fond);
+    caret-color: var(--compte-texte);
+}
+
+.compte-panneau .wppb-password-field-container {
+    display: block;
+    width: 100%;
+}
+
+/* Champ actif : la ligne s'épaissit ; au clavier, un cadre en plus */
+.compte-panneau .wppb-user-forms input:focus {
+    border-bottom-width: 2px;
+    margin-bottom: -1px;
+    outline: none;
+}
+
+.compte-panneau .wppb-user-forms input[type="text"]:focus-visible,
+.compte-panneau .wppb-user-forms input[type="email"]:focus-visible,
+.compte-panneau .wppb-user-forms input[type="password"]:focus-visible {
+    outline: 2px solid var(--compte-texte);
+    outline-offset: 6px;
+    border-radius: 2px;
+}
+
+/* Petite aide sous un champ (« 8 caractères minimum ») */
+.compte-panneau .wppb-description-delimiter {
+    display: block;
+    margin-top: var(--wp--preset--spacing--s);
+    font-size: 0.75rem;
+    font-style: normal;
+    line-height: 1.2;
+}
+
+/* « Se souvenir de moi » (connexion) : la case à gauche du texte */
+.compte-panneau .login-remember {
+    display: flex;
+    align-items: center;
+    gap: var(--wp--preset--spacing--s);
+}
+
+/* Case « J'accepte les conditions » : la case à gauche du texte */
+.mindly-compte .compte-panneau .wppb-gdpr-checkbox label,
+.mindly-compte .compte-panneau .login-remember label {
+    display: flex;
+    align-items: center;
+    gap: var(--wp--preset--spacing--s);
+    margin: 0;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.compte-panneau .wppb-user-forms input[type="checkbox"] {
+    appearance: none;
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;             /* sinon le navigateur la met en noir */
+    cursor: pointer;
+}
+
+/* Cochée : un carré plein au centre */
+.compte-panneau .wppb-user-forms input[type="checkbox"]:checked {
+    background-color: currentColor;
+    box-shadow: inset 0 0 0 3px var(--compte-fond);
+}
+
+.compte-panneau .wppb-user-forms input[type="checkbox"]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Case « Send these credentials via email » : envoyer un mot de passe
+   par e-mail n'est pas une bonne pratique, on la cache. */
+.compte-panneau .wppb-send-credentials-checkbox {
+    display: none;
+}
+
+/* Bouton : même style que les boutons du thème, taille Figma.
+   Profile Builder garde un petit fichier CSS (même avec « Load CSS »
+   désactivé) qui donne au bouton un fond gris et un texte blanc en
+   « !important » : on écrit donc un sélecteur plus précis
+   (.compte-panneau.wp-block-group) et « !important » sur les couleurs. */
+.mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"] {
+    min-width: 223px;
+    min-height: 54px;
+    margin: 0;
+    padding: 18px 32px;
+    border: 2px solid var(--compte-bouton-fond);
+    border-radius: var(--wp--custom--arrondi-bouton);
+    background: var(--compte-bouton-fond) !important;
+    color: var(--compte-bouton-texte) !important;
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: var(--wp--preset--font-size--petit);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Survol et clavier : les couleurs s'inversent */
+.mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"]:hover,
+.mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"]:focus-visible {
+    background: var(--compte-bouton-texte) !important;
+    color: var(--compte-bouton-fond) !important;
+    outline: none;
+}
+
+.compte-panneau .wppb-user-forms .form-submit,
+.compte-panneau .wppb-user-forms .login-submit {
+    margin: 0;
+}
+
+/* Messages de Profile Builder (erreur, succès) */
+.compte-panneau .wppb-error,
+.compte-panneau .wppb-warning,
+.compte-panneau .wppb-success {
+    display: block;
+    margin: 0 0 var(--wp--preset--spacing--l);
+    padding: var(--wp--preset--spacing--m);
+    border: 2px solid currentColor;
+    border-radius: var(--wp--custom--arrondis--xs);
+    background: transparent;
+    color: inherit;
+    font-size: var(--wp--preset--font-size--petit);
+    line-height: 1.3;
+}
+
+/* Message d'erreur sous un champ */
+.compte-panneau .wppb-form-error {
+    display: block;
+    margin-top: var(--wp--preset--spacing--s);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.compte-panneau .wppb-form-error img {
+    display: none;  /* petite icône de l'extension, inutile */
+}
+
+
+/* =====================================================================
+   3. INSCRIPTION : PANNEAU VERT, IMAGE À GAUCHE
+   Figma : image 508 px + panneau 684 px qui la recouvre de 55 px.
+   ===================================================================== */
+
+.compte-inscription .compte-carte {
+    max-width: 1137px;
+    min-height: 563px;
+}
+
+.compte-inscription .compte-image {
+    flex: 0 0 44.7%;            /* 508 / 1137 */
+}
+
+/* L'arbre est à droite de l'image : on montre cette partie-là */
+.compte-inscription .compte-image img {
+    object-position: 90% 50%;
+}
+
+.compte-inscription .compte-panneau {
+    flex: 1;
+    margin-left: -55px;
+    padding: 43px 76px 45px 49px;
+}
+
+.compte-inscription h1 {
+    text-align: center;
+    color: var(--wp--preset--color--primaire-clair);
+}
+
+.compte-inscription .wppb-block-container {
+    margin-top: 70px;
+}
+
+/* Nom d'utilisateur et mot de passe côte à côte,
+   e-mail et case à cocher sur toute la largeur */
+.compte-inscription .wppb-register-user > ul:first-of-type {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 59px;
+}
+
+.compte-inscription .wppb-default-e-mail,
+.compte-inscription .wppb-gdpr-checkbox {
+    grid-column: 1 / -1;
+}
+
+.compte-inscription .wppb-gdpr-checkbox {
+    margin-top: -20px;
+}
+
+/* Bouton aligné à droite */
+.compte-inscription .wppb-register-user .form-submit {
+    margin-top: var(--wp--preset--spacing--xl);
+    text-align: right;
+}
+
+.compte-inscription .compte-lien {
+    padding-top: var(--wp--preset--spacing--l);
+    text-align: right;
+}
+
+
+/* =====================================================================
+   4. CONNEXION : PANNEAU VIOLET, IMAGE DERRIÈRE À DROITE
+   Figma : image 1001 px, panneau 516 px posé par-dessus à gauche.
+   ===================================================================== */
+
+.compte-connexion {
+    --compte-texte: var(--wp--preset--color--accent-clair);
+    --compte-fond: var(--wp--preset--color--principale);
+    --compte-bouton-fond: var(--wp--preset--color--accent-clair);
+    --compte-bouton-texte: var(--wp--preset--color--principale);
+}
+
+.compte-connexion .compte-carte {
+    max-width: 1001px;
+    min-height: 529px;
+}
+
+/* L'image remplit toute la carte, derrière le panneau */
+.compte-connexion .compte-image {
+    position: absolute;
+    inset: 0;
+}
+
+.compte-connexion .compte-panneau {
+    flex: 0 0 51.5%;            /* 516 / 1001 */
+    padding: 40px 56px 34px 57px;
+}
+
+.compte-connexion h1 {
+    color: var(--wp--preset--color--accent-clair);
+}
+
+.compte-connexion .wppb-block-container {
+    margin-top: 50px;
+}
+
+/* Champs les uns sous les autres, bouton centré
+   (le formulaire est dans un bloc « #wppb-login-wrap.wppb-user-forms ») */
+.compte-connexion .wppb-user-forms form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.compte-connexion .wppb-user-forms .login-remember {
+    margin-top: -16px;
+}
+
+.compte-connexion .wppb-user-forms .login-submit {
+    text-align: center;
+}
+
+/* Bouton vert : au survol, contour vert sur fond violet */
+.mindly-compte.compte-connexion .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"] {
+    border-color: var(--wp--preset--color--accent-clair);
+}
+
+.compte-connexion .compte-lien {
+    padding-top: var(--wp--preset--spacing--xl);
+}
+
+
+/* =====================================================================
+   5. TÉLÉPHONE (moins de 782 px) : Figma « TEL »
+   L'image disparaît, il ne reste que le panneau coloré.
+   ===================================================================== */
+
+@media (max-width: 781px) {
+    .mindly-compte {
+        padding-top: var(--wp--preset--spacing--xl);
+        padding-bottom: 51px;
+    }
+
+    .mindly-compte .compte-image {
+        display: none;
+    }
+
+    .compte-inscription .compte-panneau,
+    .compte-connexion .compte-panneau {
+        flex: 1;
+        margin-left: 0;
+        padding: 28px var(--wp--preset--spacing--l) 34px;
+    }
+
+    .compte-connexion .compte-panneau {
+        padding: 25px 20px;
+    }
+
+    .compte-inscription .compte-carte,
+    .compte-connexion .compte-carte {
+        min-height: 0;
+    }
+
+    .compte-panneau h1 {
+        font-size: var(--wp--preset--font-size--titre-1);
+    }
+
+    .compte-inscription h1 {
+        color: var(--wp--preset--color--principale);
+    }
+
+    .compte-inscription .wppb-block-container,
+    .compte-connexion .wppb-block-container {
+        margin-top: 30px;
+    }
+
+    /* Champs les uns sous les autres */
+    .compte-inscription .wppb-register-user > ul:first-of-type {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .compte-inscription .wppb-gdpr-checkbox {
+        margin-top: -8px;
+    }
+
+    .compte-connexion .wppb-user-forms form {
+        gap: 32px;
+    }
+
+    .mindly-compte .compte-panneau .wppb-form-field label,
+    .mindly-compte .compte-panneau .wppb-password-subfield > label {
+        margin-bottom: var(--wp--preset--spacing--l);
+    }
+
+    .mindly-compte .compte-panneau .wppb-form-field label,
+    .mindly-compte .compte-panneau .wppb-password-subfield > label,
+    .compte-panneau .wppb-user-forms input[type="text"],
+    .compte-panneau .wppb-user-forms input[type="email"],
+    .compte-panneau .wppb-user-forms input[type="password"] {
+        font-size: var(--wp--preset--font-size--texte);
+    }
+
+    .mindly-compte .compte-panneau .wppb-gdpr-checkbox label,
+    .mindly-compte .compte-panneau .login-remember label {
+        margin-bottom: 0;
+        font-size: var(--wp--preset--font-size--petit);
+    }
+
+    .compte-panneau .wppb-user-forms input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Boutons centrés */
+    .compte-inscription .wppb-register-user .form-submit {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .compte-panneau .compte-lien,
+    .compte-inscription .compte-lien {
+        padding-top: var(--wp--preset--spacing--l);
+        font-size: var(--wp--preset--font-size--petit);
+        text-align: center;
+    }
+}

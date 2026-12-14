@@ -121,18 +121,10 @@
         position: relative;
     }
 
-    /* Logo du menu ouvert */
-    .mindly-header .is-menu-open .wp-block-navigation__responsive-dialog::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 88px;
-        height: 68px;
-        background-image: url("../../img/logo-mindly.svg?v=2");
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: left center;
+       /* Logo du menu ouvert */
+    .mindly-header:has(.is-menu-open) .wp-block-site-logo {
+        position: relative;
+        z-index: 100001; /* le menu ouvert de WordPress est à 100000 */
     }
 
     /* Bouton de fermeture (croix), centré à la hauteur du logo */
