@@ -101,3 +101,22 @@ function mindly_charger_scripts() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'mindly_charger_scripts' );
+
+
+/* ===========================================================================
+ * 4. Charger quiz.js (le quiz des pages thème)
+ * =========================================================================== */
+
+function mindly_charger_quiz() {
+	wp_enqueue_script(
+		'mindly-quiz',
+		get_stylesheet_directory_uri() . '/assets/js/quiz.js',
+		array(),
+		mindly_version( 'assets/js/quiz.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mindly_charger_quiz' );

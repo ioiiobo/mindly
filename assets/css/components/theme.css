@@ -183,20 +183,37 @@
   max-width: 48px;
 }
 
-/* --- La grande icône pâle en filigrane --- */
+/* --- La grande icône pâle en filigrane, collée au bord droit de l'écran --- */
 .theme-section > .theme-filigrane {
   position: absolute;
   z-index: 0;
   top: 104px;
-  right: -80px;
-  width: 600px;
-  max-width: none;
+  right: 0;
+  width: 520px;
+  max-width: 40vw;
   margin: 0 !important;
   pointer-events: none; /* on peut cliquer « à travers » */
 }
+
+/* On remplace la largeur que Gutenberg a écrite sur l'image */
 .theme-filigrane img {
-  width: 100%;
-  height: auto;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+}
+
+/* Taille et position de chaque grande icône, d'après la maquette */
+#lire > .theme-filigrane {
+  top: 104px;
+  width: 512px;
+}
+#voir > .theme-filigrane {
+  top: 136px;
+  width: 453px;
+}
+#jouer > .theme-filigrane {
+  top: 181px;
+  width: 543px;
 }
 
 /* --- Contenu et boutons : 1180 px centrés, au-dessus du filigrane --- */
@@ -417,4 +434,219 @@
 /* Grand espace entre le texte d'intro et les colonnes Ressources / Impacts */
 .ressources-impacts > .wp-block-columns.legendes {
   margin-block-start: var(--wp--preset--spacing--xxl) !important;
+}
+/* ========================================
+   SECTION VOIR — vidéo + texte
+======================================== */
+
+.wp-block-columns.video-texte {
+  align-items: flex-start;
+  gap: var(--wp--preset--spacing--l);
+}
+
+/* Largeurs de la maquette : vidéo 634 px, texte 520 px */
+.video-texte > .wp-block-column:first-child {
+  flex: 0 1 634px !important;
+}
+.video-texte > .wp-block-column:last-child {
+  flex: 0 1 520px !important;
+}
+
+/* La vidéo aux coins arrondis */
+.video-texte .wp-block-embed {
+  margin: 0;
+}
+.video-texte .wp-block-embed__wrapper {
+  border-radius: var(--wp--custom--arrondi);
+  overflow: hidden;
+}
+
+/* Le texte à côté */
+.video-texte .wp-block-column:last-child p {
+  font-size: var(--wp--preset--font-size--petit);
+}
+/* Le texte important (<strong>) en gras dans les pages thème */
+.theme-section strong {
+  font-weight: 700;
+}
+/* ========================================
+   SECTION JOUER — le quiz
+======================================== */
+
+.wp-block-group.quiz {
+  max-width: 898px;
+  margin-inline: auto !important;
+}
+.quiz-etape > * {
+  max-width: none;
+  margin-inline: 0 !important;
+}
+
+/* La question */
+.quiz-question {
+  margin: 0 0 var(--wp--preset--spacing--xl);
+  padding-left: 45px;
+}
+
+/* Les réponses, les unes sous les autres */
+.quiz-etape .wp-block-buttons {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 50px;
+  counter-reset: reponse;
+}
+.quiz-etape .wp-block-button {
+  width: 100%;
+  counter-increment: reponse;
+}
+
+/* Une réponse = une grande pilule mauve foncé */
+.quiz-etape .wp-block-button__link {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  width: 100%;
+  min-height: 100px;
+  padding: var(--wp--preset--spacing--m) var(--wp--preset--spacing--xl) var(--wp--preset--spacing--m) 23px;
+  border-radius: 50px;
+  border-color: var(--wp--preset--color--principale);
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 400;
+  font-size: var(--wp--preset--font-size--texte-grand);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* La lettre a, b, c dans un rond vert clair */
+.quiz-etape .wp-block-button__link::before {
+  content: counter(reponse, lower-alpha);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+  font-weight: 800;
+}
+
+/* Survol : mauve un peu plus clair */
+.quiz-etape .wp-block-button__link:hover {
+  border-color: var(--wp--preset--color--primaire-clair);
+  background-color: var(--wp--preset--color--primaire-clair);
+  color: var(--wp--preset--color--accent-clair);
+}
+
+/* Contour visible au clavier (touche Tab) */
+.quiz-etape .wp-block-button__link:focus-visible {
+  outline: var(--wp--custom--contour) solid var(--wp--preset--color--principale);
+  outline-offset: 4px;
+}
+
+/* --- Avec JavaScript (quiz.js ajoute la classe « quiz-actif ») --- */
+
+/* Les 3 questions dans la même case : la zone garde la même hauteur */
+.wp-block-group.quiz.quiz-actif {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--wp--preset--spacing--xl);
+}
+.quiz-actif > * {
+  margin-block: 0 !important;
+}
+.quiz-actif > .quiz-etape {
+  grid-row: 1;
+  grid-column: 1;
+}
+.quiz-actif [hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+
+/* Bonne réponse : vert foncé */
+.quiz-etape .wp-block-button__link.est-juste {
+  border-color: var(--wp--preset--color--accent-sombre);
+  background-color: var(--wp--preset--color--accent-sombre);
+  color: var(--wp--preset--color--accent-clair);
+}
+
+/* Mauvaise réponse : bordeaux */
+.quiz-etape .wp-block-button__link.est-faux {
+  border-color: var(--wp--preset--color--erreur);
+  background-color: var(--wp--preset--color--erreur);
+  color: var(--wp--preset--color--fond);
+}
+
+/* Après la réponse : les autres choix pâlissent */
+.quiz-etape.est-repondue .wp-block-button__link:not(.est-juste):not(.est-faux) {
+  border-color: var(--wp--preset--color--principale);
+  background-color: var(--wp--preset--color--principale);
+  opacity: 0.5;
+}
+.quiz-etape.est-repondue .wp-block-button__link {
+  cursor: default;
+}
+
+/* Le message (« Bonne réponse ! »…) */
+.quiz-message {
+  min-height: 1.4em;
+  line-height: 1.4;
+  text-align: center;
+  font-family: var(--wp--preset--font-family--corps);
+  font-size: var(--wp--preset--font-size--texte-grand);
+  font-weight: 700;
+  color: var(--wp--preset--color--principale);
+}
+
+/* « Question suivante » : discret, contour seul */
+.quiz-suivant {
+  justify-self: center;
+  padding: 0.5rem 1.5rem;
+  border: 2px solid var(--wp--preset--color--principale);
+  border-radius: var(--wp--custom--arrondi-bouton);
+  background-color: transparent;
+  color: var(--wp--preset--color--principale);
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: var(--wp--preset--font-size--petit);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--wp--custom--transition);
+}
+.quiz-suivant:hover,
+.quiz-suivant:focus-visible {
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+}
+
+/* ========================================
+   FOND VERT PÂLE DES SECTIONS (Figma : « fond de section »)
+======================================== */
+
+/* isolation : le fond reste derrière le contenu de SA section */
+.wp-block-group.theme-section {
+  isolation: isolate;
+  padding-bottom: var(--wp--preset--spacing--xxl) !important;
+}
+
+/* Le fond : commence derrière la bande et descend jusqu'en bas de la section */
+.wp-block-group.theme-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 100px 0 0 0;
+  background-color: var(--wp--preset--color--tertiaire);
+}
+
+/* Les sections se touchent, comme dans la maquette */
+.theme-section + .theme-section,
+.theme-section + .theme-action {
+  margin-top: 0 !important;
 }
