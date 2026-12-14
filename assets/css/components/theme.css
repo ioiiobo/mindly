@@ -270,3 +270,151 @@
 .theme-affut > .wp-block-buttons {
   margin-top: var(--wp--preset--spacing--xl) !important;
 }
+/* ========================================
+   VÊTEMENTS — les étapes de fabrication
+======================================== */
+
+/* La grille : 2 colonnes, bien espacées */
+.wp-block-group.etapes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--wp--preset--spacing--xxl);
+  row-gap: var(--wp--preset--spacing--xxl);
+}
+
+/* Espace régulier entre les éléments d'une étape */
+.etape > * {
+  margin-block: 0;
+}
+.etape > * + * {
+  margin-block-start: var(--wp--preset--spacing--m) !important;
+}
+.etape > p {
+  font-size: var(--wp--preset--font-size--petit);
+}
+
+/* Ligne « icône + titre » */
+.wp-block-group.etape-entete {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--wp--preset--spacing--m);
+}
+
+/* L'icône dans un rond vert foncé */
+.etape-entete .wp-block-image {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: 50%;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+.etape-entete .wp-block-image img {
+  width: auto !important;
+  height: 26px !important;
+}
+
+/* Le titre de l'étape, en majuscules comme dans Figma */
+.etape-entete h3 {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: var(--wp--preset--font-size--texte-grand);
+}
+
+/* Les petites icônes mauves */
+.wp-block-gallery.etape-icones {
+  gap: var(--wp--preset--spacing--s) !important;
+}
+.wp-block-gallery.etape-icones figure.wp-block-image {
+  width: 26px !important;
+  flex-grow: 0 !important;
+  margin: 0;
+}
+.wp-block-gallery.etape-icones img {
+  width: 100%;
+  height: auto;
+}
+/* Ce qui est dans theme-contenu prend toute la largeur (pas les 645 px par défaut) */
+.theme-contenu > * {
+  max-width: none;
+}
+/* ========================================
+   VÊTEMENTS — Ressources et impacts
+======================================== */
+
+.wp-block-group.ressources-impacts {
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+}
+
+/* Pas de limite de 645 px dans ce bloc : tout part du bord gauche */
+.ressources-impacts > * {
+  max-width: none;
+  margin-block: 0;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.ressources-impacts > * + * {
+  margin-block-start: var(--wp--preset--spacing--m) !important;
+}
+.ressources-impacts > h3 {
+  text-transform: uppercase;
+}
+.ressources-impacts > p {
+  max-width: 640px;
+  font-size: var(--wp--preset--font-size--petit);
+}
+
+/* Les deux colonnes Ressources / Impacts */
+.wp-block-columns.legendes {
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+  gap: var(--wp--preset--spacing--xxl);
+}
+.legendes h4 {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--texte-grand);
+  text-transform: uppercase;
+}
+
+/* Les icônes avec leur légende dessous */
+.wp-block-gallery.legende-icones {
+  flex-wrap: nowrap;
+  gap: var(--wp--preset--spacing--l) !important;
+  margin-top: var(--wp--preset--spacing--l) !important;
+}
+.wp-block-gallery.legende-icones figure.wp-block-image {
+  width: 96px !important;
+  flex-grow: 0 !important;
+  align-items: center;
+  margin: 0;
+}
+.wp-block-gallery.legende-icones figure.wp-block-image img {
+  width: 36px !important;
+  height: auto !important;
+  flex: none !important;
+}
+
+/* WordPress pose la légende PAR-DESSUS l'image, avec un dégradé :
+   on la remet en dessous, en texte simple */
+.wp-block-gallery.legende-icones figure.wp-block-image::before {
+  display: none !important;
+}
+.wp-block-gallery.legende-icones figure.wp-block-image figcaption {
+  position: static !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin-top: var(--wp--preset--spacing--s);
+  padding: 0 !important;
+  background: none !important;
+  color: var(--wp--preset--color--texte) !important;
+  font-size: var(--wp--preset--font-size--petit);
+  text-align: center;
+  text-shadow: none !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+/* Grand espace entre le texte d'intro et les colonnes Ressources / Impacts */
+.ressources-impacts > .wp-block-columns.legendes {
+  margin-block-start: var(--wp--preset--spacing--xxl) !important;
+}
