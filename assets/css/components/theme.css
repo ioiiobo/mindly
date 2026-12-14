@@ -1,0 +1,272 @@
+/* =====================================================================
+   PAGES THÈME — styles communs aux 5 pages
+   (vêtements, plastique, appareils électroniques, gaspillage, publicité)
+   ===================================================================== */
+
+
+/* ========================================
+   HERO : retour, titre, 3 cartes
+======================================== */
+
+.theme-hero {
+  padding-top: var(--wp--preset--spacing--xl);
+}
+
+/* Le hero prend la largeur de la maquette (et pas les 645 px par défaut) */
+.wp-block-group.theme-hero {
+  max-width: 1272px;
+  margin-inline: auto !important;
+}
+
+/* « Retour aux thèmes » : à gauche, aligné sur le menu */
+.theme-hero > .bouton-retour {
+  max-width: 1272px;
+  margin-inline: auto !important;
+}
+
+/* La petite flèche « < » avant le texte, dessinée en CSS */
+.bouton-retour .wp-block-button__link::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.6em;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: 0.1em;
+}
+
+/* Le titre de la page */
+.theme-hero > h1 {
+  max-width: 600px;
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+  margin-inline: auto !important;
+  color: var(--wp--preset--color--primaire-clair);
+  font-size: var(--wp--preset--font-size--titre-1);
+}
+
+/* La rangée des 3 cartes */
+.theme-hero > .wp-block-columns.theme-acces {
+  max-width: 943px;
+  margin-top: var(--wp--preset--spacing--xxxxl) !important;
+  margin-inline: auto !important;
+  gap: 74px;
+}
+
+/* Chaque colonne étire sa carte : les 3 cartes ont la même hauteur */
+.theme-acces > .wp-block-column {
+  display: flex;
+}
+
+/* Une carte */
+.carte-acces {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  padding: var(--wp--preset--spacing--l);
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-sombre);
+  color: var(--wp--preset--color--fond);
+  text-align: center;
+}
+
+/* Espace régulier entre l'icône, le titre et le texte */
+.carte-acces > * {
+  margin-block: 0;
+}
+.carte-acces > * + * {
+  margin-block-start: var(--wp--preset--spacing--m) !important;
+}
+
+/* L'icône */
+.carte-acces .wp-block-image {
+  margin-inline: auto;
+}
+
+.carte-acces .wp-block-image img {
+  width: auto;
+  height: 48px;
+}
+
+/* « Lire », « Voir », « Jouer » */
+.carte-acces-titre {
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: var(--wp--preset--font-size--titre-3);
+  text-transform: uppercase;
+}
+.carte-acces-titre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la carte devient cliquable : le lien s'étend sur la carte entière */
+.carte-acces-titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Contour visible au clavier (touche Tab) */
+.carte-acces:has(a:focus-visible) {
+  outline: var(--wp--custom--contour) solid var(--wp--preset--color--accent-clair);
+  outline-offset: 4px;
+}
+
+/* Le texte de la carte */
+.carte-acces > p:last-child {
+  font-size: var(--wp--preset--font-size--petit);
+}
+/* ========================================
+   SECTIONS LIRE / VOIR / JOUER
+======================================== */
+
+.wp-block-group.theme-section {
+  position: relative;
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+  overflow-x: clip; /* la grande icône dépasse à droite sans créer de barre de défilement */
+  padding-inline: 0 !important;
+}
+
+/* --- La bande vert clair --- */
+.theme-section > .theme-entete {
+  position: relative;
+  max-width: none;
+  margin: 0 !important;
+  padding: 62px var(--wp--preset--spacing--xl) var(--wp--preset--spacing--xxl) 199px;
+  border-radius: 0 var(--wp--custom--arrondi) var(--wp--custom--arrondi) 0;
+  background-color: var(--wp--preset--color--accent-clair);
+}
+
+/* Titre et intro : à gauche, 701 px max (Figma), au-dessus du filigrane */
+.theme-entete > * {
+  position: relative;
+  z-index: 1;
+  max-width: 701px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.theme-entete > h2 {
+  margin-top: 0;
+}
+.theme-entete > p {
+  margin-top: var(--wp--preset--spacing--l) !important;
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 700;
+}
+
+/* --- La languette mauve qui pend du haut de la bande --- */
+.theme-entete > .theme-languette {
+  position: absolute;
+  top: 0;
+  left: 72px;
+  width: 76px;
+  height: 172px;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: var(--wp--preset--spacing--l);
+  border-radius: 0 0 38px 38px;
+  background-color: var(--wp--preset--color--principale);
+}
+.theme-languette .wp-block-image {
+  margin: 0;
+}
+
+.theme-languette img {
+  width: auto !important;
+  height: 40px !important;
+  max-width: 48px;
+}
+
+/* --- La grande icône pâle en filigrane --- */
+.theme-section > .theme-filigrane {
+  position: absolute;
+  z-index: 0;
+  top: 104px;
+  right: -80px;
+  width: 600px;
+  max-width: none;
+  margin: 0 !important;
+  pointer-events: none; /* on peut cliquer « à travers » */
+}
+.theme-filigrane img {
+  width: 100%;
+  height: auto;
+}
+
+/* --- Contenu et boutons : 1180 px centrés, au-dessus du filigrane --- */
+.theme-section > .theme-contenu,
+.theme-section > .theme-navigation {
+  position: relative;
+  z-index: 1;
+  max-width: min(1180px, calc(100% - 2 * var(--wp--preset--spacing--xl)));
+  margin-inline: auto !important;
+}
+.theme-section > .theme-contenu,
+.theme-section > .theme-navigation {
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+}
+
+/* Flèches des boutons précédent / suivant */
+.theme-navigation .wp-block-button:first-child .wp-block-button__link::before,
+.theme-navigation .wp-block-button:last-child .wp-block-button__link::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  vertical-align: 0.1em;
+}
+.theme-navigation .wp-block-button:first-child .wp-block-button__link::before {
+  margin-right: 0.6em;
+  transform: rotate(45deg);    /* pointe vers la gauche */
+}
+.theme-navigation .wp-block-button:last-child .wp-block-button__link::after {
+  margin-left: 0.6em;
+  transform: rotate(-135deg);  /* pointe vers la droite */
+}
+/* ========================================
+   BAS DE PAGE : « Et si tu passais à l'action ? »
+   et « Tu veux rester à l'affût ? »
+======================================== */
+
+/* Le bloc vert foncé, d'un bord à l'autre */
+.wp-block-group.theme-action {
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+  padding: var(--wp--preset--spacing--xxl) var(--wp--preset--spacing--xl) !important;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-sombre);
+  color: var(--wp--preset--color--accent-clair);
+}
+.theme-action > h2 {
+  color: var(--wp--preset--color--accent-clair);
+}
+
+/* Le bloc « affût » sur le fond beige : on enlève la limite de 645 px */
+.wp-block-group.theme-affut {
+  max-width: none;
+  margin-top: var(--wp--preset--spacing--xxl) !important;
+  margin-bottom: var(--wp--preset--spacing--xxl) !important;
+}
+
+/* Dans les deux blocs : contenu de 1004 px centré (Figma) */
+.theme-action > *,
+.theme-affut > * {
+  max-width: 1004px;
+  margin-inline: auto !important;
+}
+.theme-action > p,
+.theme-affut > p {
+  margin-top: var(--wp--preset--spacing--l) !important;
+  font-size: var(--wp--preset--font-size--petit);
+}
+.theme-action > .wp-block-buttons,
+.theme-affut > .wp-block-buttons {
+  margin-top: var(--wp--preset--spacing--xl) !important;
+}
