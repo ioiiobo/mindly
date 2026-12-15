@@ -1,6 +1,16 @@
 /* =====================================================================
-   PAGE À PROPOS MINDLY
- 
+   PAGE À PROPOS MINDLY (nouvelles maquettes « A propos PC » et « A propos TEL »)
+
+   Sommaire
+   0. Réglages communs
+   1. Introduction (bandeau vert)
+   2. Notre histoire (image + texte)
+   3. Équipe : titre et cartes
+   4. Équipe : animation des cartes (quand main.js est chargé)
+   5. Missions (bandeau vert foncé)
+   6. Appel à l'action
+   7. Tablette et téléphone
+   8. Moins d'animations
    ===================================================================== */
 
 
@@ -9,652 +19,665 @@
    ===================================================================== */
 
 .mindly-apropos {
-    /* Largeur maximale du contenu (WordPress la limite sinon à 645 px) */
-    --wp--style--global--content-size: 1000px;
+    /* Largeur du contenu (Figma : bloc « une envie de faire bouger » = 1022 px) */
+    --wp--style--global--content-size: 1022px;
 
     /* Marges sur les côtés quand l'écran est étroit */
-    --wp--style--root--padding-left: 24px;
-    --wp--style--root--padding-right: 24px;
+    --wp--style--root--padding-left: var(--wp--preset--spacing--l);
+    --wp--style--root--padding-right: var(--wp--preset--spacing--l);
+
+    /* Espace entre les grandes sections (Figma : 134 à 151 px) */
+    --ecart-section: 140px;
 
     color: var(--wp--preset--color--texte);
     margin-block-start: 0;
 }
 
 /* Les sections ne prennent pas l'espace automatique de WordPress :
-   chaque espacement est réglé section par section. */
+   chaque espacement est réglé plus bas, section par section. */
 .mindly-apropos > * {
     margin-block-start: 0;
 }
 
-.mindly-apropos h2 {
+.mindly-apropos h1,
+.mindly-apropos h2,
+.mindly-apropos h3 {
     margin: 0;
-    font-size: 30px;
+}
+
+/* Tous les titres h2 de la page : 26 px sur ordinateur, 20 px sur téléphone */
+.mindly-apropos h2 {
+    font-size: var(--wp--preset--font-size--titre-2);
     line-height: 1.2;
 }
 
-.mindly-apropos p {
+
+/* =====================================================================
+   1. INTRODUCTION (bandeau vert)
+   Sur grand écran, le menu (classe « sous-le-menu ») flotte au-dessus :
+   le texte commence donc plus bas (Figma : titre à 216 px du haut).
+   ===================================================================== */
+
+.mindly-apropos .apropos-hero {
+    padding-top: 216px;
+    padding-bottom: 108px;
+    /* Figma : texte à 114 px du bord gauche sur 1440 px */
+    padding-left: clamp(var(--wp--preset--spacing--l), 7.9vw, 114px) !important;
+    padding-right: var(--wp--preset--spacing--l) !important;
+    /* Grand arrondi en bas à droite (Figma : 187 px sur ordinateur, 80 px sur téléphone) */
+    border-bottom-right-radius: clamp(80px, 13vw, 187px);
+}
+
+/* Le texte est aligné à gauche, pas centré */
+.mindly-apropos .apropos-hero > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.mindly-apropos .apropos-hero h1 {
+    max-width: 635px;
+    font-size: var(--wp--preset--font-size--titre-1);
+    line-height: 1.2;
+    color: var(--wp--preset--color--principale);
+}
+
+.mindly-apropos .apropos-hero p {
+    max-width: 580px;
+    margin-top: var(--wp--preset--spacing--m);
+    margin-bottom: 0;
+    font-size: var(--wp--preset--font-size--texte);
     line-height: 1.15;
 }
 
 
 /* =====================================================================
-   1. BANNIÈRE
-   Fond vert, grand arrondi en bas à droite, illustration ronde.
+   2. NOTRE HISTOIRE (image à gauche, texte à droite)
    ===================================================================== */
 
-.mindly-apropos .apropos-hero {
-    padding-top: 45px;
-    padding-bottom: 84px;
-    border-bottom-right-radius: 500px;
+.mindly-apropos .apropos-histoire {
+    margin-top: 137px;
 }
 
-/* Colonnes : le texte commence à 130 px du bord sur un écran de 1440 px.
-   « !important » : WordPress centre les blocs avec margin: auto !important. */
-.mindly-apropos .apropos-hero > .wp-block-columns {
-    max-width: 957px;
+.apropos-histoire .wp-block-columns {
+    gap: var(--wp--preset--spacing--xl);
+    align-items: center;
+    margin: 0;
+}
+
+/* Figma : image 523 px sur 1022 px */
+.apropos-histoire .wp-block-column:first-child {
+    flex: 0 0 51.2%;
+}
+
+.apropos-histoire .histoire-image {
+    margin: 0;
+}
+
+.apropos-histoire .histoire-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 523 / 294;
+    object-fit: cover;
+    border-radius: var(--wp--custom--arrondis--m);
+}
+
+.apropos-histoire h2 {
+    color: var(--wp--preset--color--principale);
+}
+
+.apropos-histoire p {
+    margin-top: var(--wp--preset--spacing--m);
+    margin-bottom: 0;
+    line-height: 1.15;
+}
+
+
+/* =====================================================================
+   3. ÉQUIPE : TITRE ET CARTES
+   Sans JavaScript, chaque carte montre tout : photo, nom, rôle et
+   description, les uns sous les autres. C'est lisible même si main.js
+   ne se charge pas.
+   ===================================================================== */
+
+.mindly-apropos .apropos-equipe {
+    margin-top: var(--ecart-section);
+}
+
+.apropos-equipe > h2 {
+    text-align: center;
+    color: var(--wp--preset--color--principale);
+}
+
+.apropos-equipe .carte-membre {
+    position: relative;
+    max-width: 1016px;
+    margin-top: 75px;
+    padding: var(--wp--preset--spacing--xl);
+    border-radius: var(--wp--custom--arrondis--m);
+    text-align: center;
+    background-color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--principale);
+}
+
+.apropos-equipe > h2 + .carte-membre {
+    margin-top: 63px;
+}
+
+.apropos-equipe .carte-membre.membre-ioana {
+    background-color: var(--wp--preset--color--principale);
+    color: var(--wp--preset--color--accent-clair);
+}
+
+.carte-membre > * {
     margin-top: 0;
     margin-bottom: 0;
-    margin-left: max(0px, calc(50% - 590px)) !important;
-    margin-right: auto !important;
-    gap: 97px;
 }
 
-/* WordPress force l'alignement des colonnes (align-items: normal !important) :
-   on place donc chaque colonne avec align-self.
-   Maquette : le titre commence 69 px plus bas que le haut de l'illustration. */
-.mindly-apropos .apropos-hero .wp-block-column:first-child {
-    align-self: flex-start;
-    padding-top: 69px;
+/* Photo ronde */
+.carte-membre .membre-photo {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto var(--wp--preset--spacing--m);
 }
 
-.mindly-apropos .apropos-hero .wp-block-column:last-child {
-    align-self: flex-start;
-    flex: 0 0 281px;
-}
-
-.mindly-apropos .apropos-hero h1 {
-    margin: 0;
-    color: var(--wp--preset--color--principale);
-    font-size: 35px;
-    line-height: normal;
-}
-
-.mindly-apropos .apropos-hero p {
-    margin-top: 21px;
-    margin-bottom: 0;
-    font-size: 20px;
-}
-
-/* L'illustration est découpée en rond */
-.mindly-apropos .apropos-hero figure {
-    margin: 0;
-}
-
-.mindly-apropos .apropos-hero img {
+.carte-membre .membre-photo img {
     display: block;
-    width: 281px;
-    aspect-ratio: 1;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     border-radius: 50%;
 }
 
+/* Nom et rôle */
+.carte-membre .membre-nom h3 {
+    font-size: var(--wp--preset--font-size--titre-1);
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--wp--preset--color--primaire-clair);
+}
+
+.carte-membre.membre-ioana .membre-nom h3 {
+    color: var(--wp--preset--color--accent-clair);
+}
+
+.carte-membre .membre-nom p {
+    margin: var(--wp--preset--spacing--xs) 0 0;
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: var(--wp--preset--font-size--titre-3);
+    line-height: 1.2;
+}
+
+/* Description */
+.carte-membre .membre-description {
+    margin-top: var(--wp--preset--spacing--m);
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: var(--wp--preset--font-size--texte-grand);
+    line-height: 1.15;
+    color: var(--wp--preset--color--texte);
+}
+
+.carte-membre.membre-ioana .membre-description {
+    color: var(--wp--preset--color--accent-clair);
+}
+
 
 /* =====================================================================
-   2. HISTOIRE
-   L'image chevauche l'encadré vert de 38 px.
+   4. ÉQUIPE : ANIMATION DES CARTES
+   main.js ajoute la classe « est-animee » sur chaque carte et un bouton
+   flèche (.membre-fleche). Un clic fait passer la carte de « fermée »
+   (photo + nom) à « ouverte » (photo + description).
+
+   Une seule variable, --p, va de 0 (fermée) à 1 (ouverte) en 1,5 s.
+   La photo, la flèche et les deux « rideaux » de texte se calculent
+   tous à partir d'elle : ils bougent donc exactement ensemble.
+   Le texte se dévoile ou s'efface au passage de la flèche.
    ===================================================================== */
 
-.mindly-apropos .apropos-histoire {
-    margin-top: 61px;
+/* On déclare --p comme un nombre pour que le navigateur sache l'animer */
+@property --p {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
 }
 
-.mindly-apropos .histoire-colonnes {
-    max-width: 944px;
-    margin-top: 77px;
-    margin-bottom: 0;
-    gap: 0;
+.carte-membre.est-animee {
+    --p: 0;
+    --duree: 1.5s;
+    --courbe: cubic-bezier(0.42, 0, 0.58, 1); /* « ease in and out » de Figma */
+
+    /* Centre de la flèche : à 135 px du bord de la carte (Figma) */
+    --bord: 135px;
+    --fleche: 100px;
+
+    /* Photo : 218 px, à 50 px du bord */
+    --photo: 218px;
+    --photo-bord: 50px;
+
+    /* Sarah : la flèche part de la droite et va vers la gauche */
+    --x: calc(100% - var(--bord) - var(--p) * (100% - 2 * var(--bord)));
+
+    /* Bord du « rideau » de texte : il suit la flèche mais va d'un bord à
+       l'autre de la carte. Sinon, comme la flèche s'arrête avant le bord,
+       un bout de texte resterait visible. */
+    --e: calc(100% - var(--p) * 100%);
+
+    height: 273px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--wp--custom--arrondis--xxxl);
+    text-align: left;
+    cursor: pointer;
+    transition: --p var(--duree) var(--courbe);
 }
 
-/* L'image et l'encadré vert sont centrés verticalement l'un par rapport
-   à l'autre (align-self, car WordPress bloque align-items sur les colonnes) */
-.mindly-apropos .histoire-colonnes .wp-block-column {
-    align-self: center;
+.carte-membre.est-animee.est-ouverte {
+    --p: 1;
 }
 
-/* Image : devant l'encadré */
-.mindly-apropos .histoire-colonnes .wp-block-column:first-child {
-    position: relative;
-    z-index: 2;
-    flex: 0 0 443px;
+/* Ioana : tout est inversé, la flèche va de gauche à droite */
+.carte-membre.est-animee.membre-ioana {
+    --x: calc(var(--bord) + var(--p) * (100% - 2 * var(--bord)));
+    --e: calc(var(--p) * 100%);
 }
 
-.mindly-apropos .histoire-colonnes figure {
+/* --- Photo --- */
+.carte-membre.est-animee .membre-photo {
+    position: absolute;
+    z-index: 3;
+    top: calc(50% - var(--photo) / 2);
+    width: var(--photo);
+    height: var(--photo);
     margin: 0;
+    /* Sarah : de gauche à droite */
+    left: calc(var(--photo-bord) + var(--p) * (100% - var(--photo) - 2 * var(--photo-bord)));
 }
 
-.mindly-apropos .histoire-colonnes img {
-    display: block;
-    width: 100%;
-    height: 327px;
-    object-fit: cover;
-    border-radius: 30px;
+.carte-membre.est-animee.membre-ioana .membre-photo {
+    /* Ioana : de droite à gauche */
+    left: calc(100% - var(--photo) - var(--photo-bord) - var(--p) * (100% - var(--photo) - 2 * var(--photo-bord)));
 }
 
-/* Encadré vert : glisse sous l'image */
-.mindly-apropos .histoire-colonnes .wp-block-column:last-child {
-    flex: 0 0 539px;
-    margin-left: -38px;
-}
-
-.mindly-apropos .histoire-texte {
-    box-sizing: border-box;
+/* --- Les deux textes occupent toute la carte --- */
+.carte-membre.est-animee .membre-nom,
+.carte-membre.est-animee .membre-description {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 276px;
     margin: 0;
-    padding: 28px 14px 28px 62px;
-    border-radius: 30px;
 }
 
-.mindly-apropos .histoire-texte p {
-    max-width: none;
-    margin: 0;
-    font-size: 20px;
+/* Nom : à 309 px du bord (Figma) */
+.carte-membre.est-animee .membre-nom {
+    padding-left: 309px;
 }
 
-.mindly-apropos .histoire-texte p + p {
-    margin-top: 23px;
+.carte-membre.est-animee.membre-ioana .membre-nom {
+    align-items: flex-end;
+    padding-left: 0;
+    padding-right: 309px;
+    text-align: right;
+}
+
+/* Description (Figma) */
+.carte-membre.est-animee .membre-description {
+    padding: 0 318px 0 199px;
+    text-align: right;
+}
+
+.carte-membre.est-animee.membre-ioana .membre-description {
+    padding: 0 210px 0 314px;
+    text-align: left;
+}
+
+/* --- Les rideaux ---
+   Sarah : le nom reste visible seulement à GAUCHE de la flèche (il
+   s'efface quand elle passe dessus) ; la description, seulement à
+   DROITE de la flèche (elle se dévoile derrière elle). */
+.carte-membre.est-animee .membre-nom {
+    clip-path: inset(0 calc(100% - var(--e)) 0 0);
+}
+
+.carte-membre.est-animee .membre-description {
+    clip-path: inset(0 0 0 var(--e));
+}
+
+/* Ioana : c'est l'inverse */
+.carte-membre.est-animee.membre-ioana .membre-nom {
+    clip-path: inset(0 0 0 var(--e));
+}
+
+.carte-membre.est-animee.membre-ioana .membre-description {
+    clip-path: inset(0 calc(100% - var(--e)) 0 0);
+}
+
+/* --- Bouton flèche (ajouté par main.js) ---
+   Le dessin vient de fleche-menu.svg, utilisé comme masque : sa couleur
+   suit celle du texte de la carte. */
+.membre-fleche {
+    position: absolute;
+    z-index: 4;
+    top: calc(50% - var(--fleche) / 2);
+    left: calc(var(--x) - var(--fleche) / 2);
+    width: var(--fleche);
+    height: var(--fleche);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--wp--preset--color--primaire-clair);
+    -webkit-mask: url("../../img/fleche-menu.svg") center / contain no-repeat;
+    mask: url("../../img/fleche-menu.svg") center / contain no-repeat;
+    cursor: pointer;
+    /* Sarah : la flèche pointe vers la droite, puis vers la gauche */
+    transform: rotate(calc(var(--p) * 180deg));
+}
+
+.membre-ioana .membre-fleche {
+    background-color: var(--wp--preset--color--accent-clair);
+    /* Ioana : la flèche pointe vers la gauche, puis vers la droite */
+    transform: rotate(calc(180deg - var(--p) * 180deg));
+}
+
+/* Le masque cache le contour du focus : on le dessine sur la carte */
+.carte-membre.est-animee:has(.membre-fleche:focus-visible) {
+    outline: 3px solid var(--wp--preset--color--accent);
+    outline-offset: 4px;
 }
 
 
 /* =====================================================================
-   3. ÉQUIPE
-   Chaque panneau : portrait au centre, nom (H2), texte,
-   deux portraits de côté (liens) inclinés, sur un dôme mauve.
+   5. MISSIONS (bandeau vert foncé)
    ===================================================================== */
-
-.mindly-apropos .apropos-equipe {
-    /* Mesures de la maquette PC (changées plus bas pour tablette et téléphone) */
-    --portrait: 200px;            /* taille du portrait du centre */
-    --portrait-arrondi: 30px;
-    --cote: 200px;                /* taille des portraits de côté */
-    --cote-arrondi: 30px;
-    --cote-haut: 155px;           /* position verticale des portraits de côté */
-    --cote-ecart: 647px;          /* distance entre le milieu et le centre d'un portrait de côté */
-    --cote-bord: 16px;            /* marge minimale avec le bord de l'écran */
-    --dome-haut: 161px;           /* le dôme commence sous le portrait */
-    --dome-largeur: 1287px;
-    --dome-courbe: 360px;         /* hauteur de l'arrondi du dôme */
-    --nom-ecart: 88px;            /* espace entre le portrait et le nom */
-    --texte-largeur: 575px;       /* largeur du texte de l'équipe */
-    --texte-largeur-profil: 728px;/* largeur du texte de Sarah et Ioana */
-
-    overflow: hidden;             /* les portraits inclinés ne débordent pas de l'écran */
-    padding-top: 40px;
-}
-
-/* Un panneau caché par main.js reste caché, quoi qu'il arrive */
-.mindly-apropos .equipe-panneau[hidden] {
-    display: none !important;
-}
-
-.mindly-apropos .equipe-panneau {
-    position: relative;
-    max-width: none;              /* WordPress limiterait sinon le panneau à la largeur du texte */
-    min-height: 565px;
-    padding-bottom: 73px;
-    text-align: center;
-}
-
-/* Le dôme mauve, dessiné derrière le contenu */
-.mindly-apropos .equipe-panneau::before {
-    content: "";
-    position: absolute;
-    top: var(--dome-haut);
-    bottom: 0;
-    left: 50%;
-    width: min(var(--dome-largeur), 100%);
-    translate: -50% 0;
-    background-color: var(--wp--preset--color--principale);
-    border-radius: 50% 50% 0 0 / var(--dome-courbe) var(--dome-courbe) 0 0;
-}
-
-/* Tout le contenu passe devant le dôme */
-.mindly-apropos .equipe-panneau > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* --- Portrait du centre --- */
-.mindly-apropos .portrait-centre {
-    width: var(--portrait);
-    margin: 0 auto;
-}
-
-.mindly-apropos .portrait-centre img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--portrait-arrondi);
-}
-
-/* --- Nom --- */
-.mindly-apropos .equipe-panneau h2 {
-    margin-top: var(--nom-ecart);
-    margin-bottom: 0;
-    color: var(--wp--preset--color--accent-clair);
-    font-size: 25px;
-    line-height: normal;
-}
-
-/* Le nom reçoit le focus après un clic (main.js) : pas de cadre */
-.mindly-apropos .equipe-panneau h2:focus {
-    outline: none;
-}
-
-/* --- Texte ---
-   La citation est en italique grâce à Gutenberg (balise <em>),
-   la description reste droite. */
-.mindly-apropos .equipe-panneau p {
-    max-width: var(--texte-largeur);
-    margin-top: 16px;
-    margin-bottom: 0;
-    color: var(--wp--preset--color--fond);
-    font-size: 20px;
-    line-height: 1.15;
-}
-
-.mindly-apropos .equipe-sarah p,
-.mindly-apropos .equipe-ioana p {
-    max-width: var(--texte-largeur-profil);
-}
-
-/* Une ligne vide entre la citation et la description */
-.mindly-apropos .equipe-panneau p + p {
-    margin-top: 23px;
-}
-
-/* --- Portraits de côté (liens) --- */
-.mindly-apropos .portrait-gauche,
-.mindly-apropos .portrait-droite {
-    position: absolute;
-    top: var(--cote-haut);
-    z-index: 2;
-    width: var(--cote);
-    margin: 0;
-    transition: scale 0.2s;
-}
-
-.mindly-apropos .portrait-gauche {
-    left: max(var(--cote-bord), calc(50% - var(--cote-ecart) - var(--cote) / 2));
-    rotate: -34.44deg;
-}
-
-.mindly-apropos .portrait-droite {
-    right: max(var(--cote-bord), calc(50% - var(--cote-ecart) - var(--cote) / 2));
-    rotate: 35.29deg;
-}
-
-.mindly-apropos .portrait-gauche a,
-.mindly-apropos .portrait-droite a {
-    display: block;
-    outline: none;
-}
-
-/* Photo assombrie (maquette : voile noir à 59 %).
-   On utilise un filtre de luminosité : il peut être animé par main.js
-   quand la photo passe du côté au centre. */
-.mindly-apropos .portrait-gauche img,
-.mindly-apropos .portrait-droite img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--cote-arrondi);
-    filter: brightness(0.41);
-    transition: filter 0.2s;
-}
-
-/* Survol et clavier : le portrait s'éclaire et grandit un peu */
-.mindly-apropos .portrait-gauche:hover,
-.mindly-apropos .portrait-droite:hover,
-.mindly-apropos .portrait-gauche:focus-within,
-.mindly-apropos .portrait-droite:focus-within {
-    scale: 1.06;
-}
-
-.mindly-apropos .portrait-gauche a:hover img,
-.mindly-apropos .portrait-droite a:hover img,
-.mindly-apropos .portrait-gauche a:focus-visible img,
-.mindly-apropos .portrait-droite a:focus-visible img {
-    filter: brightness(0.85);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .mindly-apropos .portrait-gauche,
-    .mindly-apropos .portrait-droite,
-    .mindly-apropos .portrait-gauche img,
-    .mindly-apropos .portrait-droite img {
-        transition: none;
-    }
-}
-
-
-
-/* =====================================================================
-   4. MISSIONS
-   Bande verte sur toute la largeur, collée sous le dôme de l'équipe.
-   ===================================================================== */
-
-.mindly-apropos .apropos-equipe {
-    margin-top: 82px;             /* + 40 px de marge intérieure = 122 px */
-}
 
 .mindly-apropos .apropos-missions {
-    padding-top: 80px;
-    padding-bottom: 86px;
+    margin-top: 134px;
+    padding-top: 81px;
+    padding-bottom: 66px;
 }
 
-/* Onglet vert foncé avec le titre */
-.mindly-apropos .missions-onglet {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    max-width: 531px;
-    min-height: 135px;
-    margin-top: 0;
+/* Titre dans une étiquette verte */
+.apropos-missions .missions-titre {
+    box-sizing: border-box; /* la largeur compte aussi les marges intérieures */
+    width: fit-content;
+    max-width: 100%;
+    padding: 35px 40px;
+    border-radius: var(--wp--custom--arrondis--m);
+    background-color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--accent-sombre);
+    text-align: center;
+}
+
+.apropos-missions .missions-liste {
+    max-width: 976px;
+    margin-top: 59px;
     margin-bottom: 0;
-    border-radius: 30px;
+    gap: var(--wp--preset--spacing--xxl);
 }
 
-.mindly-apropos .missions-onglet h2 {
+.apropos-missions .missions-liste h3 {
+    font-size: var(--wp--preset--font-size--titre-3);
+    line-height: 1.2;
+    text-align: center;
     color: var(--wp--preset--color--accent-clair);
-    text-align: center;
 }
 
-/* Les 3 missions */
-.mindly-apropos .missions-liste {
-    max-width: 910px;
-    margin-top: 62px;
+.apropos-missions .missions-liste p {
+    margin-top: var(--wp--preset--spacing--m);
     margin-bottom: 0;
-    gap: 65px;
-    color: var(--wp--preset--color--accent-sombre);
+    font-family: var(--wp--preset--font-family--titres);
+    font-size: var(--wp--preset--font-size--texte-grand);
+    line-height: 1.15;
     text-align: center;
-}
-
-.mindly-apropos .missions-liste h3 {
-    margin: 0;
-    color: var(--wp--preset--color--accent-sombre);
-    font-size: 25px;
-    line-height: normal;
-}
-
-.mindly-apropos .missions-liste p {
-    margin-top: 16px;
-    margin-bottom: 0;
-    font-size: 20px;
+    color: var(--wp--preset--color--accent-clair);
 }
 
 
 /* =====================================================================
-   5. APPEL À L'ACTION
+   6. APPEL À L'ACTION
    ===================================================================== */
 
 .mindly-apropos .apropos-cta {
-    box-sizing: border-box;
-    max-width: 728px;
-    margin-top: 63px;
-    margin-bottom: 88px;          /* + 19 px de marge du pied de page */
-    padding: 42px 24px 22px;
-    border-radius: 30px;
+    margin-top: 94px;
+    padding-bottom: 92px;
     text-align: center;
 }
 
-.mindly-apropos .apropos-cta h2 {
-    color: var(--wp--preset--color--accent-clair);
-}
-
-.mindly-apropos .apropos-cta .wp-block-buttons {
-    justify-content: center;
-    margin-top: 57px;
-}
-
-/* Bouton vert sur fond mauve : devient creux au survol et au clavier,
-   comme le bouton du pied de page */
-.mindly-apropos .apropos-cta .wp-element-button {
-    background-color: var(--wp--preset--color--accent-clair);
+.apropos-cta h2 {
     color: var(--wp--preset--color--principale);
-    border-color: var(--wp--preset--color--accent-clair);
 }
 
-.mindly-apropos .apropos-cta .wp-element-button:hover,
-.mindly-apropos .apropos-cta .wp-element-button:focus-visible {
-    background-color: transparent;
+.apropos-cta .wp-block-buttons {
+    justify-content: center;
+    margin-top: 60px;
+}
+
+/* Sur ordinateur, le bouton est vert (Figma : « fond clair ») */
+.apropos-cta .wp-block-button__link {
+    min-width: 223px;
+    background-color: var(--wp--preset--color--accent-clair);
+    border-color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--principale);
+}
+
+.apropos-cta .wp-block-button__link:hover,
+.apropos-cta .wp-block-button__link:focus-visible {
+    background-color: var(--wp--preset--color--principale);
+    border-color: var(--wp--preset--color--principale);
     color: var(--wp--preset--color--accent-clair);
-    border-color: var(--wp--preset--color--accent-clair);
-    outline: none;
 }
 
 
 /* =====================================================================
-   6. TABLETTE ET PETIT ORDINATEUR (782 px → 1299 px)
+   7. TABLETTE ET TÉLÉPHONE
    ===================================================================== */
 
-@media (min-width: 782px) and (max-width: 1299px) {
-
-    /* Équipe : les portraits de côté se rapprochent du portrait du centre,
-       au-dessus du texte, pour ne plus le recouvrir. */
-    .mindly-apropos .apropos-equipe {
-        --portrait: 180px;
-        --cote: 130px;
-        --cote-haut: 70px;
-        --cote-ecart: 260px;
-        --dome-haut: 140px;
-        --dome-courbe: 300px;
-        --nom-ecart: 60px;
-    }
-
+/* --- Le menu ne flotte plus au-dessus du bandeau (moins de 1200 px) --- */
+@media (max-width: 1199px) {
     .mindly-apropos .apropos-hero {
-        border-bottom-right-radius: 300px;
-    }
-
-    .mindly-apropos .apropos-hero > .wp-block-columns {
-        gap: 48px;
-    }
-
-    .mindly-apropos .apropos-hero .wp-block-column:last-child {
-        flex-basis: 220px;
-    }
-
-    .mindly-apropos .apropos-hero img {
-        width: 220px;
-    }
-
-    .mindly-apropos .histoire-colonnes .wp-block-column:first-child {
-        flex: 1 1 45%;
-    }
-
-    .mindly-apropos .histoire-colonnes .wp-block-column:last-child {
-        flex: 1 1 55%;
-    }
-
-    .mindly-apropos .missions-liste {
-        gap: 32px;
+        padding-top: var(--wp--preset--spacing--xxl);
+        padding-bottom: var(--wp--preset--spacing--xxl);
     }
 }
 
-
-/* =====================================================================
-   7. TÉLÉPHONE (≤ 781 px) — maquette « A propos TEL »
-   « !important » sur les fonds : les couleurs choisies dans Gutenberg
-   sont prioritaires et la maquette TEL ne les utilise pas partout.
-   ===================================================================== */
-
-@media (max-width: 781px) {
-
-    .mindly-apropos h2 {
-        font-size: 24px;
+/* --- Cartes de l'équipe : version téléphone (moins de 1024 px) ---
+   Sur tablette, les deux cartes se mettent côte à côte. */
+@media (max-width: 1023px) {
+    .apropos-equipe {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+        justify-content: center;
+        column-gap: var(--wp--preset--spacing--l);
     }
 
-    /* --- Bannière : sans fond vert ni illustration --- */
-    .mindly-apropos .apropos-hero {
-        padding-top: 36px;
-        padding-bottom: 0;
-        border-radius: 0;
-        background-color: transparent !important;
+    .apropos-equipe > h2 {
+        grid-column: 1 / -1;
     }
 
-    .mindly-apropos .apropos-hero .wp-block-column:first-child {
-        padding-top: 0;
-    }
-
-    .mindly-apropos .apropos-hero .wp-block-column:last-child {
-        display: none;
-    }
-
-    .mindly-apropos .apropos-hero h1 {
-        max-width: 294px;
-        font-size: 28px;
-        line-height: 1.15;
-    }
-
-    .mindly-apropos .apropos-hero p {
-        margin-top: 36px;
-        font-size: 16px;
-        line-height: 1.1;
-    }
-
-    /* --- Histoire : encadré vert puis image qui le chevauche --- */
-    .mindly-apropos .apropos-histoire {
-        margin-top: 84px;
-    }
-
-    .mindly-apropos .histoire-colonnes {
-        flex-direction: column-reverse;
-        margin-top: 64px;
-    }
-
-    .mindly-apropos .histoire-colonnes .wp-block-column:first-child {
+    .apropos-equipe > .carte-membre,
+    .apropos-equipe > h2 + .carte-membre {
         width: 100%;
-        max-width: 294px;
-        margin: -11px auto 0;
-    }
-
-    .mindly-apropos .histoire-colonnes img {
-        height: 185px;
-        border: 1px solid var(--wp--preset--color--accent-sombre);
-    }
-
-    .mindly-apropos .histoire-colonnes .wp-block-column:last-child {
-        margin-left: 0;
-    }
-
-    .mindly-apropos .histoire-texte {
-        min-height: 0;
-        padding: 20px 20px 28px;
-    }
-
-    .mindly-apropos .histoire-texte p {
-        font-size: 14px;
-        line-height: 1.1;
-    }
-
-    .mindly-apropos .histoire-texte p + p {
-        margin-top: 15px;
-    }
-
-    /* --- Équipe --- */
-    .mindly-apropos .apropos-equipe {
-        margin-top: 20px;         /* + 40 px de marge intérieure = 60 px */
-    }
-
-    /* --- Missions : titre simple et cartes vertes --- */
-    .mindly-apropos .apropos-missions {
-        padding-top: 53px;
-        padding-bottom: 0;
-        background-color: transparent !important;
-    }
-
-    .mindly-apropos .missions-onglet {
         max-width: none;
-        min-height: 0;
-        border-radius: 0;
-        background-color: transparent !important;
+        margin: var(--wp--preset--spacing--l) 0 0 !important;
     }
 
-    .mindly-apropos .missions-onglet h2 {
-        color: var(--wp--preset--color--accent-sombre);
+    .apropos-equipe > h2 + .carte-membre,
+    .apropos-equipe > h2 + .carte-membre + .carte-membre {
+        margin-top: var(--wp--preset--spacing--xl) !important;
     }
 
-    .mindly-apropos .missions-liste {
-        gap: 27px;
-        margin-top: 17px;
+    .carte-membre.est-animee {
+        /* Figma TEL : flèche de 48 px, centrée à 48 px du bord */
+        --bord: 48px;
+        --fleche: 48px;
+
+        height: 360px;
+        border-radius: var(--wp--custom--arrondis--m);
+    }
+
+    /* Photo : 160 px centrée en haut, puis 72 px dans le coin */
+    .carte-membre.est-animee .membre-photo {
+        top: calc(32px - var(--p) * 8px);
+        width: calc(160px - var(--p) * 88px);
+        height: calc(160px - var(--p) * 88px);
+        /* Sarah : vers le coin en haut à droite */
+        left: calc(50% - 80px + var(--p) * (50% - 16px));
+    }
+
+    .carte-membre.est-animee.membre-ioana .membre-photo {
+        /* Ioana : vers le coin en haut à gauche */
+        left: calc(50% - 80px - var(--p) * (50% - 104px));
+    }
+
+    /* La flèche descend en bas de la carte */
+    .membre-fleche {
+        top: auto;
+        bottom: 24px;
+    }
+
+    /* Nom centré sous la photo */
+    .carte-membre.est-animee .membre-nom,
+    .carte-membre.est-animee.membre-ioana .membre-nom {
+        justify-content: flex-start;
+        align-items: center;
+        padding: 208px var(--wp--preset--spacing--l) 0;
+        text-align: center;
+    }
+
+    /* Description sous la petite photo */
+    .carte-membre.est-animee .membre-description,
+    .carte-membre.est-animee.membre-ioana .membre-description {
+        justify-content: flex-start;
+        padding: 112px var(--wp--preset--spacing--l) 0;
         text-align: left;
     }
 
-    .mindly-apropos .missions-liste .wp-block-column {
-        padding: 16px;
-        border-radius: 30px;
-        background-color: var(--wp--preset--color--accent-clair);
+    .carte-membre .membre-nom h3 {
+        font-size: 1.5rem;
     }
 
-    .mindly-apropos .missions-liste h3 {
-        font-size: 20px;
+    .carte-membre .membre-nom p {
+        font-family: var(--wp--preset--font-family--corps);
+        font-size: var(--wp--preset--font-size--texte);
+        color: var(--wp--preset--color--principale);
     }
 
-    .mindly-apropos .missions-liste p {
-        margin-top: 8px;
-        font-size: 14px;
-        line-height: 1.1;
+    .carte-membre.membre-ioana .membre-nom p {
+        color: var(--wp--preset--color--accent-clair);
     }
 
-    /* --- Appel à l'action --- */
-    .mindly-apropos .apropos-cta {
-        margin-top: 27px;
-        margin-bottom: 14px;      /* + 19 px de marge du pied de page */
-        padding: 21px 16px 20px;
+    .carte-membre .membre-description {
+        font-family: var(--wp--preset--font-family--corps);
+        font-size: var(--wp--preset--font-size--petit);
+        line-height: 1.2;
+    }
+}
+
+/* --- Téléphone (moins de 782 px) : Figma « A propos TEL » --- */
+@media (max-width: 781px) {
+    .mindly-apropos {
+        --ecart-section: 64px;
     }
 
-    .mindly-apropos .apropos-cta .wp-block-buttons {
-        margin-top: 28px;
+    .mindly-apropos .apropos-hero {
+        padding-top: var(--wp--preset--spacing--l);
+        padding-bottom: 48px;
     }
 
-    /* --- Équipe : mesures de la maquette TEL --- */
-    .mindly-apropos .apropos-equipe {
-        --portrait: 120px;
-        --portrait-arrondi: 20px;
-        --cote: 80px;
-        --cote-arrondi: 15px;
-        --cote-haut: 76px;
-        --cote-ecart: 145px;
-        --cote-bord: 4px;
-        --dome-haut: 60px;
-        --dome-largeur: 370px;
-        --dome-courbe: 177px;
-        --nom-ecart: 18px;
-        --texte-largeur: 290px;
-        --texte-largeur-profil: 290px;
+    .mindly-apropos .apropos-hero p,
+    .apropos-histoire p {
+        font-size: var(--wp--preset--font-size--petit);
+        line-height: 1.2;
     }
 
-    .mindly-apropos .equipe-panneau {
-        min-height: 0;
-        padding-bottom: 40px;
+    /* Histoire : image au-dessus du texte */
+    .mindly-apropos .apropos-histoire {
+        margin-top: 48px;
     }
 
-    .mindly-apropos .equipe-panneau h2 {
-        font-size: 20px;
+    .apropos-histoire .wp-block-columns {
+        gap: var(--wp--preset--spacing--xl);
     }
 
-    /* Maquette : 10 px. Monté à 14 px pour rester lisible sur téléphone. */
-    .mindly-apropos .equipe-panneau p {
+    .apropos-histoire .wp-block-column:first-child {
+        flex-basis: 100%;
+    }
+
+    .apropos-histoire .histoire-image img {
+        aspect-ratio: 354 / 199;
+        border-radius: 24px;
+    }
+
+    .apropos-equipe > h2 + .carte-membre,
+    .apropos-equipe > h2 + .carte-membre + .carte-membre {
+        margin-top: var(--wp--preset--spacing--l) !important;
+    }
+
+    .apropos-equipe > h2 + .carte-membre {
+        margin-top: 32px !important;
+    }
+
+    /* Missions */
+    .mindly-apropos .apropos-missions {
+        margin-top: var(--ecart-section);
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .apropos-missions .missions-titre {
+        width: 100%;
+        padding: var(--wp--preset--spacing--l);
+        border-radius: 24px;
+    }
+
+    .apropos-missions .missions-liste {
+        margin-top: var(--wp--preset--spacing--xl);
+        gap: 32px;
+    }
+
+    .apropos-missions .missions-liste p {
         margin-top: 12px;
-        font-size: 14px;
+        padding-inline: var(--wp--preset--spacing--m);
+        font-family: var(--wp--preset--font-family--corps);
+        font-size: var(--wp--preset--font-size--texte);
+        line-height: 1.2;
     }
 
-    .mindly-apropos .equipe-panneau p + p {
-        margin-top: 14px;
+    /* Appel à l'action : bouton violet (Figma TEL) */
+    .mindly-apropos .apropos-cta {
+        margin-top: 56px;
+        padding-bottom: var(--ecart-section);
+    }
+
+    .apropos-cta .wp-block-buttons {
+        margin-top: var(--wp--preset--spacing--l);
+    }
+
+    .apropos-cta .wp-block-button__link {
+        background-color: var(--wp--preset--color--principale);
+        border-color: var(--wp--preset--color--principale);
+        color: var(--wp--preset--color--accent-clair);
+    }
+
+    .apropos-cta .wp-block-button__link:hover,
+    .apropos-cta .wp-block-button__link:focus-visible {
+        background-color: var(--wp--preset--color--accent-clair);
+        border-color: var(--wp--preset--color--principale);
+        color: var(--wp--preset--color--principale);
+    }
+}
+
+
+/* =====================================================================
+   8. MOINS D'ANIMATIONS
+   Les personnes qui ont demandé moins d'animations dans leur système
+   voient la carte changer d'un coup, sans mouvement.
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .carte-membre.est-animee {
+        transition: none;
     }
 }

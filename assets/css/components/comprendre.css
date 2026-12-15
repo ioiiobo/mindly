@@ -1,28 +1,154 @@
-/* ========================================
-   PAGE COMPRENDRE
-======================================== */
+/* =====================================================================
+   PAGE COMPRENDRE MINDLY
+   (maquettes « Comprendre PC » et « Comprendre TEL »)
 
-/* Espace entre chaque carte thème */
-.theme-carte {
-  margin-block: var(--wp--preset--spacing--xxl);
+   Structure Gutenberg :
+   .comprendre-intro             (titre h1 + paragraphe)
+   .theme-carte  × 5             (bloc Média et texte, pleine largeur)
+     ├ image ronde
+     └ .theme-bloc               (groupe coloré : .fond-mauve ou .fond-vert)
+         ├ p.theme-numero        (01, 02…)
+         ├ h2, p
+         └ bouton « Explorer le thème »
+   ===================================================================== */
+
+
+/*  1. INTRO
+   Même largeur que le menu (1192 px), texte aligné à gauche*/
+
+.wp-block-group.comprendre-intro {
+  max-width: 1192px;
+  margin-top: var(--wp--preset--spacing--xxl);
 }
 
-/* Partie colorée : espace à l'intérieur + bout arrondi */
+.wp-block-group.comprendre-intro > * {
+  margin-left: 0 !important;
+  max-width: 754px; /* largeur du paragraphe dans Figma */
+}
+
+
+/* =====================================================================
+   2. CARTES THÈME (ORDINATEUR)
+   ===================================================================== */
+
+
+.wp-block-media-text.theme-carte {
+  margin-top: 134px !important;
+  margin-bottom: 0;
+}
+
+.comprendre-intro + .wp-block-media-text.theme-carte {
+  margin-top: 155px !important;
+}
+
+.wp-block-media-text.theme-carte:last-child {
+  margin-bottom: 150px;
+}
+
+/* Pleine largeur : colonne image 41 % (comme Figma : 592 px sur 1440) */
+.theme-carte {
+  grid-template-columns: 41% 1fr;
+}
+
+.theme-carte.has-media-on-the-right {
+  grid-template-columns: 1fr 41%;
+}
+
+/* L'image garde sa taille et se colle contre la carte */
+.theme-carte .wp-block-media-text__media {
+  max-width: 258px;
+  justify-self: end;
+  margin-right: 11px;
+}
+
+/* Cartes vertes : l'image se colle de l'autre côté */
+.theme-carte.has-media-on-the-right .wp-block-media-text__media {
+  justify-self: start;
+  margin-right: 0;
+  margin-left: var(--wp--preset--spacing--m);
+}
+
+.theme-carte .wp-block-media-text__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* On enlève l'espace ajouté par WordPress : c'est .theme-bloc qui s'en occupe */
+.theme-carte .wp-block-media-text__content {
+  padding: 0;
+}
+
+/* Partie colorée : même hauteur que l'image, bout arrondi à gauche */
 .theme-bloc {
-  padding: var(--wp--preset--spacing--l) var(--wp--preset--spacing--xxxl);
-  border-radius: 200px 0 0 200px; /* cartes mauves : arrondi à gauche */
+  box-sizing: border-box;
+  min-height: 258px;
+  padding: var(--wp--preset--spacing--l) 80px;
+  border-radius: 160px 0 0 160px; /* cartes mauves : arrondi à gauche */
 }
 
 /* Cartes vertes (image à droite) : arrondi de l'autre côté */
 .has-media-on-the-right .theme-bloc {
-  border-radius: 0 200px 200px 0;
+  padding-left: 103px;
+  border-radius: 0 160px 160px 0;
 }
 
-/* Numéro 01, 02… en grand, avec la police des titres */
+/* Le numéro à gauche, le contenu à droite (2 colonnes) */
+.theme-carte .theme-bloc {
+  display: grid;
+  grid-template-columns: minmax(82px, auto) 1fr;
+  column-gap: 30px;
+  align-content: center;
+}
+
+/* Tout le contenu va dans la 2e colonne, aligné à gauche */
+.theme-carte .theme-bloc > * {
+  grid-column: 2;
+  max-width: 576px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 16 px entre le titre, le texte et le bouton (Figma) */
+.theme-carte .theme-bloc > * + * {
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+/* Le numéro va dans la 1re colonne, sur toute la hauteur */
+.theme-carte .theme-bloc > .theme-numero {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: center;
+  margin: 0;
+}
+
+/* Numéro 01, 02… : grand et très gras (Figma : 64 px, ExtraBold) */
 .theme-bloc .theme-numero {
   font-family: var(--wp--preset--font-family--titres);
-  font-size: var(--wp--preset--font-size--titre-1);
+  font-size: var(--wp--preset--font-size--chiffre);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap; /* « 01 » reste sur une ligne */
 }
+
+.theme-bloc h2 {
+  font-size: var(--wp--preset--font-size--titre-2);
+  line-height: 1.2;
+}
+
+/* Texte des cartes : 16 px sur ordinateur, 14 px sur téléphone */
+.theme-bloc p {
+  font-size: var(--wp--preset--font-size--texte);
+  line-height: 1.15;
+}
+
+
+/* =====================================================================
+   3. BOUTONS
+   ===================================================================== */
 
 /* Bouton sur fond mauve : vert clair */
 .fond-mauve .wp-element-button {
@@ -38,107 +164,100 @@
   color: var(--wp--preset--color--accent-clair);
   border-color: var(--wp--preset--color--accent-clair);
 }
-/* Pleine largeur : colonne image 41 % (comme Figma : 592 px sur 1440) */
-.theme-carte {
-  grid-template-columns: 41% 1fr;
-}
 
-.theme-carte.has-media-on-the-right {
-  grid-template-columns: 1fr 41%;
-}
 
-/* L'image garde sa taille et se colle contre la carte */
-.theme-carte .wp-block-media-text__media {
-  max-width: 260px;
-  justify-self: end;
-  margin-right: var(--wp--preset--spacing--m);
-}
+/* =====================================================================
+   4. TABLETTE ET TÉLÉPHONE (moins de 1024 px) : Figma « Comprendre TEL »
+   Chaque thème devient une carte arrondie : image en haut, puis
+   numéro, titre, texte et bouton. Sur tablette, la carte reste centrée
+   et ne dépasse pas 560 px de large.
+   ===================================================================== */
 
-/* Cartes vertes : l'image se colle de l'autre côté */
-.theme-carte.has-media-on-the-right .wp-block-media-text__media {
-  justify-self: start;
-  margin-right: 0;
-  margin-left: var(--wp--preset--spacing--m);
-}
-/* On enlève l'espace ajouté par WordPress : c'est .theme-bloc qui s'en occupe */
-.theme-carte .wp-block-media-text__content {
-  padding: 0;
-}
-/* Le numéro à gauche, le contenu à droite (2 colonnes) */
-.theme-carte .theme-bloc {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: var(--wp--preset--spacing--l);
-  align-content: center;
-}
+@media (max-width: 1023px) {
 
-/* Tout le contenu va dans la 2e colonne, aligné à gauche */
-.theme-carte .theme-bloc > * {
-  grid-column: 2;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-
-/* Le numéro va dans la 1re colonne, sur toute la hauteur */
-.theme-carte .theme-bloc > .theme-numero {
-  grid-column: 1;
-  grid-row: 1 / span 3;
-  align-self: center;
-  margin: 0;
-}
-
-/* Texte des cartes plus petit, comme dans Figma */
-.theme-bloc p {
-  font-size: var(--wp--preset--font-size--petit);
-}
-/* Intro : même largeur que le menu (1192 px), texte aligné à gauche */
-.wp-block-group.comprendre-intro {
-  max-width: 1192px;
-  margin-top: var(--wp--preset--spacing--xxl);
-}
-
-.wp-block-group.comprendre-intro > * {
-  margin-left: 0 !important;
-  max-width: 754px; /* largeur du paragraphe dans Figma */
-}
-/* ========================================
-   VERSION MOBILE (écrans de 600 px et moins)
-======================================== */
-@media (max-width: 600px) {
-
-  /* La carte entière devient une boîte arrondie, avec de l'espace autour */
-  .wp-block-media-text.theme-carte {
-    margin-inline: var(--wp--preset--spacing--l) !important;
+  /* La carte entière devient une boîte arrondie, sur une seule colonne */
+  .wp-block-media-text.theme-carte,
+  .wp-block-media-text.theme-carte.has-media-on-the-right {
+    grid-template-columns: 100%;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 560px;
+    margin-inline: 0 !important; /* la page a déjà 24 px de marge sur les côtés */
     padding: var(--wp--preset--spacing--l);
-    border-radius: var(--wp--custom--arrondi);
-    row-gap: var(--wp--preset--spacing--l);
+    border-radius: var(--wp--custom--arrondis--m);
+    row-gap: var(--wp--preset--spacing--m);
+  }
+
+  /* Espaces entre les cartes (Figma TEL : 40 px, 45 px après l'intro) */
+  .wp-block-media-text.theme-carte {
+    margin-top: var(--wp--preset--spacing--xl) !important;
+  }
+
+  .comprendre-intro + .wp-block-media-text.theme-carte {
+    margin-top: 45px !important;
+  }
+
+  .wp-block-media-text.theme-carte:last-child {
+    margin-bottom: 64px;
   }
 
   /* Couleur de la boîte : selon l'étiquette du groupe à l'intérieur */
   .theme-carte:has(.fond-mauve) {
     background-color: var(--wp--preset--color--principale);
   }
+
   .theme-carte:has(.fond-vert) {
     background-color: var(--wp--preset--color--accent-clair);
   }
 
-  /* Image ronde, plus petite et centrée en haut */
+  /* Image ronde de 150 px, centrée en haut (même pour les cartes vertes,
+     où l'image vient après le texte dans Gutenberg) */
   .wp-block-media-text.theme-carte > .wp-block-media-text__media,
   .wp-block-media-text.theme-carte.has-media-on-the-right > .wp-block-media-text__media {
+    grid-column: 1;
+    grid-row: 1;
     justify-self: center;
-    max-width: 180px;
+    width: 150px;
+    max-width: 150px;
     margin: 0;
   }
 
+  .wp-block-media-text.theme-carte > .wp-block-media-text__content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
   /* Partie texte : plus de grille, le numéro repasse au-dessus du titre */
-  .theme-carte .theme-bloc {
+  .theme-carte .theme-bloc,
+  .has-media-on-the-right .theme-bloc {
     display: block;
+    min-height: 0;
     padding: 0;
     border-radius: 0;
+  }
+
+  .theme-carte .theme-bloc > * {
+    max-width: none;
+  }
+
+  .theme-carte .theme-bloc > * + * {
+    margin-top: var(--wp--preset--spacing--m);
+  }
+
+  .theme-bloc p {
+    font-size: var(--wp--preset--font-size--petit);
   }
 
   /* Bouton centré */
   .theme-carte .theme-bloc .wp-block-buttons {
     justify-content: center;
+  }
+}
+
+/* Tablette : les cartes sont centrées */
+@media (min-width: 608px) and (max-width: 1023px) {
+  .wp-block-media-text.theme-carte,
+  .wp-block-media-text.theme-carte.has-media-on-the-right {
+    margin-inline: auto !important;
   }
 }
