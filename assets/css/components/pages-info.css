@@ -1,0 +1,85 @@
+/* ===== Pages IA Mindly : mise en page document ===== */
+body.page-template-default .wp-block-post-title,
+body.page-template-default .wp-block-post-content {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+body.page-template-default .wp-block-post-title {
+  color: var(--wp--preset--color--primaire, #340042);
+  margin-top: 3rem;
+}
+body.page-template-default .wp-block-post-content {
+  padding-bottom: 4rem;
+  line-height: 1.7;
+}
+
+/* Titres de section : mauve + petit trait vert */
+body.page-template-default .wp-block-post-content h2 {
+  color: var(--wp--preset--color--primaire, #340042);
+  width: fit-content;
+  margin-top: 2.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 3px solid var(--wp--preset--color--accent, #CDFC84);
+}
+body.page-template-default .wp-block-post-content h3 {
+  color: var(--wp--preset--color--primaire-clair, #500066);
+  margin-top: 1.75rem;
+}
+
+/* Liens bien visibles */
+body.page-template-default .wp-block-post-content a {
+  color: var(--wp--preset--color--primaire-clair, #500066);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.page-template-default .wp-block-post-content a:hover,
+body.page-template-default .wp-block-post-content a:focus-visible {
+  color: #003022;
+}
+
+/* Listes */
+body.page-template-default .wp-block-post-content li {
+  margin-bottom: 0.4rem;
+}
+
+/* Tableaux (ex. durees de conservation) */
+body.page-template-default .wp-block-table {
+  overflow-x: auto;
+}
+body.page-template-default .wp-block-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+body.page-template-default .wp-block-table th {
+  background: var(--wp--preset--color--tertiaire, #EEFCD8);
+  color: #003022;
+  text-align: left;
+}
+body.page-template-default .wp-block-table th,
+body.page-template-default .wp-block-table td {
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(52, 0, 66, 0.15);
+}
+
+/* ===== Fiches du coach uniquement ===== */
+/* "En bref" : 1er paragraphe apres le 1er titre */
+.wp-block-post-content:has(a[href*="/precautions/"]) > h2:first-of-type + p {
+  background: var(--wp--preset--color--tertiaire, #EEFCD8);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+}
+/* "Precaution" : le paragraphe qui contient le lien vers /precautions/ */
+.wp-block-post-content p:has(a[href*="/precautions/"]) {
+  border: 2px solid var(--wp--preset--color--erreur, #860E48);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+}
+/* "Source" : texte plus petit */
+.wp-block-post-content:has(a[href*="/precautions/"]) > h2:last-of-type + p {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}

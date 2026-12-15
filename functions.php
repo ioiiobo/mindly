@@ -104,13 +104,31 @@ add_action( 'wp_enqueue_scripts', 'mindly_charger_scripts' );
 
 
 /* ===========================================================================
- * 4. Textes de Profile Builder en français
+ * 4. Charger quiz.js (le quiz des pages thème)
+ * =========================================================================== */
+
+function mindly_charger_quiz() {
+	wp_enqueue_script(
+		'mindly-quiz',
+		get_stylesheet_directory_uri() . '/assets/js/quiz.js',
+		array(),
+		mindly_version( 'assets/js/quiz.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mindly_charger_quiz' );
+
+
+/* ===========================================================================
+ * 5. Textes de Profile Builder en français
  * ===========================================================================
  * L'extension Profile Builder (inscription et connexion) n'a pas de
  * traduction française installée sur le serveur : ses textes restent en
  * anglais. On traduit nous-mêmes ceux qui s'affichent sur les pages
  * Inscription et Connexion.
- *
  * Le filtre « gettext » est appelé par WordPress pour chaque texte à
  * traduire. On ne touche qu'aux textes de Profile Builder (domaine
  * « profile-builder ») : si le texte est dans notre liste, on renvoie
