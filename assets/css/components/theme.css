@@ -650,3 +650,18 @@
 .theme-section + .theme-action {
   margin-top: 0 !important;
 }
+/* ========================================
+   PLASTIQUE (et autres pages) — blocs de texte de la section Lire
+======================================== */
+
+/* Un titre directement dans un bloc « etape » (sans icône) */
+.etape > h3 {
+  font-size: var(--wp--preset--font-size--texte-grand);
+  text-transform: uppercase;
+}
+
+/* Les listes à puces en petit, comme les paragraphes */
+.etape > ul {
+  padding-left: 1.2em;
+  font-size: var(--wp--preset--font-size--petit);
+}
