@@ -1,0 +1,67 @@
+/* ===== Page Donnees personnelles ===== */
+
+/* Titre de la page centre */
+body:has(.page-donnees) .wp-block-post-title {
+  text-align: center;
+  color: #340042;
+}
+
+body.page-template-default .wp-block-post-content .page-donnees {
+  color: #340042;
+  text-align: left;
+}
+
+/* Titres de section : on annule le style general des pages IA */
+body.page-template-default .wp-block-post-content .page-donnees h2 {
+  width: auto;
+  border-bottom: 0;
+  padding-bottom: 0;
+  color: #340042;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Fine ligne avant chaque section (sauf la 1re) */
+body.page-template-default .wp-block-post-content .page-donnees h2:not(:first-of-type)::before {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 1px;
+  background: #340042;
+  margin: 0 auto 2rem;
+}
+
+/* Sous-titres */
+body.page-template-default .wp-block-post-content .page-donnees h3 {
+  color: #340042;
+}
+
+/* Liens */
+body.page-template-default .wp-block-post-content .page-donnees a {
+  color: #340042;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.page-template-default .wp-block-post-content .page-donnees a:hover,
+body.page-template-default .wp-block-post-content .page-donnees a:focus-visible {
+  color: #500066;
+}
+
+/* Tableau */
+body.page-template-default .wp-block-post-content .page-donnees .wp-block-table th {
+  background: #CDFC84;
+  color: #340042;
+  text-align: left;
+}
+body.page-template-default .wp-block-post-content .page-donnees .wp-block-table th,
+body.page-template-default .wp-block-post-content .page-donnees .wp-block-table td {
+  border: 0;
+  border-bottom: 1px solid #340042;
+  padding: 0.75rem 1rem;
+}
+
+/* "Derniere mise a jour" : en petit, en bas */
+.page-donnees > p:last-child {
+  font-size: 0.85rem;
+  margin-top: 3rem;
+}

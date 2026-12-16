@@ -1,0 +1,18 @@
+/* ===== Page Mentions legales ===== */
+/* (le style de base vient de donnees.css, grace a la classe page-donnees) */
+
+/* Liste des credits photos : plus petite et plus serree */
+body.page-template-default .wp-block-post-content .page-mentions h3 + ul {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+body.page-template-default .wp-block-post-content .page-mentions h3 + ul li {
+  margin-bottom: 0.2rem;
+}
+
+/* Le dernier paragraphe garde une taille normale ici
+   (sur Donnees personnelles, c'est la date de mise a jour) */
+.page-mentions.page-donnees > p:last-child {
+  font-size: inherit;
+  margin-top: 1rem;
+}

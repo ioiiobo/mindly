@@ -64,22 +64,3 @@ body.page-template-default .wp-block-table td {
   border: 0;
   border-bottom: 1px solid rgba(52, 0, 66, 0.15);
 }
-
-/* ===== Fiches du coach uniquement ===== */
-/* "En bref" : 1er paragraphe apres le 1er titre */
-.wp-block-post-content:has(a[href*="/precautions/"]) > h2:first-of-type + p {
-  background: var(--wp--preset--color--tertiaire, #EEFCD8);
-  border-radius: 20px;
-  padding: 1.25rem 1.5rem;
-}
-/* "Precaution" : le paragraphe qui contient le lien vers /precautions/ */
-.wp-block-post-content p:has(a[href*="/precautions/"]) {
-  border: 2px solid var(--wp--preset--color--erreur, #860E48);
-  border-radius: 20px;
-  padding: 1.25rem 1.5rem;
-}
-/* "Source" : texte plus petit */
-.wp-block-post-content:has(a[href*="/precautions/"]) > h2:last-of-type + p {
-  font-size: 0.9rem;
-  opacity: 0.85;
-}
