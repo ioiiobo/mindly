@@ -8,3 +8,118 @@ body:not(.logged-in) .wp-block-navigation-item.si-connecte,
 body.logged-in .wp-block-navigation-item.si-deconnecte {
   display: none !important;
 }
+
+/* ---------- Version visiteur ---------- */
+.wp-block-group.defis-visiteur {
+  padding: 4rem 1.25rem 6rem;
+}
+.defis-visiteur > h1,
+.defis-visiteur > p {
+  text-align: center;
+}
+.defis-visiteur > h1 {
+  color: var(--wp--preset--color--primaire-clair);
+}
+.defis-visiteur > p {
+  max-width: 600px !important;
+  margin-bottom: 4rem;
+}
+
+/* ---------- Une carte de defi (texte a gauche, image a droite) ---------- */
+.wp-block-columns.defi-carte {
+  max-width: 1160px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  gap: 0 !important;
+  border-radius: var(--wp--custom--arrondi);
+  overflow: hidden;
+}
+.defi-carte-texte {
+  padding: 3rem;
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--texte);
+}
+.defi-carte-texte > * {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+.defi-carte-texte h2 {
+  text-transform: none;
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+.wp-block-group.defi-infos {
+  justify-content: space-between;
+  max-width: 520px;
+  margin-bottom: 1.5rem;
+}
+.defi-carte-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+
+/* ---------- Pop-ups (cachees tant qu'on ne les ouvre pas) ---------- */
+.defi-popup {
+  display: none;
+}
+.defi-popup.est-ouverte {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 1.25rem;
+  background-color: rgba(28, 0, 36, 0.6);
+}
+.defi-popup-boite {
+  position: relative;
+  width: 100%;
+  max-width: 500px !important;
+  padding: 2rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--texte);
+  text-align: center;
+}
+.defi-popup-boite .wp-block-image {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+.defi-popup-boite .wp-block-buttons {
+  justify-content: center;
+}
+
+/* Bouton de fermeture (ajoute par defis.js) */
+.defi-popup-fermer {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  border: 0;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--wp--preset--color--principale);
+  cursor: pointer;
+}
+.defi-popup-fermer:focus-visible {
+  outline: 2px solid var(--wp--preset--color--principale);
+  outline-offset: 2px;
+}
+
+/* Pas de defilement de la page derriere une pop-up ouverte */
+body.popup-ouverte {
+  overflow: hidden;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 781px) {
+  .defi-carte-texte {
+    padding: 2rem 1.5rem;
+  }
+}
