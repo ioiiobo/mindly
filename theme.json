@@ -327,5 +327,12 @@
         }
       }
     }
-  }
+  },
+  "customTemplates": [
+    {
+      "name": "page-fiche",
+      "title": "Fiche",
+      "postTypes": ["page"]
+    }
+  ]
 }

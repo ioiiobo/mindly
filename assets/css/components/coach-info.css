@@ -1,0 +1,39 @@
+/* ===== Page Comment fonctionne notre coach ? ===== */
+/* (le style de base vient de donnees.css, grace a la classe page-donnees) */
+
+/* Carte des limites du coach */
+body.page-template-default .wp-block-post-content .page-coach .carte-limites {
+  background: #CDFC84;
+  border-left: 6px solid #340042;
+  border-radius: 0 20px 20px 0;
+  padding: 1.5rem 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Titre dans la carte : pas de ligne de separation au-dessus */
+body.page-template-default .wp-block-post-content .page-coach .carte-limites h2 {
+  margin-top: 0;
+}
+body.page-template-default .wp-block-post-content .page-coach .carte-limites h2::before {
+  display: none;
+}
+
+/* Pas d'espace en trop en bas de la carte */
+.page-coach .carte-limites > :last-child {
+  margin-bottom: 0;
+}
+
+/* Le dernier paragraphe garde une taille normale
+   (sur Donnees personnelles, c'est la date de mise a jour) */
+.page-coach.page-donnees > p:last-child {
+  font-size: inherit;
+  margin-top: 1rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  body.page-template-default .wp-block-post-content .page-coach .carte-limites {
+    padding: 1.25rem;
+  }
+}

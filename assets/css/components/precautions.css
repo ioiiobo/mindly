@@ -1,0 +1,43 @@
+/* ===== Page Precautions : 3 cartes ===== */
+
+/* Titre de la page centre */
+body:has(.carte-precaution) .wp-block-post-title {
+  text-align: center;
+}
+
+/* La carte */
+.carte-precaution {
+  background: #EEFCD8;
+  border-left: 6px solid #340042;
+  border-radius: 0 20px 20px 0;
+  padding: 1.5rem 2rem;
+  margin-top: 2rem !important;
+  color: #340042;
+  text-align: left;
+}
+
+/* Titre de la carte */
+body.page-template-default .carte-precaution h2 {
+  color: #340042;
+  font-size: 1.25rem;
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Pas d'espace en trop en bas de la carte */
+.carte-precaution > :last-child {
+  margin-bottom: 0;
+}
+
+/* Source : dernier paragraphe, plus petit */
+.carte-precaution > p:last-child {
+  font-size: 0.9rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .carte-precaution {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,89 @@
+/* ===== Page Contact ===== */
+
+/* Titre de la page centre */
+body:has(.page-contact) .wp-block-post-title {
+  text-align: center;
+}
+
+.page-contact {
+  color: #340042;
+  text-align: left;
+}
+
+/* Phrase d'introduction : on annule le style general des pages IA */
+body.page-template-default .wp-block-post-content .page-contact h2 {
+  width: auto;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  color: #340042;
+  font-size: 1.25rem;
+  text-transform: none;
+}
+
+/* Liens de la page */
+body.page-template-default .wp-block-post-content .page-contact a {
+  color: #340042;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Paragraphes sous le formulaire : plus petit */
+.page-contact > p {
+  font-size: 0.9rem;
+}
+
+/* ----- Formulaire Fluent Forms ----- */
+
+/* La carte autour du formulaire */
+.page-contact .fluentform {
+  background: #CDFC84;
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+/* Etiquettes des champs */
+.page-contact .fluentform .ff-el-input--label label {
+  color: #340042;
+  font-weight: 600;
+}
+
+/* Champs */
+.page-contact .fluentform .ff-el-form-control {
+  background: #EEFCD8;
+  color: #340042;
+  border: 1px solid #340042;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  box-shadow: none;
+}
+.page-contact .fluentform .ff-el-form-control:focus {
+  border-color: #340042;
+  outline: 2px solid #340042;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Bouton Envoyer */
+.page-contact .fluentform .ff-btn-submit {
+  background: #CDFC84 !important;
+  color: #340042 !important;
+  border: 2px solid #340042 !important;
+  border-radius: 100px !important;
+  padding: 0.75rem 2rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.page-contact .fluentform .ff-btn-submit:hover,
+.page-contact .fluentform .ff-btn-submit:focus-visible {
+  background: #340042 !important;
+  color: #CDFC84 !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .page-contact .fluentform {
+    padding: 1.25rem;
+  }
+}

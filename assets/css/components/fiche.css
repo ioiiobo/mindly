@@ -1,0 +1,76 @@
+/* ===== Fiches du coach (modele "Fiche") ===== */
+.fiche-page {
+  padding: 4rem 1.25rem;
+}
+
+/* La fiche : cadre centre */
+.fiche {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #CDFC84;
+  border: 1px solid #340042;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #340042;
+  text-align: left;
+}
+
+/* Hero : fond fonce, titre vert */
+.fiche .wp-block-post-title {
+  background: #340042;
+  color: #CDFC84;
+  margin: 0;
+  padding: 2rem 2.5rem;
+}
+
+/* Contenu */
+.fiche .wp-block-post-content {
+  margin-top: 0 !important;
+  padding: 1rem 2.5rem 2.5rem;
+}
+.fiche .wp-block-post-content > * {
+  max-width: none;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.fiche .wp-block-post-content h2 {
+  color: #340042;
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Fine ligne entre les sections (pas avant la 1re) */
+.fiche .wp-block-post-content h2:not(:first-child)::before {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 1px;
+  background: #340042;
+  margin: 0 auto 1.5rem;
+}
+
+/* Liens */
+.fiche a {
+  color: #340042;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fiche a:hover,
+.fiche a:focus-visible {
+  color: #500066;
+}
+
+/* Source : un peu plus petit */
+.fiche .wp-block-post-content h2:last-of-type + p {
+  font-size: 0.9rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .fiche .wp-block-post-title,
+  .fiche .wp-block-post-content {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
