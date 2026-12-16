@@ -123,3 +123,135 @@ body.popup-ouverte {
     padding: 2rem 1.5rem;
   }
 }
+
+/* ---------- Version membre : les defis disponibles ---------- */
+.wp-block-group.defis-membre {
+  padding: 4rem 1.25rem;
+}
+.defis-membre > h2 {
+  max-width: 1160px !important;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.defis-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4rem 3.5rem;
+  max-width: 1160px;
+  margin: 3rem auto 0;
+}
+
+/* Une carte : titre, illustration, difficulte et duree */
+.defi-vignette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--wp--preset--color--texte);
+  text-decoration: none;
+}
+.defi-vignette-titre {
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.defi-vignette-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 190px;
+  padding: 1rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-sombre);
+  transition: transform var(--wp--custom--transition);
+}
+.defi-vignette-image img {
+  max-height: 100%;
+  width: auto;
+}
+.defi-vignette:hover .defi-vignette-image,
+.defi-vignette:focus-visible .defi-vignette-image {
+  transform: translateY(-4px);
+}
+.defi-vignette:focus-visible {
+  outline: 2px solid var(--wp--preset--color--principale);
+  outline-offset: 4px;
+  border-radius: var(--wp--custom--arrondi);
+}
+.defi-vignette-infos {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+/* ---------- Pop-up d'un defi : texte a gauche, image a droite ---------- */
+.defi-popup-boite.defi-detail {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  max-width: 860px !important;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+.defi-detail-texte {
+  padding: 2.5rem;
+}
+.defi-detail-texte h2 {
+  margin: 0;
+  text-transform: none;
+  font-size: 1.75rem;
+}
+.defi-detail-infos {
+  display: flex;
+  justify-content: space-between;
+  max-width: 320px;
+  margin: 0 0 1.5rem;
+}
+.defi-detail-texte p {
+  margin: 0 0 1.25rem;
+}
+.defi-detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+.defi-detail-image img {
+  max-width: 100%;
+  height: auto;
+}
+/* La croix est sur la partie vert fonce : on la met en vert clair */
+.defi-detail .defi-popup-fermer {
+  color: var(--wp--preset--color--accent-clair);
+}
+.defi-detail .defi-popup-fermer:focus-visible {
+  outline-color: var(--wp--preset--color--accent-clair);
+}
+/* Illustration de la pop-up Bravo : pas trop grande */
+.defi-popup-boite .wp-block-image img {
+  max-height: 180px;
+  width: auto;
+}
+
+@media (max-width: 1024px) {
+  .defis-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 781px) {
+  .defis-grille {
+    grid-template-columns: 1fr;
+  }
+  .defi-popup-boite.defi-detail {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .defi-detail-image {
+    order: -1;
+    padding: 1.5rem;
+  }
+  .defi-detail-texte {
+    padding: 1.5rem;
+  }
+}

@@ -239,3 +239,256 @@ function mindly_charger_defis() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'mindly_charger_defis' );
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 3 : les 8 défis
+ * ===========================================================================
+ * Pour chaque défi : titre, difficulté, durée, objectif, « pourquoi »,
+ * image (dans assets/img/defis/) et niveau à partir duquel il est proposé :
+ * 0 = défi d'introduction, 1 = niveau 1, 2 = niveau 2. */
+
+function mindly_liste_defis() {
+	return array(
+		'sauve-aliment' => array(
+			'titre'      => "Sauve un aliment du gaspillage",
+			'difficulte' => "Facile",
+			'duree'      => "5 min",
+			'objectif'   => "Ouvre ton frigo ou tes placards et repère un aliment que tu risques d'oublier ou de ne pas consommer à temps. Choisis-le pour ton prochain repas ou ton prochain goûter !",
+			'pourquoi'   => "Éviter de gaspiller un aliment et prendre conscience de ce que l'on possède déjà avant d'acheter davantage.",
+			'image'      => "frigo.png",
+			'niveau'     => 0,
+		),
+		'tenue' => array(
+			'titre'      => "Compose une tenue oubliée",
+			'difficulte' => "Facile",
+			'duree'      => "30 min",
+			'objectif'   => "Retrouve un vêtement que tu ne portes plus souvent et imagine une nouvelle tenue avec celui-ci.",
+			'pourquoi'   => "On a parfois tendance à vouloir de nouveaux vêtements alors que notre armoire regorge déjà de possibilités. Redécouvrir ses vêtements permet de varier ses tenues sans acheter davantage.",
+			'image'      => "tshirt.png",
+			'niveau'     => 1,
+		),
+		'gourde' => array(
+			'titre'      => "Adopte la gourde",
+			'difficulte' => "Facile",
+			'duree'      => "5 min",
+			'objectif'   => "Remplis une gourde ou une bouteille réutilisable pour éviter d'utiliser une bouteille en plastique à usage unique. Utilise-la quotidiennement.",
+			'pourquoi'   => "Les bouteilles en plastique sont souvent utilisées une seule fois avant de devenir des déchets. Utiliser une gourde permet de limiter ces emballages au quotidien.",
+			'image'      => "gourde.png",
+			'niveau'     => 1,
+		),
+		'appareils' => array(
+			'titre'      => "Chouchoute tes appareils",
+			'difficulte' => "Moyen",
+			'duree'      => "20 min",
+			'objectif'   => "Prends quelques minutes pour nettoyer tes appareils électroniques afin de mieux en prendre soin.",
+			'pourquoi'   => "Prendre soin de ses appareils permet de les conserver plus longtemps et de retarder leur remplacement. Pas besoin du dernier modèle si celui que l'on possède fonctionne encore très bien !",
+			'image'      => "telephone.png",
+			'niveau'     => 1,
+		),
+		'conserver' => array(
+			'titre'      => "Mieux conserver, moins jeter",
+			'difficulte' => "Moyen",
+			'duree'      => "30 min",
+			'objectif'   => "Choisis des aliments chez toi que tu consommes régulièrement et découvre comment les conserver correctement pour éviter qu'ils ne se perdent.",
+			'pourquoi'   => "Une mauvaise conservation peut accélérer la détérioration des aliments et favoriser le gaspillage. Connaître les bonnes pratiques permet de mieux profiter de ce que l'on achète.",
+			'image'      => "bocaux.png",
+			'niveau'     => 1,
+		),
+		'sac' => array(
+			'titre'      => "Le sac malin",
+			'difficulte' => "Facile",
+			'duree'      => "5 min",
+			'objectif'   => "Place un sac réutilisable près de tes affaires pour penser à l'emporter lors de tes prochaines courses.",
+			'pourquoi'   => "Les sacs à usage unique s'accumulent facilement alors qu'un sac réutilisable peut servir de nombreuses fois.",
+			'image'      => "sac.png",
+			'niveau'     => 1,
+		),
+		'marketing' => array(
+			'titre'      => "Décode le marketing",
+			'difficulte' => "Moyen",
+			'duree'      => "30 min",
+			'objectif'   => "Choisis une marque que tu connais et repère deux techniques qu'elle utilise pour attirer les consommateurs.",
+			'pourquoi'   => "Les marques utilisent différentes stratégies pour attirer notre attention et nous donner envie d'acheter. Les reconnaître permet de prendre du recul face aux messages publicitaires.",
+			'image'      => "marketing.png",
+			'niveau'     => 1,
+		),
+		'grand-tri' => array(
+			'titre'      => "Le grand tri",
+			'difficulte' => "Moyen",
+			'duree'      => "2 heures",
+			'objectif'   => "Fais le tri dans ton armoire et débarrasse-toi des vêtements que tu ne portes plus.",
+			'pourquoi'   => "Faire le tri permet de mieux connaître ce que l'on possède et d'éviter les achats inutiles. C'est aussi l'occasion de donner une seconde vie aux vêtements oubliés.",
+			'image'      => "armoire.png",
+			'niveau'     => 2,
+		),
+	);
+}
+
+/* L'adresse de l'illustration d'un défi */
+function mindly_image_defi( $defi ) {
+	return get_stylesheet_directory_uri() . '/assets/img/defis/' . $defi['image'];
+}
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 4 : progression du membre
+ * ===========================================================================
+ * Les défis réalisés sont enregistrés dans le compte du membre
+ * (méta « mindly_defis_realises » : la liste des défis terminés).
+ * Un compte qui n'a encore rien enregistré a fait le défi d'introduction
+ * (parcours prévu : défi d'introduction → inscription).
+ * Niveau 1 tant que moins de 2 défis sont réalisés, niveau 2 ensuite. */
+
+function mindly_defis_realises() {
+	$liste = get_user_meta( get_current_user_id(), 'mindly_defis_realises', true );
+	return is_array( $liste ) ? $liste : array( 'sauve-aliment' );
+}
+
+function mindly_niveau() {
+	return count( mindly_defis_realises() ) >= 2 ? 2 : 1;
+}
+
+/* Remise à zéro pour les tests et le jury (administrateurs uniquement) :
+   ouvrir la page Défis avec ?reinitialiser-defis=1 à la fin de l'adresse. */
+function mindly_reinitialiser_defis() {
+	if ( isset( $_GET['reinitialiser-defis'] ) && current_user_can( 'manage_options' ) ) {
+		delete_user_meta( get_current_user_id(), 'mindly_defis_realises' );
+	}
+}
+add_action( 'init', 'mindly_reinitialiser_defis' );
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 5 : bouton « Terminer » (enregistrer un défi)
+ * ===========================================================================
+ * Le formulaire de chaque pop-up envoie le défi à admin-post.php.
+ * On vérifie le jeton de sécurité, que le défi existe et qu'il est bien
+ * disponible pour le niveau du membre, puis on revient sur la page Défis
+ * avec ?defi-termine=… pour ouvrir la pop-up Bravo. */
+
+function mindly_terminer_defi() {
+	$slug = sanitize_key( $_POST['defi'] ?? '' );
+	check_admin_referer( 'mindly_terminer_' . $slug );
+
+	$defis    = mindly_liste_defis();
+	$realises = mindly_defis_realises();
+
+	$disponible = isset( $defis[ $slug ] )
+		&& $defis[ $slug ]['niveau'] >= 1
+		&& $defis[ $slug ]['niveau'] <= mindly_niveau()
+		&& ! in_array( $slug, $realises, true );
+
+	if ( $disponible ) {
+		$realises[] = $slug;
+		update_user_meta( get_current_user_id(), 'mindly_defis_realises', $realises );
+	}
+	$retour = remove_query_arg( array( 'defi-termine', 'reinitialiser-defis' ), wp_get_referer() ?: home_url( '/defis/' ) );
+	wp_safe_redirect( add_query_arg( 'defi-termine', $slug, $retour ) );
+	exit;
+}
+add_action( 'admin_post_mindly_terminer_defi', 'mindly_terminer_defi' );
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 6 : code court [mindly_defis_disponibles]
+ * ===========================================================================
+ * Affiche les cartes des défis disponibles (pas encore réalisés, autorisés
+ * par le niveau), la pop-up de chaque défi et, après un défi terminé,
+ * la pop-up Bravo (ouverte automatiquement par defis.js). */
+
+function mindly_html_popup_defi( $slug, $defi ) {
+	ob_start();
+	?>
+	<div class="defi-popup" id="defi-<?php echo esc_attr( $slug ); ?>">
+		<div class="defi-popup-boite defi-detail">
+			<div class="defi-detail-texte">
+				<h2><?php echo esc_html( $defi['titre'] ); ?></h2>
+				<p class="defi-detail-infos">
+					<span><?php echo esc_html( $defi['difficulte'] ); ?></span>
+					<span><?php echo esc_html( $defi['duree'] ); ?></span>
+				</p>
+				<p><strong>Objectif</strong><br><?php echo esc_html( $defi['objectif'] ); ?></p>
+				<p><strong>Pourquoi réaliser ce défi ?</strong><br><?php echo esc_html( $defi['pourquoi'] ); ?></p>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="mindly_terminer_defi">
+					<input type="hidden" name="defi" value="<?php echo esc_attr( $slug ); ?>">
+					<?php wp_nonce_field( 'mindly_terminer_' . $slug ); ?>
+					<div class="wp-block-buttons">
+						<div class="wp-block-button">
+							<button type="submit" class="wp-block-button__link wp-element-button">Terminer</button>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="defi-detail-image">
+				<img src="<?php echo esc_url( mindly_image_defi( $defi ) ); ?>" alt="">
+			</div>
+		</div>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+
+function mindly_html_bravo( $defi ) {
+	ob_start();
+	?>
+	<div class="defi-popup" id="bravo-defi" data-ouvrir>
+		<div class="defi-popup-boite">
+			<figure class="wp-block-image">
+				<img src="<?php echo esc_url( mindly_image_defi( $defi ) ); ?>" alt="">
+			</figure>
+			<h2>Bravo, défi terminé !</h2>
+			<p>Tu as relevé le défi « <?php echo esc_html( $defi['titre'] ); ?> ». Ton arbre grandit, continue comme ça !</p>
+		</div>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+
+function mindly_code_court_defis_disponibles() {
+	if ( ! is_user_logged_in() ) {
+		return '';
+	}
+
+	$defis    = mindly_liste_defis();
+	$realises = mindly_defis_realises();
+	$niveau   = mindly_niveau();
+
+	$cartes = '';
+	$popups = '';
+
+	foreach ( $defis as $slug => $defi ) {
+		$disponible = $defi['niveau'] >= 1
+			&& $defi['niveau'] <= $niveau
+			&& ! in_array( $slug, $realises, true );
+
+		if ( ! $disponible ) {
+			continue;
+		}
+
+		$cartes .= sprintf(
+			'<a class="defi-vignette" href="#defi-%1$s">'
+				. '<span class="defi-vignette-titre">%2$s</span>'
+				. '<span class="defi-vignette-image"><img src="%3$s" alt=""></span>'
+				. '<span class="defi-vignette-infos"><span>%4$s</span><span>%5$s</span></span>'
+			. '</a>',
+			esc_attr( $slug ),
+			esc_html( $defi['titre'] ),
+			esc_url( mindly_image_defi( $defi ) ),
+			esc_html( $defi['difficulte'] ),
+			esc_html( $defi['duree'] )
+		);
+
+		$popups .= mindly_html_popup_defi( $slug, $defi );
+	}
+
+	// Pop-up Bravo après un défi terminé
+	$termine = sanitize_key( $_GET['defi-termine'] ?? '' );
+	if ( $termine && isset( $defis[ $termine ] ) && in_array( $termine, $realises, true ) ) {
+		$popups .= mindly_html_bravo( $defis[ $termine ] );
+	}
+
+	return '<div class="defis-grille">' . $cartes . '</div>' . $popups;
+}
+add_shortcode( 'mindly_defis_disponibles', 'mindly_code_court_defis_disponibles' );

@@ -1,14 +1,14 @@
 /* =====================================================================
    PAGE DEFIS - Ouvrir et fermer les pop-ups
-   Un lien "#bravo-intro" ouvre le groupe .defi-popup dont l'ancre est
-   "bravo-intro". On ferme avec la croix, la touche Echap ou un clic
-   a cote de la boite.
+   Un lien "#ancre" ouvre le groupe .defi-popup qui porte cette ancre.
+   On ferme avec la croix, la touche Echap ou un clic a cote de la boite.
+   Une pop-up avec l'attribut data-ouvrir (Bravo) s'ouvre au chargement.
    ===================================================================== */
 
 let dernierLien = null; // pour rendre le focus au bon bouton apres fermeture
 
 function ouvrirPopup(popup, lien) {
-  dernierLien = lien;
+  dernierLien = lien || null;
   popup.classList.add('est-ouverte');
   document.body.classList.add('popup-ouverte');
   popup.querySelector('.defi-popup-fermer').focus();
@@ -56,3 +56,13 @@ document.addEventListener('keydown', function (e) {
   const ouverte = document.querySelector('.defi-popup.est-ouverte');
   if (ouverte) fermerPopup(ouverte);
 });
+
+// 4. Pop-up Bravo : ouverte des le chargement, puis on nettoie l'adresse
+//    (sinon elle se rouvrirait si on recharge la page)
+const popupAuChargement = document.querySelector('.defi-popup[data-ouvrir]');
+if (popupAuChargement) {
+  ouvrirPopup(popupAuChargement, null);
+  const adresse = new URL(window.location.href);
+  adresse.searchParams.delete('defi-termine');
+  window.history.replaceState(null, '', adresse);
+}
