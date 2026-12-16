@@ -1,0 +1,615 @@
+/* =====================================================================
+   PAGE DEFIS
+   ===================================================================== */
+
+/* ---------- Menu selon la connexion ----------
+   WordPress ajoute la classe "logged-in" sur <body> quand on est connecte. */
+body:not(.logged-in) .wp-block-navigation-item.si-connecte,
+body.logged-in .wp-block-navigation-item.si-deconnecte {
+  display: none !important;
+}
+
+/* ---------- Version visiteur ---------- */
+.wp-block-group.defis-visiteur {
+  padding: 4rem 1.25rem 6rem;
+}
+.defis-visiteur > h1,
+.defis-visiteur > p {
+  text-align: center;
+}
+.defis-visiteur > h1 {
+  color: var(--wp--preset--color--primaire-clair);
+}
+.defis-visiteur > p {
+  max-width: 600px !important;
+  margin-bottom: 4rem;
+}
+
+/* ---------- Une carte de defi (texte a gauche, image a droite) ---------- */
+.wp-block-columns.defi-carte {
+  max-width: 1160px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  gap: 0 !important;
+  border-radius: var(--wp--custom--arrondi);
+  overflow: hidden;
+}
+.defi-carte-texte {
+  padding: 3rem;
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--texte);
+}
+.defi-carte-texte > * {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+.defi-carte-texte h2 {
+  text-transform: none;
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+.wp-block-group.defi-infos {
+  justify-content: space-between;
+  max-width: 520px;
+  margin-bottom: 1.5rem;
+}
+.defi-carte-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+
+/* ---------- Pop-ups (cachees tant qu'on ne les ouvre pas) ---------- */
+.defi-popup {
+  display: none;
+}
+.defi-popup.est-ouverte {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 1.25rem;
+  background-color: rgba(28, 0, 36, 0.6);
+}
+.defi-popup-boite {
+  position: relative;
+  width: 100%;
+  max-width: 500px !important;
+  padding: 2rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--texte);
+  text-align: center;
+}
+.defi-popup-boite .wp-block-image {
+  padding: 1.5rem;
+  border-radius: 20px;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+.defi-popup-boite .wp-block-buttons {
+  justify-content: center;
+}
+
+/* Bouton de fermeture (ajoute par defis.js) */
+.defi-popup-fermer {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  border: 0;
+  background: none;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--wp--preset--color--principale);
+  cursor: pointer;
+}
+.defi-popup-fermer:focus-visible {
+  outline: 2px solid var(--wp--preset--color--principale);
+  outline-offset: 2px;
+}
+
+/* Pas de defilement de la page derriere une pop-up ouverte */
+body.popup-ouverte {
+  overflow: hidden;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 781px) {
+  .defi-carte-texte {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ---------- Version membre : les defis disponibles ---------- */
+.wp-block-group.defis-membre {
+  padding: 4rem 1.25rem;
+}
+.defis-membre > h2 {
+  max-width: 1160px !important;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.defis-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4rem 3.5rem;
+  max-width: 1160px;
+  margin: 3rem auto 0;
+}
+
+/* Une carte : titre, illustration, difficulte et duree */
+.defi-vignette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--wp--preset--color--texte);
+  text-decoration: none;
+}
+.defi-vignette-titre {
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.defi-vignette-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 190px;
+  padding: 1rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-sombre);
+  transition: transform var(--wp--custom--transition);
+}
+.defi-vignette-image img {
+  max-height: 100%;
+  width: auto;
+}
+.defi-vignette:hover .defi-vignette-image,
+.defi-vignette:focus-visible .defi-vignette-image {
+  transform: translateY(-4px);
+}
+.defi-vignette:focus-visible {
+  outline: 2px solid var(--wp--preset--color--principale);
+  outline-offset: 4px;
+  border-radius: var(--wp--custom--arrondi);
+}
+.defi-vignette-infos {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+/* ---------- Pop-up d'un defi : texte a gauche, image a droite ---------- */
+.defi-popup-boite.defi-detail {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  max-width: 860px !important;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+.defi-detail-texte {
+  padding: 2.5rem;
+}
+.defi-detail-texte h2 {
+  margin: 0;
+  text-transform: none;
+  font-size: 1.75rem;
+}
+.defi-detail-infos {
+  display: flex;
+  justify-content: space-between;
+  max-width: 320px;
+  margin: 0 0 1.5rem;
+}
+.defi-detail-texte p {
+  margin: 0 0 1.25rem;
+}
+.defi-detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+.defi-detail-image img {
+  max-width: 100%;
+  height: auto;
+}
+/* La croix est sur la partie vert fonce : on la met en vert clair */
+.defi-detail .defi-popup-fermer {
+  color: var(--wp--preset--color--accent-clair);
+}
+.defi-detail .defi-popup-fermer:focus-visible {
+  outline-color: var(--wp--preset--color--accent-clair);
+}
+/* Illustration de la pop-up Bravo : pas trop grande */
+.defi-popup-boite .wp-block-image img {
+  max-height: 180px;
+  width: auto;
+}
+
+@media (max-width: 1024px) {
+  .defis-grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 781px) {
+  .defis-grille {
+    grid-template-columns: 1fr;
+  }
+  .defi-popup-boite.defi-detail {
+    grid-template-columns: 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .defi-detail-image {
+    order: -1;
+    padding: 1.5rem;
+  }
+  .defi-detail-texte {
+    padding: 1.5rem;
+  }
+}
+/* ---------- Tes defis termines (bande mauve + carrousel) ---------- */
+.wp-block-group.defis-termines {
+  padding: 3.5rem 1.25rem 4rem;
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+}
+.defis-termines > h2 {
+  text-align: center;
+  color: var(--wp--preset--color--accent-clair);
+}
+.defis-carrousel {
+  position: relative;
+  max-width: 1160px;
+  margin: 2.5rem auto 0;
+  padding: 0 4rem;
+}
+.carrousel-piste {
+  display: flex;
+  gap: 6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carrousel-piste::-webkit-scrollbar {
+  display: none;
+}
+.defi-termine {
+  flex: 0 0 calc((100% - 12rem) / 3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+}
+.defi-termine .defi-vignette-titre {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--wp--preset--color--accent-clair);
+}
+.defi-termine .defi-vignette-image {
+  height: 150px;
+}
+/* Defi deja realise : illustration un peu effacee, comme dans la maquette */
+.defi-termine .defi-vignette-image img {
+  filter: grayscale(70%);
+  opacity: 0.75;
+}
+/* Case vide : grand point d'interrogation */
+.defi-termine-vide .defi-vignette-image {
+  border: 1px solid var(--wp--preset--color--accent-clair);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--wp--preset--color--accent-clair);
+}
+.defi-termine .defi-vignette-infos {
+  color: var(--wp--preset--color--accent-clair);
+}
+
+/* Fleches du carrousel (chevrons dessines en CSS) */
+.carrousel-fleche {
+  position: absolute;
+  top: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.carrousel-fleche::before {
+  content: "";
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  border-left: 2px solid var(--wp--preset--color--accent-clair);
+  border-bottom: 2px solid var(--wp--preset--color--accent-clair);
+}
+.carrousel-precedent {
+  left: 0;
+}
+.carrousel-precedent::before {
+  transform: rotate(45deg);
+}
+.carrousel-suivant {
+  right: 0;
+}
+.carrousel-suivant::before {
+  transform: rotate(-135deg);
+}
+.carrousel-fleche:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent-clair);
+  outline-offset: 2px;
+}
+
+/* ---------- Ta progression ---------- */
+.wp-block-group.defis-progression {
+  padding: 5rem 1.25rem 3rem;
+}
+.defis-progression > h2 {
+  max-width: 1160px !important;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression {
+  max-width: 1160px;
+  margin: 2rem auto 0;
+}
+.progression-niveau {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.progression-image {
+  width: 136px;
+  height: auto;
+  flex-shrink: 0;
+}
+.progression-titre {
+  margin: 0 0 1rem;
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression-prochain {
+  margin-top: 4rem;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression-chiffres {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.progression-pourcent {
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression-barre {
+  height: 40px;
+  margin: 0.75rem 0 1rem;
+  border: 3px solid var(--wp--preset--color--accent-sombre);
+  border-radius: 100px;
+  background-color: var(--wp--preset--color--accent-clair);
+  overflow: hidden;
+}
+.progression-barre > span {
+  display: block;
+  height: 100%;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+
+/* ---------- Besoin d'un coup de pouce ? ---------- */
+.wp-block-group.defis-coup-de-pouce {
+  max-width: 1200px !important;
+  margin: 3rem auto 6rem !important;
+  padding: 2.5rem 2.5rem 3rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-clair);
+}
+.defis-coup-de-pouce .wp-block-buttons {
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 781px) {
+  .defis-carrousel {
+    padding: 0 2.5rem;
+  }
+  .carrousel-piste {
+    gap: 1.5rem;
+  }
+  .defi-termine {
+    flex-basis: 85%;
+  }
+  .progression-niveau {
+    flex-direction: column;
+  }
+}
+/* =====================================================================
+   APPARENCE - corrections
+   ===================================================================== */
+
+/* Largeur : les sections de la page Defis utilisent 1160 px (maquette)
+   au lieu des 645 px que WordPress impose par defaut */
+.defis-visiteur,
+.defis-membre,
+.defis-termines,
+.defis-progression {
+  --wp--style--global--content-size: 1160px;
+}
+
+/* Pop-ups : fond sombre sur tout l'ecran, boite au centre */
+.defi-popup.est-ouverte {
+  width: auto;
+  max-width: none !important;
+}
+.defi-popup-boite:focus {
+  outline: none;
+}
+
+/* Cartes des defis : format paysage comme la maquette */
+.defi-vignette-image {
+  height: auto;
+  aspect-ratio: 279 / 173;
+}
+.defi-vignette-image img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Mots en gras dans les cartes et les pop-ups */
+.defi-carte-texte strong,
+.defi-detail-texte strong {
+  font-weight: 700;
+}
+
+/* Carte du defi d'introduction : titre sur une ligne,
+   difficulte et duree aux deux bouts, sous le titre */
+.defi-carte-texte h2 {
+  white-space: nowrap;
+}
+.wp-block-group.defi-infos {
+  max-width: 30rem;
+}
+
+/* Badge du niveau : cadre vert clair, contour vert fonce, coins arrondis */
+.progression-image {
+  width: 136px;
+  height: 136px;
+  object-fit: contain;
+  object-position: bottom center;
+  background-color: var(--wp--preset--color--accent-clair);
+  border: 2px solid var(--wp--preset--color--accent-sombre);
+  border-radius: 24px;
+}
+
+/* Coup de pouce : texte colle a gauche de la carte */
+.wp-block-group.defis-coup-de-pouce > * {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (max-width: 781px) {
+  .defi-carte-texte h2 {
+    white-space: normal;
+  }
+}
+/* Titre en gras au-dessus d'un texte (L'objectif, Pourquoi...),
+   colle au paragraphe qui suit */
+.defi-carte-texte .defi-label {
+  font-weight: 700;
+  margin-bottom: 0 !important;
+}
+/* Illustrations des cartes : presque toute la hauteur de la case (maquette) */
+.defi-vignette-image {
+  padding: 0.5rem 0;
+}
+.defi-vignette-image img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+}
+/* Illustrations des cartes : on zoome sur le dessin
+   (les PNG ont une marge transparente autour) */
+.defi-vignette-image {
+  overflow: hidden;
+}
+.defi-vignette-image img {
+  transform: scale(1.4);
+}
+/* Defi termine : la carte est un bouton (sans style de bouton) */
+.defi-termine-bouton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.defi-termine-bouton:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent-clair);
+  outline-offset: 4px;
+  border-radius: var(--wp--custom--arrondi);
+}
+
+/* Message temporaire "Tu as deja reussi ce defi !" */
+.defi-message {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 1100;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border-radius: 100px;
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.defi-message.est-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Carte du defi d'introduction : bouton pousse en bas de la carte */
+.defi-carte-texte {
+  display: flex;
+  flex-direction: column;
+}
+.defi-carte-texte > .wp-block-buttons {
+  margin-top: auto !important;
+  padding-top: 1.5rem;
+  margin-bottom: 0 !important;
+}
+
+/* Bouton sur deux lignes : interligne plus naturel */
+.defi-carte-texte .wp-block-button__link {
+  line-height: 1.4;
+}
+/* Message quand tous les defis sont realises */
+.defis-tous-faits {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--tertiaire);
+  font-weight: 700;
+  color: var(--wp--preset--color--accent-sombre);
+}
+
+/* Barre de progression : la partie remplie epouse l'arrondi a gauche */
+.progression-barre > span {
+  border-radius: 100px 0 0 100px;
+}
+/* Badge du niveau : l'illustration remplit tout le cadre, collee en bas */
+.progression-image {
+  object-fit: cover;
+  object-position: center bottom;
+}
