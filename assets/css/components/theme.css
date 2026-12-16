@@ -691,3 +691,30 @@
 .etapes-colonnes > .wp-block-column > .etape {
   margin: 0;
 }
+
+/* ========================================
+   CORRECTIONS - grandes icones et bloc "passer a l'action"
+======================================== */
+
+/* 1. Grandes icones : on garde les vraies proportions de chaque image
+   (sans cela, WordPress leur donne 1500 px de haut avant le chargement) */
+.theme-filigrane img {
+  contain-intrinsic-size: none;
+}
+#lire > .theme-filigrane img {
+  aspect-ratio: 929 / 1024 !important;
+}
+#voir > .theme-filigrane img {
+  aspect-ratio: 669 / 1024 !important;
+}
+#jouer > .theme-filigrane img {
+  aspect-ratio: 1024 / 858 !important;
+}
+
+/* 2. "Et si tu passais a l'action ?" remonte de la taille de son arrondi
+   et passe par-dessus le bas de la section Jouer : plus de beige visible */
+.theme-section + .theme-action {
+  margin-top: calc(-1 * var(--wp--custom--arrondi)) !important;
+  position: relative;
+  z-index: 1;
+}
