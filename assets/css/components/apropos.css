@@ -486,19 +486,20 @@
     margin-top: 60px;
 }
 
-/* Sur ordinateur, le bouton est vert (Figma : « fond clair ») */
+/* Bouton violet sur ordinateur et sur téléphone (Figma du 16/12) */
 .apropos-cta .wp-block-button__link {
     min-width: 223px;
-    background-color: var(--wp--preset--color--accent-clair);
-    border-color: var(--wp--preset--color--accent-clair);
-    color: var(--wp--preset--color--principale);
-}
-
-.apropos-cta .wp-block-button__link:hover,
-.apropos-cta .wp-block-button__link:focus-visible {
     background-color: var(--wp--preset--color--principale);
     border-color: var(--wp--preset--color--principale);
     color: var(--wp--preset--color--accent-clair);
+}
+
+/* Au survol : vert clair, sans cadre (la bordure prend la couleur du fond) */
+.apropos-cta .wp-block-button__link:hover,
+.apropos-cta .wp-block-button__link:focus-visible {
+    background-color: var(--wp--preset--color--accent-clair);
+    border-color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--principale);
 }
 
 
@@ -677,7 +678,7 @@
         margin-top: 12px;
     }
 
-    /* Appel à l'action : bouton violet (Figma TEL) */
+    /* Appel à l'action (le bouton est déjà violet, voir section 6) */
     .mindly-apropos .apropos-cta {
         margin-top: 56px;
         padding-bottom: var(--ecart-section);
@@ -685,19 +686,6 @@
 
     .apropos-cta .wp-block-buttons {
         margin-top: var(--wp--preset--spacing--l);
-    }
-
-    .apropos-cta .wp-block-button__link {
-        background-color: var(--wp--preset--color--principale);
-        border-color: var(--wp--preset--color--principale);
-        color: var(--wp--preset--color--accent-clair);
-    }
-
-    .apropos-cta .wp-block-button__link:hover,
-    .apropos-cta .wp-block-button__link:focus-visible {
-        background-color: var(--wp--preset--color--accent-clair);
-        border-color: var(--wp--preset--color--principale);
-        color: var(--wp--preset--color--principale);
     }
 }
 
