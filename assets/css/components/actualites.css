@@ -1,0 +1,419 @@
+/* =====================================================================
+   PAGE ACTUALITÉS MINDLY
+   (maquettes « Actualité PC » et « Actualité TEL »)
+
+   Structure Gutenberg :
+   .mindly-actus
+     ├ .actus-intro              (h1 + paragraphe)
+     ├ .actus-une                (bande verte « À la une »)
+     │   ├ h2
+     │   └ .actus-une-boucle     (boucle : l'article épinglé)
+     │       └ li : image .actus-une-image, groupe .actus-une-texte
+     │              (titre + extrait), date
+     ├ .actus-liste              (« Découvre les actualités du mois »)
+     │   ├ h2
+     │   └ .actus-boucle         (boucle : 12 articles, 3 colonnes)
+     │       └ li : image .actus-image, date, titre
+     └ .actus-cta                (« Comprendre, c'est déjà avancer. »)
+/* =====================================================================
+   0. RÉGLAGES COMMUNS
+   ===================================================================== */
+
+.mindly-actus {
+  /* Largeur du contenu (Figma : 1219 px pour la grille) */
+  --wp--style--global--content-size: 1236px;
+  margin-block-start: 0;
+}
+
+.mindly-actus > * {
+  margin-block-start: 0;
+}
+
+/* Titres de section : violet, sans majuscules (Figma « h3 » 24 px) */
+.mindly-actus .actus-une > h2,
+.mindly-actus .actus-liste > h2 {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--titre-3);
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--wp--preset--color--primaire-clair);
+}
+
+/* Liens des titres d'articles : pas de soulignement, couleur du titre */
+.mindly-actus .wp-block-post-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Au survol : rose, comme les liens du menu */
+.mindly-actus .wp-block-post-title a:hover,
+.mindly-actus .wp-block-post-title a:focus-visible {
+  color: var(--wp--preset--color--accent);
+  text-decoration: none;
+}
+
+/* Images des articles : arrondies, recadrées au bon format */
+.mindly-actus .wp-block-post-featured-image {
+  margin: 0;
+}
+
+.mindly-actus .wp-block-post-featured-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--wp--custom--arrondis--m);
+}
+
+/* Les boucles WordPress ajoutent des marges : on les enlève */
+.mindly-actus .wp-block-post-template {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* :where() = règle « faible » (aucune priorité) : elle remet les marges
+   à zéro, mais les espacements précis plus bas (date, titre) gagnent */
+.mindly-actus :where(.wp-block-post-template > li > *) {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+/* =====================================================================
+   1. INTRO (titre + texte alignés à gauche)
+   ===================================================================== */
+
+.mindly-actus .actus-intro {
+  margin-top: var(--wp--preset--spacing--xxl);
+}
+
+.mindly-actus .actus-intro > * {
+  margin-left: 0 !important;
+  max-width: 722px;
+}
+
+.actus-intro h1 {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--titre-1);
+  line-height: 1.2;
+  color: var(--wp--preset--color--primaire-clair);
+}
+
+.actus-intro p {
+  margin: var(--wp--preset--spacing--l) 0 0;
+  line-height: 1.15;
+}
+
+
+/* =====================================================================
+   2. À LA UNE
+   Figma : bande verte de 1070 px collée au bord droit, grand arrondi
+   à gauche (200 px), image 315 × 222 à gauche, texte à droite,
+   date sous l'image.
+   ===================================================================== */
+
+.mindly-actus .actus-une {
+  box-sizing: border-box;
+  min-height: 354px;
+  margin-top: 125px;
+  /* Figma : la bande commence à 370 px du bord sur 1440 px */
+  margin-left: max(var(--wp--preset--spacing--l), calc(50% - 350px)) !important;
+  /* collée au bord droit de l'écran (on annule la marge de la page) */
+  margin-right: calc(var(--wp--style--root--padding-right) * -1) !important;
+  padding: 31px var(--wp--preset--spacing--xl) 31px 143px;
+  border-radius: 200px 0 0 200px;
+  background-color: var(--wp--preset--color--accent-clair);
+}
+
+.actus-une .actus-une-boucle {
+  margin-top: 0;
+}
+
+/* L'article : image à gauche, texte à droite, date sous l'image */
+.actus-une .wp-block-post-template > li {
+  display: grid;
+  grid-template-columns: 315px minmax(0, 447px);
+  grid-template-rows: auto auto;
+  column-gap: 35px;
+  row-gap: var(--wp--preset--spacing--s);
+}
+
+.actus-une .actus-une-image {
+  grid-column: 1;
+  grid-row: 1;
+  aspect-ratio: 315 / 222;
+}
+
+.actus-une .actus-une-texte {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+
+.actus-une .wp-block-post-date {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--wp--preset--font-size--texte);
+}
+
+.actus-une .wp-block-post-title {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--titre-3);
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--wp--preset--color--primaire-clair);
+}
+
+.actus-une .wp-block-post-excerpt {
+  margin-top: var(--wp--preset--spacing--m);
+}
+
+.actus-une .wp-block-post-excerpt p {
+  margin: 0;
+  line-height: 1.15;
+}
+
+/* Le lien « Lire la suite » ajouté par WordPress n'est pas dans la maquette */
+.actus-une .wp-block-post-excerpt__more-text {
+  display: none;
+}
+
+
+/* =====================================================================
+   3. LISTE DES ACTUALITÉS (grille de 3 colonnes)
+   Figma : cartes de 305 px, image 305 × 190, date 14 px,
+   titre Manrope 20 px violet.
+   ===================================================================== */
+
+.mindly-actus .actus-liste {
+  margin-top: 103px;
+}
+
+.mindly-actus .actus-liste > * {
+  max-width: 1219px;
+}
+
+.actus-liste .actus-boucle {
+  margin-top: var(--wp--preset--spacing--xl);
+}
+
+.actus-boucle .wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 305px));
+  justify-content: space-between;
+  gap: 68px var(--wp--preset--spacing--xl);
+}
+
+/* Une carte : image, puis date, puis titre */
+.actus-boucle .wp-block-post-template > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.actus-boucle .actus-image {
+  aspect-ratio: 305 / 190;
+}
+
+.actus-boucle .wp-block-post-date {
+  margin-top: var(--wp--preset--spacing--m);
+  font-size: var(--wp--preset--font-size--petit);
+}
+
+.actus-boucle .wp-block-post-title {
+  margin-top: var(--wp--preset--spacing--s);
+  font-size: var(--wp--preset--font-size--texte-grand);
+  line-height: 1.2;
+  text-transform: none;
+  color: var(--wp--preset--color--primaire-clair);
+}
+
+/* Pagination (s'il y a plus de 12 actualités) */
+.actus-boucle .wp-block-query-pagination {
+  margin-top: var(--wp--preset--spacing--xxl);
+  gap: var(--wp--preset--spacing--m);
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+}
+
+.actus-boucle .wp-block-query-pagination a {
+  color: var(--wp--preset--color--principale);
+}
+
+
+/* =====================================================================
+   4. APPEL À L'ACTION (« Comprendre, c'est déjà avancer. »)
+   ===================================================================== */
+
+.mindly-actus .actus-cta {
+  margin-top: 121px;
+  padding-bottom: 120px;
+}
+
+.mindly-actus .actus-cta > * {
+  margin-left: 0 !important;
+  max-width: 986px;
+}
+
+.actus-cta h2 {
+  margin: 0;
+  font-size: var(--wp--preset--font-size--titre-2);
+  line-height: 1.2;
+  color: var(--wp--preset--color--principale);
+}
+
+.actus-cta p {
+  margin: var(--wp--preset--spacing--l) 0 0;
+  line-height: 1.15;
+}
+
+.actus-cta .wp-block-buttons {
+  margin-top: 49px;
+}
+
+/* Le bouton est centré sur la page (Figma), pas sur le bloc de texte :
+   on lui rend toute la largeur, puis il se centre dedans */
+.mindly-actus .actus-cta > .wp-block-buttons {
+  max-width: none;
+  margin-inline: auto !important;
+}
+
+
+/* =====================================================================
+   5. TABLETTE (moins de 1024 px) : 2 colonnes, bande moins décalée
+   ===================================================================== */
+
+@media (max-width: 1023px) {
+  .mindly-actus .actus-une {
+    margin-left: var(--wp--preset--spacing--l) !important;
+    padding-left: 80px;
+    border-radius: 120px 0 0 120px;
+  }
+
+  .actus-une .wp-block-post-template > li {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    column-gap: var(--wp--preset--spacing--l);
+  }
+
+  .actus-boucle .wp-block-post-template {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px var(--wp--preset--spacing--xl);
+  }
+}
+
+
+/* =====================================================================
+   6. TÉLÉPHONE (moins de 782 px) : Figma « Actualité TEL »
+   ===================================================================== */
+
+@media (max-width: 781px) {
+  .mindly-actus .actus-intro {
+    margin-top: var(--wp--preset--spacing--xl);
+  }
+
+  .actus-intro p {
+    margin-top: 32px;
+    line-height: 1.2;
+  }
+
+  /* À la une : bande verte sur toute la largeur, contenu empilé */
+  .mindly-actus .actus-une {
+    min-height: 0;
+    margin-top: 75px;
+    margin-left: calc(var(--wp--style--root--padding-left) * -1) !important;
+    padding: 35px 32px 40px;
+    border-radius: 0;
+  }
+
+  .mindly-actus .actus-une > h2,
+  .mindly-actus .actus-liste > h2,
+  .actus-une .wp-block-post-title {
+    font-size: var(--wp--preset--font-size--titre-2);
+  }
+
+  .actus-une .wp-block-post-template > li {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .actus-une .actus-une-image {
+    order: 1;
+  }
+
+  .actus-une .wp-block-post-date {
+    order: 2;
+    margin-top: var(--wp--preset--spacing--s);
+    font-size: 0.75rem;
+  }
+
+  .actus-une .actus-une-texte {
+    order: 3;
+    margin-top: var(--wp--preset--spacing--m);
+  }
+
+  .actus-une .wp-block-post-excerpt p {
+    font-size: var(--wp--preset--font-size--petit);
+    line-height: 1.2;
+  }
+
+  /* Liste : une carte par ligne, petite image à gauche, texte à droite */
+  .mindly-actus .actus-liste {
+    margin-top: 61px;
+  }
+
+  .actus-liste .actus-boucle {
+    margin-top: 27px;
+  }
+
+  .actus-boucle .wp-block-post-template {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+
+  .actus-boucle .wp-block-post-template > li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: var(--wp--preset--spacing--m);
+    align-items: start;
+  }
+
+  .actus-boucle .actus-image {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: 120 / 84;
+  }
+
+  .actus-boucle .actus-image img {
+    border-radius: var(--wp--custom--arrondis--s);
+  }
+
+  .actus-boucle .wp-block-post-date {
+    grid-column: 2;
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+
+  .actus-boucle .wp-block-post-title {
+    grid-column: 2;
+    margin-top: var(--wp--preset--spacing--s);
+    font-size: var(--wp--preset--font-size--texte);
+  }
+
+  /* Appel à l'action */
+  .mindly-actus .actus-cta {
+    margin-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .actus-cta p {
+    margin-top: var(--wp--preset--spacing--m);
+    font-size: var(--wp--preset--font-size--petit);
+    line-height: 1.2;
+  }
+
+  .actus-cta .wp-block-buttons {
+    margin-top: var(--wp--preset--spacing--l);
+  }
+}
