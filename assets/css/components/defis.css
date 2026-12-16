@@ -1,0 +1,10 @@
+/* =====================================================================
+   PAGE DEFIS
+   ===================================================================== */
+
+/* ---------- Menu selon la connexion ----------
+   WordPress ajoute la classe "logged-in" sur <body> quand on est connecte. */
+body:not(.logged-in) .wp-block-navigation-item.si-connecte,
+body.logged-in .wp-block-navigation-item.si-deconnecte {
+  display: none !important;
+}

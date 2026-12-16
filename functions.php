@@ -183,3 +183,59 @@ function mindly_traduire_profile_builder( $traduction, $texte, $domaine ) {
 	return $textes[ $texte ] ?? $traduction;
 }
 add_filter( 'gettext', 'mindly_traduire_profile_builder', 10, 3 );
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 1 : afficher un bloc selon la connexion
+ * ===========================================================================
+ * Sur un bloc Gutenberg, la classe :
+ *   - « si-connecte »   : le bloc n'est affiché qu'aux membres connectés ;
+ *   - « si-deconnecte » : le bloc n'est affiché qu'aux visiteurs.
+ * Les groupes et autres blocs sont retirés de la page par PHP.
+ * Les liens du menu sont cachés par le CSS (defis.css), sinon WordPress
+ * coupe le menu en deux listes.
+ * Un lien du menu dont l'adresse est « #deconnexion » devient le vrai lien
+ * de déconnexion (retour à l'accueil après la déconnexion). */
+
+function mindly_afficher_selon_connexion( $contenu, $bloc ) {
+	$liens_du_menu = array( 'core/navigation-link', 'core/navigation-submenu', 'core/home-link' );
+	$est_un_lien   = in_array( $bloc['blockName'], $liens_du_menu, true );
+
+	if ( ! $est_un_lien ) {
+		$classes  = ' ' . ( $bloc['attrs']['className'] ?? '' ) . ' ';
+		$connecte = is_user_logged_in();
+
+		if ( str_contains( $classes, ' si-connecte ' ) && ! $connecte ) {
+			return '';
+		}
+		if ( str_contains( $classes, ' si-deconnecte ' ) && $connecte ) {
+			return '';
+		}
+	}
+
+	if ( str_contains( $contenu, 'href="#deconnexion"' ) ) {
+		$lien    = esc_url( wp_logout_url( home_url( '/' ) ) );
+		$contenu = str_replace( 'href="#deconnexion"', 'href="' . $lien . '"', $contenu );
+	}
+
+	return $contenu;
+}
+add_filter( 'render_block', 'mindly_afficher_selon_connexion', 10, 2 );
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 2 : charger defis.js (ouvrir / fermer les pop-ups)
+ * =========================================================================== */
+
+function mindly_charger_defis() {
+	wp_enqueue_script(
+		'mindly-defis',
+		get_stylesheet_directory_uri() . '/assets/js/defis.js',
+		array(),
+		mindly_version( 'assets/js/defis.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mindly_charger_defis' );
