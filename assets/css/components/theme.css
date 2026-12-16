@@ -665,3 +665,11 @@
   padding-left: 1.2em;
   font-size: var(--wp--preset--font-size--petit);
 }
+/* ========================================
+   APPAREILS ELECTRONIQUES - un bloc seul sur sa ligne
+======================================== */
+
+/* Le bloc suivant revient a la 1re colonne, sur une nouvelle ligne */
+.etapes > .etape-seule + .etape {
+  grid-column-start: 1;
+}
