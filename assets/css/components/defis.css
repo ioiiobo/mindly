@@ -255,3 +255,191 @@ body.popup-ouverte {
     padding: 1.5rem;
   }
 }
+/* ---------- Tes defis termines (bande mauve + carrousel) ---------- */
+.wp-block-group.defis-termines {
+  padding: 3.5rem 1.25rem 4rem;
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+}
+.defis-termines > h2 {
+  text-align: center;
+  color: var(--wp--preset--color--accent-clair);
+}
+.defis-carrousel {
+  position: relative;
+  max-width: 1160px;
+  margin: 2.5rem auto 0;
+  padding: 0 4rem;
+}
+.carrousel-piste {
+  display: flex;
+  gap: 6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.carrousel-piste::-webkit-scrollbar {
+  display: none;
+}
+.defi-termine {
+  flex: 0 0 calc((100% - 12rem) / 3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+}
+.defi-termine .defi-vignette-titre {
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--wp--preset--color--accent-clair);
+}
+.defi-termine .defi-vignette-image {
+  height: 150px;
+}
+/* Defi deja realise : illustration un peu effacee, comme dans la maquette */
+.defi-termine .defi-vignette-image img {
+  filter: grayscale(70%);
+  opacity: 0.75;
+}
+/* Case vide : grand point d'interrogation */
+.defi-termine-vide .defi-vignette-image {
+  border: 1px solid var(--wp--preset--color--accent-clair);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--wp--preset--color--accent-clair);
+}
+.defi-termine .defi-vignette-infos {
+  color: var(--wp--preset--color--accent-clair);
+}
+
+/* Fleches du carrousel (chevrons dessines en CSS) */
+.carrousel-fleche {
+  position: absolute;
+  top: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.carrousel-fleche::before {
+  content: "";
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  border-left: 2px solid var(--wp--preset--color--accent-clair);
+  border-bottom: 2px solid var(--wp--preset--color--accent-clair);
+}
+.carrousel-precedent {
+  left: 0;
+}
+.carrousel-precedent::before {
+  transform: rotate(45deg);
+}
+.carrousel-suivant {
+  right: 0;
+}
+.carrousel-suivant::before {
+  transform: rotate(-135deg);
+}
+.carrousel-fleche:focus-visible {
+  outline: 2px solid var(--wp--preset--color--accent-clair);
+  outline-offset: 2px;
+}
+
+/* ---------- Ta progression ---------- */
+.wp-block-group.defis-progression {
+  padding: 5rem 1.25rem 3rem;
+}
+.defis-progression > h2 {
+  max-width: 1160px !important;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression {
+  max-width: 1160px;
+  margin: 2rem auto 0;
+}
+.progression-niveau {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.progression-image {
+  width: 136px;
+  height: auto;
+  flex-shrink: 0;
+}
+.progression-titre {
+  margin: 0 0 1rem;
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression-prochain {
+  margin-top: 4rem;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression-chiffres {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.progression-pourcent {
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.progression-barre {
+  height: 40px;
+  margin: 0.75rem 0 1rem;
+  border: 3px solid var(--wp--preset--color--accent-sombre);
+  border-radius: 100px;
+  background-color: var(--wp--preset--color--accent-clair);
+  overflow: hidden;
+}
+.progression-barre > span {
+  display: block;
+  height: 100%;
+  background-color: var(--wp--preset--color--accent-sombre);
+}
+
+/* ---------- Besoin d'un coup de pouce ? ---------- */
+.wp-block-group.defis-coup-de-pouce {
+  max-width: 1200px !important;
+  margin: 3rem auto 6rem !important;
+  padding: 2.5rem 2.5rem 3rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--accent-clair);
+}
+.defis-coup-de-pouce .wp-block-buttons {
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 781px) {
+  .defis-carrousel {
+    padding: 0 2.5rem;
+  }
+  .carrousel-piste {
+    gap: 1.5rem;
+  }
+  .defi-termine {
+    flex-basis: 85%;
+  }
+  .progression-niveau {
+    flex-direction: column;
+  }
+}

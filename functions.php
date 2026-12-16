@@ -492,3 +492,129 @@ function mindly_code_court_defis_disponibles() {
 	return '<div class="defis-grille">' . $cartes . '</div>' . $popups;
 }
 add_shortcode( 'mindly_defis_disponibles', 'mindly_code_court_defis_disponibles' );
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 7 : code court [mindly_defis_termines]
+ * ===========================================================================
+ * Le carrousel « Tes défis terminés » : les défis réalisés, puis des cases
+ * « ? » (au moins une, et assez pour remplir 3 places). */
+
+function mindly_code_court_defis_termines() {
+	if ( ! is_user_logged_in() ) {
+		return '';
+	}
+
+	$defis    = mindly_liste_defis();
+	$realises = mindly_defis_realises();
+	$cartes   = '';
+
+	foreach ( $realises as $slug ) {
+		if ( ! isset( $defis[ $slug ] ) ) {
+			continue;
+		}
+		$defi    = $defis[ $slug ];
+		$cartes .= sprintf(
+			'<li class="defi-termine">'
+				. '<span class="defi-vignette-titre">%1$s</span>'
+				. '<span class="defi-vignette-image"><img src="%2$s" alt=""></span>'
+				. '<span class="defi-vignette-infos"><span>%3$s</span><span>%4$s</span></span>'
+			. '</li>',
+			esc_html( $defi['titre'] ),
+			esc_url( mindly_image_defi( $defi ) ),
+			esc_html( $defi['difficulte'] ),
+			esc_html( $defi['duree'] )
+		);
+	}
+
+	$cases_vides = max( 1, 3 - count( $realises ) );
+	for ( $i = 0; $i < $cases_vides; $i++ ) {
+		$cartes .= '<li class="defi-termine defi-termine-vide">'
+			. '<span class="defi-vignette-titre">Un défi terminé apparaîtra ici</span>'
+			. '<span class="defi-vignette-image" aria-hidden="true">?</span>'
+			. '<span class="defi-vignette-infos"><span>Difficulté</span><span>Temps</span></span>'
+			. '</li>';
+	}
+
+	return '<div class="defis-carrousel">'
+		. '<button type="button" class="carrousel-fleche carrousel-precedent" aria-label="Défis précédents"></button>'
+		. '<ul class="carrousel-piste">' . $cartes . '</ul>'
+		. '<button type="button" class="carrousel-fleche carrousel-suivant" aria-label="Défis suivants"></button>'
+		. '</div>';
+}
+add_shortcode( 'mindly_defis_termines', 'mindly_code_court_defis_termines' );
+
+
+/* ===========================================================================
+ * 6. PAGE DÉFIS — Partie 8 : code court [mindly_progression]
+ * ===========================================================================
+ * Le niveau du membre et la barre vers le niveau suivant.
+ *   - debut    : nombre de défis déjà réalisés quand le niveau commence ;
+ *   - objectif : nombre de défis à réaliser pendant ce niveau. */
+
+function mindly_infos_niveaux() {
+	return array(
+		1 => array(
+			'nom'      => "Curieux",
+			'texte'    => "Tu fais tes premiers pas vers une consommation plus responsable.",
+			'image'    => "niveau-1.png",
+			'debut'    => 0,
+			'objectif' => 2,
+		),
+		2 => array(
+			'nom'      => "Explorateur",
+			'texte'    => "Tu t'investis de plus en plus dans la consommation ! Continue comme ça !",
+			'image'    => "niveau-2.png",
+			'debut'    => 2,
+			'objectif' => 3,
+		),
+	);
+}
+
+function mindly_code_court_progression() {
+	if ( ! is_user_logged_in() ) {
+		return '';
+	}
+
+	$numero   = mindly_niveau();
+	$niveau   = mindly_infos_niveaux()[ $numero ];
+	$total    = count( mindly_defis_realises() );
+	$faits    = min( $total - $niveau['debut'], $niveau['objectif'] );
+	$pourcent = (int) round( $faits / $niveau['objectif'] * 100 );
+	$restants = $niveau['objectif'] - $faits;
+	$image    = get_stylesheet_directory_uri() . '/assets/img/defis/' . $niveau['image'];
+
+	$realises_texte = $faits . ( $faits > 1 ? ' défis réalisés' : ' défi réalisé' ) . ' sur ' . $niveau['objectif'];
+
+	if ( $restants > 0 ) {
+		$encore = 'Encore ' . $restants . ( $restants > 1 ? ' défis' : ' défi' ) . ' à réaliser pour atteindre le prochain niveau !';
+	} else {
+		$encore = 'Bravo, tu as réalisé tous les défis de ce niveau !';
+	}
+
+	ob_start();
+	?>
+	<div class="progression">
+		<div class="progression-niveau">
+			<img class="progression-image" src="<?php echo esc_url( $image ); ?>" alt="">
+			<div>
+				<p class="progression-titre">Niveau <?php echo (int) $numero; ?><br><?php echo esc_html( $niveau['nom'] ); ?></p>
+				<p><?php echo esc_html( $niveau['texte'] ); ?></p>
+			</div>
+		</div>
+
+		<h3 class="progression-prochain">Prochain niveau</h3>
+		<div class="progression-chiffres">
+			<span><?php echo esc_html( $realises_texte ); ?></span>
+			<span class="progression-pourcent"><?php echo (int) $pourcent; ?>%</span>
+		</div>
+		<div class="progression-barre" role="progressbar" aria-label="Progression vers le prochain niveau"
+			aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo (int) $pourcent; ?>">
+			<span style="width: <?php echo (int) $pourcent; ?>%"></span>
+		</div>
+		<p><?php echo esc_html( $encore ); ?></p>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'mindly_progression', 'mindly_code_court_progression' );

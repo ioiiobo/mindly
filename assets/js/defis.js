@@ -66,3 +66,19 @@ if (popupAuChargement) {
   adresse.searchParams.delete('defi-termine');
   window.history.replaceState(null, '', adresse);
 }
+
+
+// 5. Carrousel "Tes defis termines" : les fleches font defiler d'une carte
+document.querySelectorAll('.defis-carrousel').forEach(function (carrousel) {
+  const piste = carrousel.querySelector('.carrousel-piste');
+
+  function defiler(sens) {
+    const carte = piste.querySelector('li');
+    const ecart = parseFloat(getComputedStyle(piste).columnGap) || 0;
+    const pas = carte ? carte.getBoundingClientRect().width + ecart : piste.clientWidth;
+    piste.scrollBy({ left: sens * pas, behavior: 'smooth' });
+  }
+
+  carrousel.querySelector('.carrousel-precedent').addEventListener('click', function () { defiler(-1); });
+  carrousel.querySelector('.carrousel-suivant').addEventListener('click', function () { defiler(1); });
+});
