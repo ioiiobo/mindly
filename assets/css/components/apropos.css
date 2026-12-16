@@ -390,48 +390,56 @@
 
 /* =====================================================================
    5. MISSIONS (bandeau vert foncé)
+   Maquette du 16/12 : titre en texte vert simple (plus d'étiquette),
+   les trois missions dans des cartes vert clair, coins du bandeau
+   arrondis en haut à gauche et en bas à droite.
    ===================================================================== */
 
 .mindly-apropos .apropos-missions {
     margin-top: 134px;
-    padding-top: 81px;
+    padding-top: 74px;
     padding-bottom: 66px;
+    border-radius: var(--wp--custom--arrondis--m) 0 var(--wp--custom--arrondis--m) 0;
 }
 
-/* Titre dans une étiquette verte */
+/* Titre : texte vert simple, aligné sur le bord gauche des cartes */
 .apropos-missions .missions-titre {
-    box-sizing: border-box; /* la largeur compte aussi les marges intérieures */
-    width: fit-content;
-    max-width: 100%;
-    padding: 35px 40px;
-    border-radius: var(--wp--custom--arrondis--m);
-    background-color: var(--wp--preset--color--accent-clair);
-    color: var(--wp--preset--color--accent-sombre);
-    text-align: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 976px;
+    color: var(--wp--preset--color--accent-clair);
+    text-align: left;
 }
 
 .apropos-missions .missions-liste {
     max-width: 976px;
-    margin-top: 59px;
+    margin-top: 60px;
     margin-bottom: 0;
     gap: var(--wp--preset--spacing--xxl);
+}
+
+/* Chaque mission devient une carte vert clair (même hauteur pour les trois) */
+.apropos-missions .missions-liste > .wp-block-column {
+    padding: 32px 24px;
+    border-radius: var(--wp--custom--arrondis--m);
+    background-color: var(--wp--preset--color--accent-clair);
 }
 
 .apropos-missions .missions-liste h3 {
     font-size: var(--wp--preset--font-size--titre-3);
     line-height: 1.2;
     text-align: center;
-    color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--texte);
 }
 
 .apropos-missions .missions-liste p {
     margin-top: var(--wp--preset--spacing--m);
     margin-bottom: 0;
-    font-family: var(--wp--preset--font-family--titres);
-    font-size: var(--wp--preset--font-size--texte-grand);
-    line-height: 1.15;
+    font-family: var(--wp--preset--font-family--corps);
+    font-size: var(--wp--preset--font-size--texte);
+    line-height: 1.2;
     text-align: center;
-    color: var(--wp--preset--color--accent-clair);
+    color: var(--wp--preset--color--accent-sombre);
 }
 
 
@@ -447,6 +455,30 @@
 
 .apropos-cta h2 {
     color: var(--wp--preset--color--principale);
+}
+
+/* Ordinateur et tablette (Figma « A propos PC ») : titre et phrase alignés
+   à gauche (à 188 px du bord sur 1440 px), le bouton reste centré.
+   Sur téléphone, tout reste centré comme dans « A propos TEL ». */
+@media (min-width: 782px) {
+    .mindly-apropos .apropos-cta {
+        --wp--style--global--content-size: 1064px;
+        text-align: left;
+    }
+
+    .apropos-cta > p {
+        margin-top: var(--wp--preset--spacing--m);
+        font-family: var(--wp--preset--font-family--titres);
+        font-size: var(--wp--preset--font-size--texte-grand);
+        line-height: 1.15;
+    }
+}
+
+/* Figma : la phrase passe à la ligne à 842 px de large */
+@media (min-width: 1200px) {
+    .apropos-cta > p {
+        padding-right: 222px;
+    }
 }
 
 .apropos-cta .wp-block-buttons {
@@ -546,11 +578,12 @@
         text-align: center;
     }
 
-    /* Description sous la petite photo */
+    /* Description sous la petite photo, centrée entre la photo et la
+       flèche (Figma TEL du 16/12 : 141 px du haut) */
     .carte-membre.est-animee .membre-description,
     .carte-membre.est-animee.membre-ioana .membre-description {
         justify-content: flex-start;
-        padding: 112px var(--wp--preset--spacing--l) 0;
+        padding: 141px var(--wp--preset--spacing--l) 0;
         text-align: left;
     }
 
@@ -619,30 +652,29 @@
         margin-top: 32px !important;
     }
 
-    /* Missions */
+    /* Missions : titre centré, cartes les unes sous les autres */
     .mindly-apropos .apropos-missions {
         margin-top: var(--ecart-section);
-        padding-top: 48px;
+        padding-top: 72px;
         padding-bottom: 48px;
     }
 
     .apropos-missions .missions-titre {
-        width: 100%;
-        padding: var(--wp--preset--spacing--l);
-        border-radius: 24px;
+        text-align: center;
     }
 
     .apropos-missions .missions-liste {
-        margin-top: var(--wp--preset--spacing--xl);
-        gap: 32px;
+        margin-top: 64px;
+        gap: 16px;
+    }
+
+    .apropos-missions .missions-liste > .wp-block-column {
+        padding: 24px 20px;
+        border-radius: 24px;
     }
 
     .apropos-missions .missions-liste p {
         margin-top: 12px;
-        padding-inline: var(--wp--preset--spacing--m);
-        font-family: var(--wp--preset--font-family--corps);
-        font-size: var(--wp--preset--font-size--texte);
-        line-height: 1.2;
     }
 
     /* Appel à l'action : bouton violet (Figma TEL) */
