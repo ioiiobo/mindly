@@ -11,7 +11,9 @@ function ouvrirPopup(popup, lien) {
   dernierLien = lien || null;
   popup.classList.add('est-ouverte');
   document.body.classList.add('popup-ouverte');
-  popup.querySelector('.defi-popup-fermer').focus();
+  const boite = popup.querySelector('.defi-popup-boite') || popup;
+  boite.setAttribute('tabindex', '-1');
+  boite.focus();
 }
 
 function fermerPopup(popup) {
@@ -24,6 +26,12 @@ function fermerPopup(popup) {
 document.querySelectorAll('.defi-popup').forEach(function (popup) {
   popup.setAttribute('role', 'dialog');
   popup.setAttribute('aria-modal', 'true');
+    // Le lecteur d'ecran annonce le titre de la pop-up a l'ouverture
+  const titre = popup.querySelector('h2');
+  if (titre) {
+    if (!titre.id) titre.id = popup.id + '-titre';
+    popup.setAttribute('aria-labelledby', titre.id);
+  }
 
   const boite = popup.querySelector('.defi-popup-boite') || popup;
   const croix = document.createElement('button');
@@ -81,4 +89,21 @@ document.querySelectorAll('.defis-carrousel').forEach(function (carrousel) {
 
   carrousel.querySelector('.carrousel-precedent').addEventListener('click', function () { defiler(-1); });
   carrousel.querySelector('.carrousel-suivant').addEventListener('click', function () { defiler(1); });
+});
+
+// 6. Defi deja termine : petit message temporaire
+const messageDefi = document.createElement('p');
+messageDefi.className = 'defi-message';
+messageDefi.setAttribute('aria-live', 'polite'); // lu par les lecteurs d'ecran
+document.body.appendChild(messageDefi);
+let minuterieMessage = null;
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.defi-termine-bouton')) return;
+  messageDefi.textContent = 'Tu as d\u00E9j\u00E0 r\u00E9ussi ce d\u00E9fi !';
+  messageDefi.classList.add('est-visible');
+  clearTimeout(minuterieMessage);
+  minuterieMessage = setTimeout(function () {
+    messageDefi.classList.remove('est-visible');
+  }, 2500);
 });

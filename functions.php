@@ -330,7 +330,6 @@ function mindly_image_defi( $defi ) {
 	return get_stylesheet_directory_uri() . '/assets/img/defis/' . $defi['image'];
 }
 
-
 /* ===========================================================================
  * 6. PAGE DÉFIS — Partie 4 : progression du membre
  * ===========================================================================
@@ -338,15 +337,36 @@ function mindly_image_defi( $defi ) {
  * (méta « mindly_defis_realises » : la liste des défis terminés).
  * Un compte qui n'a encore rien enregistré a fait le défi d'introduction
  * (parcours prévu : défi d'introduction → inscription).
- * Niveau 1 tant que moins de 2 défis sont réalisés, niveau 2 ensuite. */
+ * Le niveau dépend du nombre de défis réalisés (voir la partie 8). */
 
 function mindly_defis_realises() {
 	$liste = get_user_meta( get_current_user_id(), 'mindly_defis_realises', true );
 	return is_array( $liste ) ? $liste : array( 'sauve-aliment' );
 }
 
+/* Le niveau : le plus haut dont le seuil (« debut ») est atteint */
 function mindly_niveau() {
-	return count( mindly_defis_realises() ) >= 2 ? 2 : 1;
+	$total  = count( mindly_defis_realises() );
+	$niveau = 1;
+	foreach ( mindly_infos_niveaux() as $numero => $infos ) {
+		if ( $total >= $infos['debut'] ) {
+			$niveau = $numero;
+		}
+	}
+	return $niveau;
+}
+
+/* Le nombre de défis encore disponibles pour le membre */
+function mindly_nombre_defis_disponibles() {
+	$realises = mindly_defis_realises();
+	$niveau   = mindly_niveau();
+	$nombre   = 0;
+	foreach ( mindly_liste_defis() as $slug => $defi ) {
+		if ( $defi['niveau'] >= 1 && $defi['niveau'] <= $niveau && ! in_array( $slug, $realises, true ) ) {
+			$nombre++;
+		}
+	}
+	return $nombre;
 }
 
 /* Remise à zéro pour les tests et le jury (administrateurs uniquement) :
@@ -357,6 +377,7 @@ function mindly_reinitialiser_defis() {
 	}
 }
 add_action( 'init', 'mindly_reinitialiser_defis' );
+
 
 
 /* ===========================================================================
@@ -489,8 +510,13 @@ function mindly_code_court_defis_disponibles() {
 		$popups .= mindly_html_bravo( $defis[ $termine ] );
 	}
 
+	// Plus aucun défi disponible : un message à la place de la grille vide
+	if ( '' === $cartes ) {
+		return '<p class="defis-tous-faits">Tu as relevé tous les défis disponibles, d\'autres arrivent bientôt !</p>' . $popups;
+	}
+
 	return '<div class="defis-grille">' . $cartes . '</div>' . $popups;
-}
+	}
 add_shortcode( 'mindly_defis_disponibles', 'mindly_code_court_defis_disponibles' );
 
 
@@ -514,12 +540,14 @@ function mindly_code_court_defis_termines() {
 			continue;
 		}
 		$defi    = $defis[ $slug ];
-		$cartes .= sprintf(
+			$cartes .= sprintf(
 			'<li class="defi-termine">'
-				. '<span class="defi-vignette-titre">%1$s</span>'
-				. '<span class="defi-vignette-image"><img src="%2$s" alt=""></span>'
-				. '<span class="defi-vignette-infos"><span>%3$s</span><span>%4$s</span></span>'
-			. '</li>',
+				. '<button type="button" class="defi-termine-bouton">'
+					. '<span class="defi-vignette-titre">%1$s</span>'
+					. '<span class="defi-vignette-image"><img src="%2$s" alt=""></span>'
+					. '<span class="defi-vignette-infos"><span>%3$s</span><span>%4$s</span></span>'
+				. '</button>'
+			.'</li>',
 			esc_html( $defi['titre'] ),
 			esc_url( mindly_image_defi( $defi ) ),
 			esc_html( $defi['difficulte'] ),
@@ -546,27 +574,36 @@ add_shortcode( 'mindly_defis_termines', 'mindly_code_court_defis_termines' );
 
 
 /* ===========================================================================
- * 6. PAGE DÉFIS — Partie 8 : code court [mindly_progression]
+ * 6. PAGE DÉFIS — Partie 8 : les niveaux et le code court [mindly_progression]
  * ===========================================================================
- * Le niveau du membre et la barre vers le niveau suivant.
- *   - debut    : nombre de défis déjà réalisés quand le niveau commence ;
- *   - objectif : nombre de défis à réaliser pendant ce niveau. */
+ * Pour chaque niveau :
+ *   - debut   : nombre de défis réalisés pour atteindre ce niveau ;
+ *   - suivant : nombre de défis réalisés pour atteindre le niveau suivant.
+ * Niveaux 4 (Engagé, 9 défis), 5 (Acteur du changement, 14) et
+ * 6 (Inspirateur, 20) : à ajouter quand il y aura plus de défis. */
 
 function mindly_infos_niveaux() {
 	return array(
 		1 => array(
-			'nom'      => "Curieux",
-			'texte'    => "Tu fais tes premiers pas vers une consommation plus responsable.",
-			'image'    => "niveau-1.png",
-			'debut'    => 0,
-			'objectif' => 2,
+			'nom'     => "Curieux",
+			'texte'   => "Tu fais tes premiers pas vers une consommation plus responsable.",
+			'image'   => "niveau-1.svg",
+			'debut'   => 0,
+			'suivant' => 2,
 		),
 		2 => array(
-			'nom'      => "Explorateur",
-			'texte'    => "Tu t'investis de plus en plus dans la consommation ! Continue comme ça !",
-			'image'    => "niveau-2.png",
-			'debut'    => 2,
-			'objectif' => 3,
+			'nom'     => "Explorateur",
+			'texte'   => "Tu explores de nouvelles façons de consommer et découvres qu'il est possible de faire autrement.",
+			'image'   => "niveau-2.svg",
+			'debut'   => 2,
+			'suivant' => 5,
+		),
+		3 => array(
+			'nom'     => "Apprenti",
+			'texte'   => "Tu commences à transformer tes connaissances en habitudes plus responsables.",
+			'image'   => "niveau-3.svg",
+			'debut'   => 5,
+			'suivant' => 9,
 		),
 	);
 }
@@ -579,14 +616,18 @@ function mindly_code_court_progression() {
 	$numero   = mindly_niveau();
 	$niveau   = mindly_infos_niveaux()[ $numero ];
 	$total    = count( mindly_defis_realises() );
-	$faits    = min( $total - $niveau['debut'], $niveau['objectif'] );
-	$pourcent = (int) round( $faits / $niveau['objectif'] * 100 );
-	$restants = $niveau['objectif'] - $faits;
-	$image    = get_stylesheet_directory_uri() . '/assets/img/defis/' . $niveau['image'];
+	$objectif = $niveau['suivant'] - $niveau['debut'];
+	$faits    = min( $total - $niveau['debut'], $objectif );
+	$pourcent = (int) round( $faits / $objectif * 100 );
+	$restants = $objectif - $faits;
+	$image    = get_stylesheet_directory_uri() . '/assets/img/defis/' . $niveau['image']
+		. '?ver=' . mindly_version( 'assets/img/defis/' . $niveau['image'] );
 
-	$realises_texte = $faits . ( $faits > 1 ? ' défis réalisés' : ' défi réalisé' ) . ' sur ' . $niveau['objectif'];
+	$realises_texte = $faits . ( $faits > 1 ? ' défis réalisés' : ' défi réalisé' ) . ' sur ' . $objectif;
 
-	if ( $restants > 0 ) {
+	if ( 0 === mindly_nombre_defis_disponibles() ) {
+		$encore = 'Tu as relevé tous les défis disponibles, de nouveaux défis arrivent bientôt !';
+	} elseif ( $restants > 0 ) {
 		$encore = 'Encore ' . $restants . ( $restants > 1 ? ' défis' : ' défi' ) . ' à réaliser pour atteindre le prochain niveau !';
 	} else {
 		$encore = 'Bravo, tu as réalisé tous les défis de ce niveau !';
