@@ -665,3 +665,29 @@
   padding-left: 1.2em;
   font-size: var(--wp--preset--font-size--petit);
 }
+/* ========================================
+   APPAREILS ELECTRONIQUES - un bloc seul sur sa ligne
+======================================== */
+
+/* Le bloc suivant revient a la 1re colonne, sur une nouvelle ligne */
+.etapes > .etape-seule + .etape {
+  grid-column-start: 1;
+}
+/* ========================================
+   GASPILLAGE ALIMENTAIRE - deux colonnes independantes
+======================================== */
+
+/* Meme ecart entre les 2 colonnes que dans la grille "etapes" */
+.wp-block-columns.etapes-colonnes {
+  column-gap: var(--wp--preset--spacing--xxl);
+}
+
+/* Dans chaque colonne : les blocs empiles, meme espacement partout */
+.etapes-colonnes > .wp-block-column {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--wp--preset--spacing--xxl);
+}
+.etapes-colonnes > .wp-block-column > .etape {
+  margin: 0;
+}
