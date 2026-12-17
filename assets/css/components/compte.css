@@ -265,13 +265,15 @@
    Profile Builder garde un petit fichier CSS (même avec « Load CSS »
    désactivé) qui donne au bouton un fond gris et un texte blanc en
    « !important » : on écrit donc un sélecteur plus précis
-   (.compte-panneau.wp-block-group) et « !important » sur les couleurs. */
+   (.compte-panneau.wp-block-group) et « !important » sur les couleurs.
+   Profile Builder enlève aussi la bordure (« border: none !important ») :
+   sans elle, le bouton disparaissait au survol. On la remet en « !important ». */
 .mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"] {
     min-width: 223px;
     min-height: 54px;
     margin: 0;
     padding: 18px 32px;
-    border: 2px solid var(--compte-bouton-fond);
+    border: 2px solid var(--compte-bouton-fond) !important;
     border-radius: var(--wp--custom--arrondi-bouton);
     background: var(--compte-bouton-fond) !important;
     color: var(--compte-bouton-texte) !important;
@@ -285,12 +287,21 @@
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-/* Survol et clavier : les couleurs s'inversent */
+/* Survol et clavier : le bouton est sur un fond de couleur (vert pour
+   l'inscription, mauve pour la connexion) → pas de remplissage, contour et
+   texte de la couleur du bouton (règle 2 de buttons.css). */
 .mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"]:hover,
 .mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"]:focus-visible {
-    background: var(--compte-bouton-texte) !important;
+    background: transparent !important;
     color: var(--compte-bouton-fond) !important;
-    outline: none;
+    border-color: var(--compte-bouton-fond) !important;
+}
+
+/* Clavier : bordure rose, comme tous les boutons (voir focus.css).
+   Écrit ici, car la bordure en « !important » ci-dessus passerait devant. */
+.mindly-compte .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"]:focus-visible {
+    border-color: var(--wp--preset--color--accent) !important;
+    outline: none !important;
 }
 
 .compte-panneau .wppb-user-forms .form-submit,
@@ -439,11 +450,6 @@
 
 .compte-connexion .wppb-user-forms .login-submit {
     text-align: center;
-}
-
-/* Bouton vert : au survol, contour vert sur fond violet */
-.mindly-compte.compte-connexion .compte-panneau.wp-block-group .wppb-user-forms input[type="submit"] {
-    border-color: var(--wp--preset--color--accent-clair);
 }
 
 .compte-connexion .compte-lien {

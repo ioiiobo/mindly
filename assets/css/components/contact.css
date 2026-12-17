@@ -120,20 +120,30 @@ body .wp-block-group.page-contact > p:nth-of-type(4) {
   box-shadow: none;
 }
 
-/* Bouton Envoyer */
+/* Bouton Envoyer : mauve plein, comme les boutons d'inscription et de connexion */
 .page-contact .fluentform .ff-btn-submit {
-  background: #CDFC84 !important;
-  color: #340042 !important;
+  background: #340042 !important;
+  color: #CDFC84 !important;
   border: 2px solid #340042 !important;
   border-radius: 100px !important;
   padding: 0.75rem 2rem;
   font-weight: 700;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+/* Survol et clavier : le bouton est sur le fond vert → pas de remplissage,
+   contour et texte mauves (règle 2 de buttons.css). */
 .page-contact .fluentform .ff-btn-submit:hover,
 .page-contact .fluentform .ff-btn-submit:focus-visible {
-  background: #340042 !important;
-  color: #CDFC84 !important;
+  background: transparent !important;
+  color: var(--wp--preset--color--principale) !important;
+  border-color: var(--wp--preset--color--principale) !important;
+}
+
+/* Clavier : bordure rose, comme tous les boutons (voir focus.css).
+   Écrit ici, car la bordure en « !important » ci-dessus passerait devant. */
+.page-contact .fluentform .ff-btn-submit:focus-visible {
+  border-color: var(--wp--preset--color--accent) !important;
+  outline: none !important;
 }
 
 /* Mobile */

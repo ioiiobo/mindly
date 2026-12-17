@@ -86,9 +86,12 @@
     transition: color var(--wp--custom--transition);
 }
 
-/* Survol des liens de navigation du footer */
+/* Survol des liens du footer : ceux du menu (À propos, Actualités…)
+   et ceux du bas (Données personnelles, Contact, Mentions légales) */
 .mindly-footer .footer-nav a:hover,
-.mindly-footer .footer-nav a:focus-visible {
+.mindly-footer .footer-nav a:focus-visible,
+.mindly-footer .footer-bottom a:hover,
+.mindly-footer .footer-bottom a:focus-visible {
     color: var(--wp--preset--color--accent) !important;
     text-decoration: none !important;
     outline: none;

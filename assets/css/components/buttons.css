@@ -1,37 +1,81 @@
-/* Boutons : transition douce au survol, comme le menu */
+/* =====================================================================
+   MINDLY — buttons.css
+   Le survol des boutons de TOUT le site est réglé ici.
+
+   Deux règles, selon le fond sur lequel le bouton est posé :
+   1. Fond clair (crème) : les couleurs s'inversent
+      (mauve → vert, vert → mauve).
+   2. Fond de couleur (vert, mauve, vert foncé) : pas de remplissage,
+      seulement un contour et un texte de la couleur opposée au fond.
+
+   Au survol, jamais de cadre (outline) en plus.
+   Au clavier (:focus-visible), le bouton prend les mêmes couleurs qu'au
+   survol ; la bordure rose est ajoutée dans focus.css.
+   ===================================================================== */
+
+
+/* Transition douce au survol, comme le menu */
 .wp-element-button,
 .wp-block-button__link {
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-/* Bouton mauve posé sur une section verte : cadre au survol */
-.fond-vert .wp-element-button:hover,
-.fond-vert .wp-element-button:focus-visible {
-  background-color: transparent;
-  color: var(--wp--preset--color--principale);
-  border-color: var(--wp--preset--color--principale);
-}
 
-/* Navigation au clavier : même effet que le survol, sans cadre */
-.wp-element-button:focus-visible,
-.wp-block-button__link:focus-visible {
-  background-color: var(--wp--preset--color--accent-clair);
-  color: var(--wp--preset--color--principale);
-  border-color: var(--wp--preset--color--principale);
-  outline: none;
-}
-/* Variante verte (Figma : « Voir les actualités », « Commencer à agir ») :
-   fond vert et texte violet ; au survol, inversion (fond violet, texte vert).
-   À ajouter dans Gutenberg : bouton > Avancé > Classe CSS « bouton-vert ». */
+/* ---------------------------------------------------------------------
+   Variante verte (Figma : « Voir les actualités », « Commencer à agir »)
+   Fond vert, texte mauve.
+   À ajouter dans Gutenberg : bouton > Avancé > Classe CSS « bouton-vert ».
+   --------------------------------------------------------------------- */
 .wp-block-button.bouton-vert .wp-block-button__link {
   background-color: var(--wp--preset--color--accent-clair);
   color: var(--wp--preset--color--principale);
   border-color: var(--wp--preset--color--accent-clair);
 }
 
+
+/* ---------------------------------------------------------------------
+   Règle 1 : fond clair → les couleurs s'inversent
+   --------------------------------------------------------------------- */
+
+/* Bouton mauve (bouton par défaut) : fond vert, texte mauve.
+   Le survol est déjà réglé dans theme.json (styles > elements > button
+   > :hover) ; ici, on donne le même style au clavier. */
+.wp-block-button__link:focus-visible,
+.wp-element-button:focus-visible {
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+}
+
+/* Bouton vert : fond mauve, texte vert */
 .wp-block-button.bouton-vert .wp-block-button__link:hover,
 .wp-block-button.bouton-vert .wp-block-button__link:focus-visible {
   background-color: var(--wp--preset--color--principale);
   color: var(--wp--preset--color--accent-clair);
   border-color: var(--wp--preset--color--principale);
+}
+
+
+/* ---------------------------------------------------------------------
+   Règle 2 : fond de couleur → contour seulement, sans remplissage
+   Ces règles viennent après la règle 1 et sont aussi précises :
+   elles passent donc devant elle (ex. : bouton vert sur le fond vert
+   foncé des pages thème).
+   --------------------------------------------------------------------- */
+
+/* Sur un fond vert clair : contour et texte mauves
+   (Accueil « Explorer les thèmes », Comprendre, Défis « Parler au coach IA ») */
+:is(.fond-vert, .has-accent-clair-background-color, .defis-coup-de-pouce)
+  .wp-block-button .wp-block-button__link:is(:hover, :focus-visible) {
+  background-color: transparent;
+  color: var(--wp--preset--color--principale);
+  border-color: var(--wp--preset--color--principale);
+}
+
+/* Sur un fond mauve ou vert foncé : contour et texte verts
+   (Comprendre, bloc « Découvrir les défis » des pages thème, pied de page) */
+:is(.fond-mauve, .has-principale-background-color, .theme-action, .mindly-footer)
+  .wp-block-button .wp-block-button__link:is(:hover, :focus-visible) {
+  background-color: transparent;
+  color: var(--wp--preset--color--accent-clair);
+  border-color: var(--wp--preset--color--accent-clair);
 }
