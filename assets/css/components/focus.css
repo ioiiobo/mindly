@@ -1,0 +1,111 @@
+/* =====================================================================
+   MINDLY — focus.css
+   Le focus clavier de TOUT le site est réglé ici, et nulle part ailleurs.
+
+   - Clic à la souris : rien ne change (aucun cadre).
+   - Clavier (touche Tab), seulement sur les éléments interactifs :
+       · boutons : couleurs du survol + bordure rose, sans cadre autour
+         (les couleurs du survol sont dans buttons.css) ;
+       · liens de texte : texte rose, sans cadre ;
+       · tout le reste (flèches, cartes de défi, champs de formulaire,
+         cases à cocher, logo, images cliquables) : cadre rose arrondi.
+   Le rose (couleur « accent ») reste visible sur tous les fonds du site
+   (crème, vert clair, mauve, vert foncé : contraste supérieur à 3:1).
+
+   Pourquoi « !important » ? Ce fichier doit passer devant les anciennes
+   règles des autres fichiers CSS et des extensions (WordPress,
+   Profile Builder, Complianz, Eco IA). Grâce à lui, on n'a plus besoin
+   de régler le focus fichier par fichier.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. Clic à la souris : pas de cadre
+   WordPress dessine un cadre sur tout élément qui a le focus, même après
+   un clic. « :focus:not(:focus-visible) » veut dire : l'élément a le
+   focus, mais le navigateur sait que ce n'est pas au clavier.
+   --------------------------------------------------------------------- */
+:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Par défaut, au clavier : cadre rose arrondi
+   Pour les éléments qui n'ont ni bordure de bouton ni texte de lien :
+   flèches du carrousel, cartes de défi, champs, cases à cocher…
+   Le cadre suit automatiquement l'arrondi de l'élément.
+   --------------------------------------------------------------------- */
+:focus-visible {
+  outline: var(--wp--custom--contour) solid var(--wp--preset--color--accent) !important;
+  outline-offset: 4px !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Boutons : bordure rose, sans cadre
+   Les couleurs (inversées ou en contour, selon le fond) sont les mêmes
+   qu'au survol : elles sont dans buttons.css.
+   --------------------------------------------------------------------- */
+:is(
+  .wp-block-button__link,
+  .wp-element-button,
+  .mindly-header .menu-connexion > a,
+  .mindly-header .menu-inscription > a
+):focus-visible {
+  outline: none !important;
+  border-color: var(--wp--preset--color--accent) !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. Liens de texte : texte rose, sans cadre
+   (menu, pied de page, liens dans les textes)
+   --------------------------------------------------------------------- */
+a:not(.wp-element-button):focus-visible {
+  outline: none !important;
+  color: var(--wp--preset--color--accent) !important;
+}
+
+/* Exception : un lien qui est une image (logo, image d'un article)
+   n'a pas de texte qui puisse devenir rose → il garde le cadre rose. */
+:is(.wp-block-site-logo, .wp-block-post-featured-image, .wp-block-image) a:focus-visible {
+  outline: var(--wp--custom--contour) solid var(--wp--preset--color--accent) !important;
+  outline-offset: 4px !important;
+  border-radius: var(--wp--custom--arrondis--xxs);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. Cadre dessiné sur le parent
+   Dans ces composants, toute la carte (ou toute la bulle) est cliquable :
+   le cadre entoure la carte entière, pas le petit élément caché dedans.
+   --------------------------------------------------------------------- */
+
+/* L'élément lui-même : pas de cadre */
+.carte-membre.est-animee .membre-fleche:focus-visible,
+.ecologis .ecologis__question input:focus-visible,
+.ecologis__bouton :focus-visible {
+  outline: none !important;
+}
+
+/* Son parent : le cadre rose */
+.carte-acces:has(a:focus-visible),
+.carte-membre.est-animee:has(.membre-fleche:focus-visible),
+.ecologis .ecologis__question label:has(input:focus-visible),
+.ecologis__bouton:focus-within:has(:focus-visible) {
+  outline: var(--wp--custom--contour) solid var(--wp--preset--color--accent) !important;
+  outline-offset: 4px !important;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. Éléments qui ne sont pas interactifs : pas de cadre
+   Certains éléments reçoivent le focus par le code (tabindex="-1") :
+   la boîte d'une pop-up de défi, la cible du lien « Aller au contenu ».
+   On ne peut pas cliquer dessus ni les atteindre avec Tab : pas de cadre.
+   --------------------------------------------------------------------- */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none !important;
+}
