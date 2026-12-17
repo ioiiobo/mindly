@@ -733,3 +733,9 @@
         margin-top: var(--wp--preset--spacing--m);
     }
 }
+/* AJOUT SARAH : banniere plus haute pour voir davantage l'image (ordinateur) */
+@media (min-width: 1200px) {
+  .mindly-accueil .accueil-hero {
+    min-height: 780px !important;
+  }
+}
