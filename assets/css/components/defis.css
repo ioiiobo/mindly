@@ -122,6 +122,15 @@ body.popup-ouverte {
   .defi-carte-texte {
     padding: 2rem 1.5rem;
   }
+
+  /* Bouton « Terminer » centré sur téléphone :
+     - dans la carte du premier défi (visiteur)
+     - dans la pop-up d'un défi (membre connecté) */
+  .defi-carte-texte .wp-block-buttons,
+  .defi-detail-texte .wp-block-buttons {
+    display: flex;
+    justify-content: center;
+  }
 }
 
 /* ---------- Version membre : les defis disponibles ---------- */
@@ -612,4 +621,30 @@ body.popup-ouverte {
 .progression-image {
   object-fit: cover;
   object-position: center bottom;
+}
+/* MOBILE - version visiteur : carte du defi plus large */
+@media (max-width: 781px) {
+  /* Plus de marge autour de la carte */
+  .wp-block-group.defis-visiteur {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* Le titre et le texte d'intro gardent une petite marge */
+  .defis-visiteur > h1,
+  .defis-visiteur > p {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  /* La carte prend toute la largeur disponible */
+  .wp-block-columns.defi-carte {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  /* Moins de marge a l'interieur de la carte */
+  .defi-carte-texte {
+    padding: 1.5rem 1rem !important;
+  }
+  .defi-carte-image {
+    padding: 1rem !important;
+  }
 }
