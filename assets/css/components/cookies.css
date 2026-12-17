@@ -1,0 +1,35 @@
+/* =====================================================================
+   MINDLY — cookies.css
+   Bouton « Gérer mes cookies » de l'extension Complianz.
+
+   Sur téléphone, Complianz le place en bas à droite de l'écran : il
+   recouvre des boutons du site (« Terminer », boutons du footer…).
+   On le transforme en languette verticale collée au bord droit, à
+   mi-hauteur. Il reste toujours visible et cliquable : le visiteur doit
+   pouvoir changer d'avis sur les cookies à tout moment (RGPD).
+
+   « !important » : Complianz écrit sa position avec ses propres règles,
+   chargées après les nôtres.
+   ===================================================================== */
+
+@media (max-width: 781px) {
+
+    .cmplz-btn.cmplz-manage-consent {
+        /* Position : bord droit, vers le milieu de l'écran */
+        left: auto !important;
+        right: 0 !important;
+        bottom: 45% !important;
+
+        /* Languette plus fine : 32 px d'épaisseur une fois tournée */
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 8px 16px !important;
+        line-height: 1.2 !important;
+
+        /* On tourne le bouton d'un quart de tour, en pivotant sur son
+           coin en bas à droite : il reste collé au bord de l'écran,
+           le texte se lit de bas en haut. */
+        transform-origin: bottom right !important;
+        transform: rotate(-90deg) !important;
+    }
+}
