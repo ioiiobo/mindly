@@ -84,11 +84,19 @@ add_action( 'after_setup_theme', 'mindly_styles_editeur' );
 /* ===========================================================================
  * 3. Charger main.js (le JavaScript du thème)
  * ===========================================================================
+ * Chaque script est chargé seulement sur la page qui l'utilise (is_page) :
+ * les autres pages n'ont pas à télécharger du code qui ne sert à rien
+ * (optimisation, séance 9).
  * defer : le navigateur lit d'abord toute la page, puis exécute le script.
  * Sans lui, le script ne trouverait pas encore les éléments de la page
  * (par exemple la section équipe de la page À propos). */
 
 function mindly_charger_scripts() {
+	// main.js ne sert qu'aux cartes de l'équipe : seulement sur À propos.
+	if ( ! is_page( 'a-propos' ) ) {
+		return;
+	}
+
 	wp_enqueue_script(
 		'mindly-main',
 		get_stylesheet_directory_uri() . '/assets/js/main.js',
@@ -108,6 +116,13 @@ add_action( 'wp_enqueue_scripts', 'mindly_charger_scripts' );
  * =========================================================================== */
 
 function mindly_charger_quiz() {
+	// Le quiz est seulement sur les pages thème, qui sont toutes des
+	// sous-pages de « Comprendre ». On regarde donc la page parente.
+	$parent = wp_get_post_parent_id( get_queried_object_id() );
+	if ( ! is_page() || ! $parent || 'comprendre' !== get_post_field( 'post_name', $parent ) ) {
+		return;
+	}
+
 	wp_enqueue_script(
 		'mindly-quiz',
 		get_stylesheet_directory_uri() . '/assets/js/quiz.js',
@@ -227,6 +242,11 @@ add_filter( 'render_block', 'mindly_afficher_selon_connexion', 10, 2 );
  * =========================================================================== */
 
 function mindly_charger_defis() {
+	// Les pop-ups des défis n'existent que sur la page Défis.
+	if ( ! is_page( 'defis' ) ) {
+		return;
+	}
+
 	wp_enqueue_script(
 		'mindly-defis',
 		get_stylesheet_directory_uri() . '/assets/js/defis.js',
@@ -739,6 +759,11 @@ add_action( 'wp_head', 'mindly_meta_description', 1 );
  * =========================================================================== */
 
 function mindly_charger_coach_ordre() {
+	// Seulement sur la page Coach.
+	if ( ! is_page( 'coach' ) ) {
+		return;
+	}
+
 	wp_enqueue_script(
 		'mindly-coach-ordre',
 		get_stylesheet_directory_uri() . '/assets/js/coach-ordre.js',
