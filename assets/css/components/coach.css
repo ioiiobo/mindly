@@ -222,3 +222,62 @@
   .ecologis[data-ecologis="coach"] .ecologis__carte:nth-child(2) { animation-delay: 0.15s; }
   .ecologis[data-ecologis="coach"] .ecologis__carte:nth-child(3) { animation-delay: 0.3s; }
 }
+/* ATTENTE DE LA REPONSE : bulle du coach avec 3 points qui "tapent" */
+.ecologis[data-ecologis="coach"] .ecologis__message--attente {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 85%;
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.2rem;
+  border: none;
+  border-radius: 20px 20px 20px 4px;
+  background: var(--wp--preset--color--accent-sombre);
+  color: var(--wp--preset--color--accent-clair);
+  font-style: italic;
+}
+.ecologis[data-ecologis="coach"] .ecologis__message--attente::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 10px 0 0 currentColor, 20px 0 0 currentColor;
+  margin-right: 20px;
+  animation: coach-points 1.2s infinite ease-in-out;
+}
+@keyframes coach-points {
+  0%, 100% { box-shadow: 10px 0 0 currentColor, 20px 0 0 currentColor; opacity: 0.4; }
+  33%      { box-shadow: 10px -4px 0 currentColor, 20px 0 0 currentColor; opacity: 1; }
+  66%      { box-shadow: 10px 0 0 currentColor, 20px -4px 0 currentColor; opacity: 1; }
+}
+
+/* Le bouton pendant l'attente */
+.ecologis[data-ecologis="coach"] button[type="submit"]:disabled {
+  cursor: wait;
+  opacity: 0.75;
+  animation: coach-bouton 1.2s infinite ease-in-out;
+}
+@keyframes coach-bouton {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(0.97); }
+}
+
+/* Pas d'animation pour les personnes qui les ont desactivees */
+@media (prefers-reduced-motion: reduce) {
+  .ecologis[data-ecologis="coach"] .ecologis__message--attente::after,
+  .ecologis[data-ecologis="coach"] button[type="submit"]:disabled {
+    animation: none;
+  }
+}
+/* Bouton "Voir mes propositions" centre */
+.ecologis[data-ecologis="coach"] .ecologis__formulaire p:has(> button[type="submit"]) {
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.ecologis[data-ecologis="coach"] .ecologis__formulaire button[type="submit"] {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
