@@ -733,3 +733,21 @@ function mindly_meta_description() {
 	echo '<meta name="description" content="' . esc_attr( $texte ) . '">' . "\n";
 }
 add_action( 'wp_head', 'mindly_meta_description', 1 );
+
+/* ===========================================================================
+ * 7. PAGE COACH : la fiche avec le plus de points en premier (coach-ordre.js)
+ * =========================================================================== */
+
+function mindly_charger_coach_ordre() {
+	wp_enqueue_script(
+		'mindly-coach-ordre',
+		get_stylesheet_directory_uri() . '/assets/js/coach-ordre.js',
+		array(),
+		mindly_version( 'assets/js/coach-ordre.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'mindly_charger_coach_ordre' );
