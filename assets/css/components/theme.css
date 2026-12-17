@@ -718,3 +718,36 @@
   position: relative;
   z-index: 1;
 }
+
+/* ========================================
+   MOBILE ET PETITE TABLETTE (moins de 782 px de large,
+   comme les blocs Colonnes de WordPress, qui s'empilent sous 782 px)
+   Sur téléphone, la bande et les étapes passent en une seule colonne :
+   avec la mise en page ordinateur, le titre n'avait que 121 px de large
+   et les étapes débordaient (texte coupé).
+======================================== */
+@media (max-width: 781px) {
+
+  /* La bande vert clair : la languette reste en haut à gauche,
+     le titre et le texte passent en dessous, sur toute la largeur */
+  .theme-section > .theme-entete {
+    padding: calc(120px + var(--wp--preset--spacing--l)) var(--wp--preset--spacing--l) var(--wp--preset--spacing--xl);
+  }
+  .theme-entete > .theme-languette {
+    left: var(--wp--preset--spacing--l);
+    width: 64px;
+    height: 120px;
+  }
+  .theme-languette img {
+    height: 32px !important;
+  }
+
+  /* Les étapes : une seule colonne */
+  .wp-block-group.etapes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--wp--preset--spacing--xl);
+  }
+  .etapes > .etape-seule + .etape {
+    grid-column-start: auto;
+  }
+}
