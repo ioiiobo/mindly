@@ -1,0 +1,218 @@
+/* =====================================================================
+   PAGE COACH IA - apparence "conversation"
+   Les questions du coach sont des bulles a gauche, les reponses des
+   bulles a droite. Ce fichier ne change jamais "display" des questions,
+   des reponses ni du bouton : c'est le CSS du coach (CSS additionnel
+   dans WordPress) qui les affiche une a une.
+   Seule exception : une fois une reponse choisie, les autres choix de
+   la MEME question sont caches (comme un message envoye).
+   ===================================================================== */
+
+/* ---------- Le cadre de la conversation ---------- */
+.ecologis[data-ecologis="coach"] {
+  max-width: 760px;
+  margin: 2rem auto 4rem;
+  padding: 2.5rem;
+  border-radius: var(--wp--custom--arrondi);
+  background-color: var(--wp--preset--color--tertiaire);
+  color: var(--wp--preset--color--texte);
+}
+.ecologis[data-ecologis="coach"] .ecologis__titre {
+  margin-top: 0;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.ecologis[data-ecologis="coach"] .ecologis__mention {
+  font-size: 0.85rem;
+}
+.ecologis[data-ecologis="coach"] .ecologis__mention a {
+  color: var(--wp--preset--color--principale);
+}
+
+/* ---------- Les questions = bulles du coach (a gauche) ---------- */
+.ecologis[data-ecologis="coach"] .ecologis__question {
+  margin: 2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.ecologis[data-ecologis="coach"] .ecologis__question legend {
+  position: relative;
+  max-width: 80%;
+  margin: 0 0 1rem 3rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px 20px 20px 20px;
+  background-color: var(--wp--preset--color--accent-sombre);
+  color: var(--wp--preset--color--accent-clair);
+  font-weight: 700;
+}
+/* Le petit rond du coach, a gauche de chaque question */
+.ecologis[data-ecologis="coach"] .ecologis__question legend::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -3rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--wp--preset--color--accent-sombre) url("../../img/logo-mindly.svg") center / 70% no-repeat;
+}
+
+/* ---------- Les reponses = bulles a droite ---------- */
+.ecologis[data-ecologis="coach"] .ecologis__question label {
+  width: fit-content;
+  max-width: 80%;
+  margin: 0 0 0.5rem auto;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--wp--preset--color--principale);
+  border-radius: 100px;
+  color: var(--wp--preset--color--principale);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ecologis[data-ecologis="coach"] .ecologis__question label:hover {
+  background-color: var(--wp--preset--color--accent-clair);
+}
+/* Le rond du bouton radio est cache, mais reste utilisable au clavier */
+.ecologis[data-ecologis="coach"] .ecologis__question input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.ecologis[data-ecologis="coach"] .ecologis__question label:has(input:focus-visible) {
+  outline: 2px solid var(--wp--preset--color--principale);
+  outline-offset: 3px;
+}
+
+/* Reponse choisie = bulle "envoyee" */
+.ecologis[data-ecologis="coach"] .ecologis__question label:has(input:checked) {
+  border-color: var(--wp--preset--color--principale);
+  border-radius: 20px 4px 20px 20px;
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+}
+/* Les autres choix de la meme question disparaissent */
+.ecologis[data-ecologis="coach"] .ecologis__question:has(input:checked) label:not(:has(input:checked)) {
+  display: none;
+}
+
+/* ---------- Le bouton d'envoi, a droite ---------- */
+.ecologis[data-ecologis="coach"] form > p:has(> button[type="submit"]) {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+.ecologis[data-ecologis="coach"] button[type="submit"] {
+  padding: 0.85rem 1.75rem;
+  border: 2px solid var(--wp--preset--color--principale);
+  border-radius: 100px;
+  background-color: var(--wp--preset--color--principale);
+  color: var(--wp--preset--color--accent-clair);
+  font-family: var(--wp--preset--font-family--titres);
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ecologis[data-ecologis="coach"] button[type="submit"]:hover,
+.ecologis[data-ecologis="coach"] button[type="submit"]:focus-visible {
+  background-color: var(--wp--preset--color--accent-clair);
+  color: var(--wp--preset--color--principale);
+}
+
+/* ---------- Les 3 propositions du coach ---------- */
+.ecologis[data-ecologis="coach"] .ecologis__resultat h3 {
+  margin-top: 2rem;
+  color: var(--wp--preset--color--primaire-clair);
+}
+.ecologis[data-ecologis="coach"] .ecologis__carte {
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  border-radius: 20px;
+  background-color: var(--wp--preset--color--fond);
+}
+/* La 1re proposition mise en avant */
+.ecologis[data-ecologis="coach"] .ecologis__cartes .ecologis__carte:first-of-type {
+  border: 0;
+  background-color: var(--wp--preset--color--accent-sombre);
+  color: var(--wp--preset--color--accent-clair);
+}
+.ecologis[data-ecologis="coach"] .ecologis__carte a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 781px) {
+  .ecologis[data-ecologis="coach"] {
+    padding: 1.5rem;
+  }
+  .ecologis[data-ecologis="coach"] .ecologis__question legend,
+  .ecologis[data-ecologis="coach"] .ecologis__question label {
+    max-width: 90%;
+  }
+}
+/* 1re proposition (fond vert fonce) : tous les textes en vert clair */
+.ecologis[data-ecologis="coach"] .ecologis__cartes .ecologis__carte:first-of-type,
+.ecologis[data-ecologis="coach"] .ecologis__cartes .ecologis__carte:first-of-type * {
+  color: var(--wp--preset--color--accent-clair) !important;
+}
+/* L'avertissement de la 1re proposition : en italique pour le distinguer */
+.ecologis[data-ecologis="coach"] .ecologis__cartes .ecologis__carte:first-of-type p:has(+ p a),
+.ecologis[data-ecologis="coach"] .ecologis__cartes .ecologis__carte:first-of-type p:last-of-type:not(:has(a)) {
+  font-style: italic;
+}
+/* EN-TETE DE LA PAGE COACH : titre + intro alignes sur la carte, espace sous le menu */
+.wp-block-post-content:has(.ecologis[data-ecologis="coach"]) h1,
+.wp-block-post-content:has(.ecologis[data-ecologis="coach"]) h1 + p {
+  max-width: 760px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: left;
+}
+.wp-block-post-content:has(.ecologis[data-ecologis="coach"]) h1 {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem) !important;
+  margin-bottom: 1rem !important;
+  color: var(--wp--preset--color--principale);
+}
+.wp-block-post-content:has(.ecologis[data-ecologis="coach"]) h1 + p {
+  margin-bottom: 2.5rem !important;
+}
+/* ANIMATIONS DES BULLES */
+@keyframes coach-bulle-gauche {
+  from { opacity: 0; transform: translateX(-12px) translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes coach-bulle-droite {
+  from { opacity: 0; transform: translateX(12px) translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes coach-pop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes coach-carte {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La question du coach arrive depuis la gauche */
+  .ecologis[data-ecologis="coach"] .ecologis__question legend {
+    animation: coach-bulle-gauche 0.45s ease-out both;
+  }
+  /* Les reponses arrivent depuis la droite, une par une */
+  .ecologis[data-ecologis="coach"] .ecologis__question label {
+    animation: coach-bulle-droite 0.4s ease-out both;
+  }
+  .ecologis[data-ecologis="coach"] .ecologis__question label:nth-of-type(1) { animation-delay: 0.5s; }
+  .ecologis[data-ecologis="coach"] .ecologis__question label:nth-of-type(2) { animation-delay: 0.65s; }
+  .ecologis[data-ecologis="coach"] .ecologis__question label:nth-of-type(3) { animation-delay: 0.8s; }
+  .ecologis[data-ecologis="coach"] .ecologis__question label:nth-of-type(4) { animation-delay: 0.95s; }
+  .ecologis[data-ecologis="coach"] .ecologis__question label:nth-of-type(5) { animation-delay: 1.1s; }
+  /* La reponse choisie fait un petit pop */
+  .ecologis[data-ecologis="coach"] .ecologis__question label:has(input:checked) {
+    animation: coach-pop 0.3s ease-out;
+  }
+  /* Les 3
