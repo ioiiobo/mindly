@@ -659,3 +659,77 @@ function mindly_code_court_progression() {
 	return ob_get_clean();
 }
 add_shortcode( 'mindly_progression', 'mindly_code_court_progression' );
+
+
+/* ===========================================================================
+ * 7. SEO : la meta description de chaque page
+ * ===========================================================================
+ * La meta description est le petit texte affiché sous le titre dans les
+ * résultats de Google. WordPress n'en crée pas : on l'ajoute ici, sans
+ * extension (le site en a déjà beaucoup).
+ *
+ * D'où vient le texte ?
+ *   1. de l'« Extrait » de la page, si on l'a rempli dans l'éditeur
+ *      (panneau de droite > Page > Extrait) ;
+ *   2. sinon, du premier vrai paragraphe de la page (50 caractères minimum) ;
+ *   3. sinon (pages sans paragraphe, comme Connexion), du slogan du site
+ *      (Réglages > Général > Slogan).
+ * Le texte est ensuite coupé à environ 155 caractères, sans couper un mot :
+ * au-delà, Google ne l'affiche pas en entier. */
+
+/* Les pages n'ont pas de champ « Extrait » par défaut : on l'active. */
+function mindly_extrait_des_pages() {
+	add_post_type_support( 'page', 'excerpt' );
+}
+add_action( 'init', 'mindly_extrait_des_pages' );
+
+/* Le premier paragraphe d'au moins 50 caractères d'un contenu. */
+function mindly_premier_paragraphe( $contenu ) {
+	preg_match_all( '/<p[^>]*>(.*?)<\/p>/is', $contenu, $paragraphes );
+	foreach ( $paragraphes[1] as $paragraphe ) {
+		$texte = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $paragraphe ) ) );
+		if ( mb_strlen( $texte ) >= 50 ) {
+			return $texte;
+		}
+	}
+	return '';
+}
+
+/* Coupe un texte à environ 155 caractères, sans couper un mot. */
+function mindly_couper( $texte, $limite = 155 ) {
+	if ( mb_strlen( $texte ) <= $limite ) {
+		return $texte;
+	}
+	$texte = mb_substr( $texte, 0, $limite );
+	$texte = preg_replace( '/\s+\S*$/u', '', $texte ); // retire le mot coupé
+	return rtrim( $texte, ' ,;:' ) . '…';
+}
+
+function mindly_meta_description() {
+	$texte = '';
+
+	// Une page ou un article (l'accueil est aussi une page)
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		if ( has_excerpt( $post ) ) {
+			$texte = $post->post_excerpt;
+		} else {
+			// do_blocks : affiche les blocs de la page (sans les codes courts
+			// ni les extensions), pour y trouver le premier paragraphe.
+			$texte = mindly_premier_paragraphe( do_blocks( strip_shortcodes( $post->post_content ) ) );
+		}
+	}
+
+	// Sinon (ou si la page n'a pas de paragraphe) : le slogan du site
+	if ( '' === $texte ) {
+		$texte = get_bloginfo( 'name' ) . ' : ' . get_bloginfo( 'description' );
+	}
+
+	// html_entity_decode : « &rsquo; » redevient « ’ » avant de compter les caractères
+	$texte = html_entity_decode( wp_strip_all_tags( $texte ), ENT_QUOTES, 'UTF-8' );
+	$texte = mindly_couper( trim( $texte ) );
+
+	// esc_attr : un guillemet dans le texte ne peut pas casser la balise
+	echo '<meta name="description" content="' . esc_attr( $texte ) . '">' . "\n";
+}
+add_action( 'wp_head', 'mindly_meta_description', 1 );
