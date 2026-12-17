@@ -739,3 +739,23 @@
     min-height: 780px !important;
   }
 }
+
+/* =====================================================================
+   11. TÉLÉPHONE : tailles de la maquette « Accueil TEL »
+   ===================================================================== */
+@media (max-width: 781px) {
+
+    /* « On consomme… » et « Mindly, en trois étapes » : 24 px.
+       titre-1 descend à 24 px sur téléphone (token fluide),
+       la même taille que le titre principal. */
+    .mindly-accueil .accueil-constat h2,
+    .mindly-accueil .accueil-etapes-intro h2 {
+        font-size: var(--wp--preset--font-size--titre-1);
+    }
+
+    /* Dernier chiffre : passage à la ligne après « produits »,
+       pour que le texte ne touche pas les bords de la carte */
+    .mindly-accueil .accueil-chiffres > .wp-block-group:last-child p:not(.chiffre-valeur) {
+        max-width: 13em;
+    }
+}

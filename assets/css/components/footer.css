@@ -340,3 +340,41 @@ footer.wp-block-template-part > .wp-block-group {
     outline-offset: 4px;
     border-radius: 4px;
 }
+
+/* =====================================
+   ESPACE AVANT LE FOOTER (téléphone)
+   Le même partout : 64 px entre la fin du contenu et le footer
+   (maquettes TEL : entre 54 et 90 px).
+   Avant : chaque page additionnait ses propres marges (83 à 151 px).
+   ===================================== */
+
+@media (max-width: 781px) {
+
+    /* 1. On retire les espaces ajoutés automatiquement par WordPress
+          au-dessus du footer (19 px entre les blocs + 36 px dans le modèle) */
+    .wp-site-blocks > footer.wp-block-template-part {
+        margin-block-start: 0;
+    }
+    footer.wp-block-template-part > .wp-block-group {
+        padding-top: 0 !important;
+    }
+
+    /* 2. Le dernier bloc de chaque page ne garde aucune marge en bas */
+    main .wp-block-post-content > :last-child,
+    main .wp-block-post-content > :last-child > :last-child {
+        margin-bottom: 0 !important;
+    }
+    .mindly-accueil .etape-agir,
+    .actus-cta,
+    .apropos-cta,
+    .page-contact,
+    main .wp-block-post-content.alignfull,
+    main > .wp-block-group.alignfull:last-child {
+        padding-bottom: 0 !important;
+    }
+
+    /* 3. Un seul espace, ajouté sous le contenu de la page : 64 px */
+    main.wp-block-group {
+        padding-bottom: calc(var(--wp--preset--spacing--l) + var(--wp--preset--spacing--xl)) !important;
+    }
+}

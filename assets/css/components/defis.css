@@ -648,3 +648,48 @@ body.popup-ouverte {
     padding: 1rem !important;
   }
 }
+
+/* MOBILE - tailles et largeurs de la maquette « Défis niveau TEL » */
+@media (max-width: 781px) {
+  /* Titre de la carte du premier défi (visiteur) : 20 px au lieu de 28 */
+  .defi-carte-texte h2 {
+    font-size: 1.25rem;
+  }
+
+  /* Cartes des défis et progression : 24 px de marge sur les côtés,
+     comme la maquette (avant : 24 px + 20 px) */
+  .wp-block-group.defis-membre,
+  .wp-block-group.defis-progression {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* « Prêt à relever le défi ? » : 24 px (titre-1 = 24 px sur téléphone) */
+  .defis-membre > h2 {
+    font-size: var(--wp--preset--font-size--titre-1);
+  }
+
+  /* Pop-up d'un défi : titre 20 px, textes 14 px */
+  .defi-detail-texte h2 {
+    font-size: 1.25rem;
+  }
+  .defi-detail-texte p,
+  .defi-detail-infos {
+    font-size: var(--wp--preset--font-size--petit);
+  }
+
+  /* Ta progression : textes 14 px, niveau et pourcentage 20 px */
+  .progression p {
+    font-size: var(--wp--preset--font-size--petit);
+  }
+  .progression .progression-titre,
+  .progression .progression-prochain,
+  .progression .progression-pourcent {
+    font-size: 1.25rem;
+  }
+
+  /* Moins d'espace sous « Besoin d'un coup de pouce ? » (96 px avant) */
+  .wp-block-group.defis-coup-de-pouce {
+    margin-bottom: var(--wp--preset--spacing--l) !important;
+  }
+}

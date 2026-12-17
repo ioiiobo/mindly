@@ -758,8 +758,56 @@
   .ressources-impacts > p,
   .video-texte .wp-block-column:last-child p,
   .theme-affut > p,
-  .carte-acces > p:last-child {
+  .theme-action > p {
     font-size: var(--wp--preset--font-size--texte);
+  }
+
+  /* Titres des étapes en 20 px (maquette). On écrit 1.25rem :
+     le token « texte-grand » est fluide et descend à 16 px sur téléphone. */
+  .etape-entete h3 {
+    font-size: 1.25rem;
+  }
+
+  /* Petit texte sous le titre du quiz et de la vidéo : 14 px (maquette) */
+  .theme-section:has(.quiz) > .theme-entete > p,
+  .theme-section:has(.video-texte) > .theme-entete > p {
+    font-size: var(--wp--preset--font-size--petit);
+  }
+
+  /* Cartes Lire / Voir / Jouer (maquette mobile) :
+     - 32 px sous le titre (160 px avant)
+     - cartes en ligne : icône 32 px à gauche, titre et texte à droite
+     - 16 px entre les cartes */
+  .theme-hero > .wp-block-columns.theme-acces {
+    margin-top: calc(var(--wp--preset--spacing--l) + var(--wp--preset--spacing--s)) !important;
+    gap: var(--wp--preset--spacing--m);
+  }
+  .wp-block-group.carte-acces {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: var(--wp--preset--spacing--m);
+    row-gap: var(--wp--preset--spacing--xs);
+    align-content: center;
+    min-height: 0;
+    padding: var(--wp--preset--spacing--m);
+    text-align: left;
+  }
+  /* « !important » : la mise en page de WordPress centre chaque bloc
+     avec des marges automatiques en !important */
+  .wp-block-group.carte-acces > * {
+    margin: 0 !important;
+    max-width: none;
+  }
+  .carte-acces > .wp-block-image {
+    grid-row: 1 / span 2;   /* l'icône occupe la hauteur du titre + du texte */
+    align-self: center;
+  }
+  .carte-acces .wp-block-image img {
+    width: 32px !important; /* largeur écrite par Gutenberg sur l'image */
+    height: 32px;
+  }
+  .carte-acces > p.has-text-align-center {
+    text-align: left;
   }
 
   /* Quiz : sur téléphone, ce qui est caché ne garde plus sa place

@@ -465,10 +465,16 @@
 @media (max-width: 781px) {
     .mindly-compte {
         padding-top: var(--wp--preset--spacing--xl);
-        padding-bottom: 51px;
+        padding-bottom: 0; /* l'espace avant le footer est géré dans footer.css */
     }
 
     .mindly-compte .compte-image {
+        display: none;
+    }
+
+    /* Pas d'image sur téléphone : on cache aussi la mention
+       « Illustration générée par IA » qui la suit */
+    .wp-block-post-content:has(> .mindly-compte) > p.has-text-align-right {
         display: none;
     }
 
