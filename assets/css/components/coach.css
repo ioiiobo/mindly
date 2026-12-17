@@ -215,4 +215,10 @@
   .ecologis[data-ecologis="coach"] .ecologis__question label:has(input:checked) {
     animation: coach-pop 0.3s ease-out;
   }
-  /* Les 3
+    /* Les 3 propositions apparaissent l'une apres l'autre */
+  .ecologis[data-ecologis="coach"] .ecologis__carte {
+    animation: coach-carte 0.5s ease-out both;
+  }
+  .ecologis[data-ecologis="coach"] .ecologis__carte:nth-child(2) { animation-delay: 0.15s; }
+  .ecologis[data-ecologis="coach"] .ecologis__carte:nth-child(3) { animation-delay: 0.3s; }
+}
