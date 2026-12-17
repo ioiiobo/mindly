@@ -718,3 +718,117 @@
   position: relative;
   z-index: 1;
 }
+
+/* ========================================
+   MOBILE ET PETITE TABLETTE (moins de 782 px de large,
+   comme les blocs Colonnes de WordPress, qui s'empilent sous 782 px)
+   Sur téléphone, la bande et les étapes passent en une seule colonne :
+   avec la mise en page ordinateur, le titre n'avait que 121 px de large
+   et les étapes débordaient (texte coupé).
+======================================== */
+@media (max-width: 781px) {
+
+  /* La bande vert clair : la languette reste en haut à gauche,
+     le titre et le texte passent en dessous, sur toute la largeur */
+  .theme-section > .theme-entete {
+    padding: calc(120px + var(--wp--preset--spacing--l)) var(--wp--preset--spacing--l) var(--wp--preset--spacing--xl);
+  }
+  .theme-entete > .theme-languette {
+    left: var(--wp--preset--spacing--l);
+    width: 64px;
+    height: 120px;
+  }
+  .theme-languette img {
+    height: 32px !important;
+  }
+
+  /* Les étapes : une seule colonne */
+  .wp-block-group.etapes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--wp--preset--spacing--xl);
+  }
+  .etapes > .etape-seule + .etape {
+    grid-column-start: auto;
+  }
+
+  /* Texte en 16 px sur téléphone, pour qu'il reste lisible
+     (sur ordinateur, ces textes sont en « petit », 14 px) */
+  .etape > p,
+  .etape > ul,
+  .ressources-impacts > p,
+  .video-texte .wp-block-column:last-child p,
+  .theme-affut > p,
+  .carte-acces > p:last-child {
+    font-size: var(--wp--preset--font-size--texte);
+  }
+
+  /* Quiz : sur téléphone, ce qui est caché ne garde plus sa place
+     (les 2 autres questions, le message vide, le bouton « Question
+     suivante »). La zone change de hauteur seulement quand on clique :
+     un décalage qui suit un clic ne compte pas dans le CLS. */
+  .quiz-actif [hidden],
+  .quiz-actif > .quiz-message:empty {
+    display: none !important;
+  }
+  .wp-block-group.quiz.quiz-actif {
+    row-gap: var(--wp--preset--spacing--l);
+  }
+
+  /* Boutons précédent / suivant (article, vidéo, quiz) : comme dans la
+     maquette mobile, seulement la flèche mauve, sans fond, les deux
+     flèches centrées. La zone cliquable garde 48 × 48 px (taille
+     conseillée pour le doigt). Le texte reste dans le code
+     (font-size: 0) : les lecteurs d'écran annoncent toujours
+     « Article suivant ». */
+  .theme-section > .theme-navigation {
+    justify-content: center !important;
+    gap: var(--wp--preset--spacing--xxl);
+    margin-top: var(--wp--preset--spacing--l) !important; /* 80 px → 24 px */
+  }
+  /* Moins d'espace sous les flèches : 24 px au lieu de 80 px.
+     La dernière section est recouverte par le bloc « Et si tu passais
+     à l'action ? », qui remonte de la taille de son arrondi : on ajoute
+     cet arrondi pour que l'espace visible reste le même. */
+  .wp-block-group.theme-section {
+    padding-bottom: var(--wp--preset--spacing--l) !important;
+  }
+  .wp-block-group.theme-section:has(+ .theme-action) {
+    padding-bottom: calc(var(--wp--preset--spacing--l) + var(--wp--custom--arrondi)) !important;
+  }
+  .theme-navigation .wp-block-button__link {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0 !important;
+    font-size: 0 !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    color: var(--wp--preset--color--principale) !important;
+  }
+  /* Survol et clavier : la flèche devient rose, comme les liens.
+     Au clavier, la bordure rose apparaît aussi (voir focus.css). */
+  .theme-navigation .wp-block-button__link:is(:hover, :focus-visible) {
+    color: var(--wp--preset--color--accent) !important;
+  }
+  .theme-navigation .wp-block-button__link:focus-visible {
+    border-color: var(--wp--preset--color--accent) !important;
+  }
+  /* La flèche : notre SVG (celui des cartes d'À propos), coloré par
+     currentColor grâce au masque. Elle pointe vers la droite :
+     on la retourne pour « précédent ». */
+  .theme-navigation .wp-block-button:first-child .wp-block-button__link::before,
+  .theme-navigation .wp-block-button:last-child .wp-block-button__link::after {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    border: 0;
+    transform: none;
+    background-color: currentColor;
+    -webkit-mask: url("../../img/fleche-menu.svg") center / 120% no-repeat;
+    mask: url("../../img/fleche-menu.svg") center / 120% no-repeat;
+  }
+  .theme-navigation .wp-block-button:first-child .wp-block-button__link::before {
+    transform: scaleX(-1);
+  }
+}

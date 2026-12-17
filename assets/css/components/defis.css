@@ -122,6 +122,15 @@ body.popup-ouverte {
   .defi-carte-texte {
     padding: 2rem 1.5rem;
   }
+
+  /* Bouton « Terminer » centré sur téléphone :
+     - dans la carte du premier défi (visiteur)
+     - dans la pop-up d'un défi (membre connecté) */
+  .defi-carte-texte .wp-block-buttons,
+  .defi-detail-texte .wp-block-buttons {
+    display: flex;
+    justify-content: center;
+  }
 }
 
 /* ---------- Version membre : les defis disponibles ---------- */
